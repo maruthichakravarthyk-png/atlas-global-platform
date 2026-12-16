@@ -66,7 +66,80 @@ function searchAtlas() {
     return;
   }
   result.textContent = "Welcome to ATLAS. Search infrastructure is coming soon.";
+}JavaScript
+
+async function searchAtlas() {
+  const query = document.getElementById("query").value.trim();
+  const result = document.getElementById("result");
+
+  if (!query) {
+    result.textContent = "Please enter a search term.";
+    return;
+  }
+
+  result.textContent = "ATLAS is searching...";
+
+  try {
+    const url =
+      "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=" +
+      encodeURIComponent(query) +
+      "&format=json&origin=*&srlimit=5";
+
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      throw new Error("Search service unavailable");
+    }
+
+    const data = await response.json();
+    const items = data.query.search;
+
+    result.replaceChildren();
+
+    if (items.length === 0) {
+      result.textContent = "No results found. Try another search.";
+      return;
+    }
+
+    const heading = document.createElement("h2");
+    heading.textContent = "ATLAS Search Results";
+    result.appendChild(heading);
+
+    items.forEach(function(item) {
+      const card = document.createElement("div");
+      card.style.padding = "15px";
+      card.style.margin = "12px 0";
+      card.style.background = "#112640";
+      card.style.borderRadius = "12px";
+
+      const title = document.createElement("h3");
+      const link = document.createElement("a");
+
+      link.textContent = item.title;
+      link.href =
+        "https://en.wikipedia.org/?curid=" + item.pageid;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.style.color = "#56c8ff";
+
+      title.appendChild(link);
+      card.appendChild(title);
+
+      const description = document.createElement("p");
+      description.textContent =
+        item.snippet.replace(/<[^>]*>/g, "");
+
+      description.style.color = "#b9c9dc";
+      card.appendChild(description);
+      result.appendChild(card);
+    });
+
+  } catch (error) {
+    result.textContent =
+      "Search temporarily unavailable. Please try again.";
+  }
 }
+
 </script>
 </body>
 </html>
