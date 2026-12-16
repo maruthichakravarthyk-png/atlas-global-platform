@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATLAS | Global Discovery Platform</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background: #071426; color: white; }
+header { padding: 22px 7%; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #263951; }
+.logo { font-size: 30px; font-weight: bold; letter-spacing: 4px; color: #56c8ff; }
+nav a { color: white; margin-left: 18px; text-decoration: none; }
+.hero { text-align: center; padding: 100px 20px; }
+.hero h1 { font-size: clamp(38px, 7vw, 68px); margin-bottom: 15px; }
+.hero h1 span { color: #56c8ff; }
+.hero p { color: #b9c9dc; font-size: 18px; }
+.search { display: flex; max-width: 650px; margin: 35px auto; background: white; padding: 7px; border-radius: 12px; }
+.search input { flex: 1; min-width: 0; border: none; outline: none; padding: 15px; font-size: 16px; }
+.search button { background: #087bd4; color: white; border: none; padding: 15px 22px; border-radius: 8px; cursor: pointer; }
+.features { display: grid; grid-template-columns: repeat(auto-fit,minmax(190px,1fr)); gap: 20px; padding: 35px 7%; }
+.card { background: #112640; padding: 25px; border-radius: 14px; border: 1px solid #29415e; }
+.card h3 { color: #56c8ff; }
+.card p { color: #b9c9dc; }
+.founder { text-align: center; padding: 45px 20px; background: #0d2037; }
+footer { text-align: center; padding: 25px; color: #9aacc2; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">ATLAS</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#discover">Discover</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+<section class="hero" id="home">
+  <h1>Explore the <span>World.</span></h1>
+  <p>One Global Platform. Unlimited Possibilities.</p>
+  <div class="search">
+    <input id="query" type="text" placeholder="Search the world with ATLAS...">
+    <button onclick="searchAtlas()">Search</button>
+  </div>
+  <p id="result"></p>
+</section>
+<section class="features" id="discover">
+  <div class="card"><h3>Global Search</h3><p>Discover information and knowledge from across the world.</p></div>
+  <div class="card"><h3>AI Intelligence</h3><p>Our vision is to bring intelligent discovery to everyone.</p></div>
+  <div class="card"><h3>Global Knowledge</h3><p>Explore information, ideas, and opportunities worldwide.</p></div>
+  <div class="card"><h3>Digital Innovation</h3><p>Building the next generation of global digital experiences.</p></div>
+</section>
+<section class="founder" id="about">
+  <h2>About the Founder</h2>
+  <h3>K. Maruthi Chakravarthy Goud</h3>
+  <p>Founder &amp; Chairman – ATLAS</p>
+  <p>D.Pharm., B.A., LL.B., LL.M., (Ph.D)</p>
+  <p>Vision: Building a Global Digital Platform.</p>
+</section>
+<footer>© 2026 ATLAS Global Platform. All Rights Reserved.</footer>
+<script>
+function searchAtlas() {
+  const query = document.getElementById("query").value.trim();
+  const result = document.getElementById("result");
+  if (!query) {
+    result.textContent = "Please enter something to search.";
+    return;
+  }
+  result.textContent = "Welcome to ATLAS. Search infrastructure is coming soon.";
+}
+</script>
+</body>
+</html>
