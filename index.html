@@ -1,182 +1,94 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080d20">
-  <meta name="description" content="ATLAS is a global discovery platform for exploring web information, AI answers, news, images, videos and knowledge.">
-  <meta property="og:title" content="ATLAS — Global Discovery">
-  <meta property="og:description" content="Explore beyond the ordinary. Discover knowledge, ideas and information from around the world.">
-  <title>ATLAS — Global Discovery</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #080d20;
-      --panel: #101a34;
-      --panel2: #121e3c;
-      --muted: #aebbd4;
-      --line: rgba(205,220,255,.16);
-      --cyan: #62d7f5;
-      --pink: #e77be8;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0; min-height: 100vh; color: #f7f8ff;
-      background: radial-gradient(ellipse at 50% 30%, #172451 0%, var(--bg) 58%);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-    a { color: inherit; text-decoration: none; }
-    .wrap { width: min(100% - 36px, 1000px); margin: 0 auto; }
-    header { display:flex; align-items:center; justify-content:space-between; gap:18px; padding:28px 0 18px; }
-    .brand { display:flex; align-items:center; gap:14px; font-size: clamp(25px, 5vw, 38px); font-weight:850; letter-spacing:5px; }
-    .logo {
-      width:58px; height:58px; border-radius:19px; display:grid; place-items:center;
-      color:#071126; font-size:34px; font-weight:900; letter-spacing:0;
-      background:linear-gradient(135deg,#f05dc9,#6c78ff 48%,#3fe4c4);
-      box-shadow:0 8px 35px #566cff44;
-    }
-    .top-link { border:1px solid var(--line); border-radius:30px; padding:13px 20px; color:#e6edff; background:#ffffff08; }
-    main { text-align:center; padding:62px 0 70px; }
-    .eyebrow { display:inline-flex; align-items:center; gap:10px; border:1px solid #7d8be966; border-radius:30px; padding:12px 22px; color:#cbd6f1; letter-spacing:3px; font-size:13px; }
-    .dot { width:10px; height:10px; border-radius:50%; background:#55e7c3; box-shadow:0 0 14px #55e7c3; }
-    h1 { font-size:clamp(42px, 8vw, 76px); line-height:1.05; letter-spacing:-3px; margin:42px auto 20px; max-width:850px; }
-    .gradient { background:linear-gradient(90deg,#4edcf2,#9c72ff,#f18acb); -webkit-background-clip:text; background-clip:text; color:transparent; }
-    .intro { color:#c1cce2; font-size:clamp(17px, 2.5vw, 22px); line-height:1.65; max-width:760px; margin:0 auto 35px; }
-    .orb {
-      width:180px; height:180px; margin:28px auto 42px; border-radius:50%; position:relative;
-      background:radial-gradient(circle at 35% 28%,#8ef7ff 0%,#22a8ef 18%,#254caa 48%,#10183e 75%);
-      box-shadow:0 0 65px #438bff66, inset -18px -18px 35px #060c2c;
-    }
-    .orb:before,.orb:after { content:""; position:absolute; inset:24px -38px; border:1px solid #9ab7ff99; border-radius:50%; transform:rotate(-25deg); }
-    .orb:after { inset:5px 42px; transform:rotate(24deg); }
-    .search-box {
-      display:flex; align-items:center; gap:12px; max-width:760px; margin:0 auto;
-      padding:12px 14px 12px 22px; border:1px solid #8495ca66; border-radius:28px;
-      background:linear-gradient(110deg,#141e3b,#10172f); box-shadow:0 12px 45px #0005;
-    }
-    .search-icon { color:#75dff7; font-size:24px; }
-    input {
-      flex:1; min-width:0; background:transparent; border:0; outline:0; color:white;
-      font:inherit; font-size:20px; padding:12px 0;
-    }
-    input::placeholder { color:#8796b5; }
-    .search-button {
-      border:0; border-radius:22px; padding:17px 28px; color:#081127; font-weight:800;
-      font-size:17px; background:linear-gradient(110deg,#50d9f5,#b66cff 65%,#ef80c9); cursor:pointer;
-    }
-    .hint { color:#9ba9c5; font-size:14px; line-height:1.5; margin:18px auto 30px; }
-    .categories { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; max-width:720px; margin:0 auto; }
-    .category {
-      border:1px solid var(--line); border-radius:30px; padding:14px 20px; color:#dce5fb;
-      background:#ffffff08; font-size:17px; cursor:pointer; transition:.2s;
-    }
-    .category:hover,.category.active { border-color:#a38cff; background:#7169d52b; box-shadow:0 0 22px #8377ff22; }
-    .results { display:none; text-align:left; max-width:760px; margin:48px auto 0; }
-    .results h2 { font-size:25px; margin:0 0 18px; }
-    .result-card { border:1px solid var(--line); border-radius:18px; padding:20px; background:#121e3c; margin:12px 0; }
-    .result-card p { color:var(--muted); line-height:1.6; margin:8px 0 0; }
-    .result-card a { color:var(--cyan); font-weight:750; }
-    footer { border-top:1px solid var(--line); color:#8f9db9; text-align:center; padding:24px 0 34px; font-size:13px; }
-    @media (max-width:560px) {
-      header { padding-top:20px; }
-      .logo { width:48px; height:48px; border-radius:15px; font-size:29px; }
-      .brand { gap:10px; letter-spacing:3px; }
-      .top-link { padding:11px 13px; font-size:13px; }
-      main { padding-top:48px; }
-      h1 { letter-spacing:-2px; margin-top:34px; }
-      .orb { width:150px; height:150px; margin-bottom:32px; }
-      .search-box { padding:9px 9px 9px 15px; border-radius:22px; gap:8px; }
-      input { font-size:17px; }
-      .search-button { padding:15px 17px; font-size:15px; border-radius:17px; }
-      .category { padding:12px 15px; font-size:15px; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#082e68">
+<meta name="description" content="ATLAS 3.0 — Global Discovery, Marketplace, Legal Services, Real Estate, Pharma Exports and Business Solutions.">
+<title>ATLAS 3.0 | Global Discovery & Solutions</title>
+<style>
+:root{--navy:#082e68;--blue:#0966df;--sky:#eaf4ff;--ink:#172b49;--muted:#667891;--line:#dce7f3;--red:#e52430;--green:#15965b;--gold:#f2a51a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f7faff;color:var(--ink);font-family:Inter,Arial,Helvetica,sans-serif}a{color:inherit;text-decoration:none}button,input{font:inherit}
+.header{height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:8px clamp(14px,4vw,52px);background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;box-shadow:0 3px 15px #102d520c}
+.brand{display:flex;align-items:center;gap:12px;min-width:max-content}.mark{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;color:#fff;font-size:42px;font-weight:950;background:linear-gradient(145deg,#075bd8 0 48%,#f2a51a 49% 72%,#e52430 73%);box-shadow:0 0 0 4px #edf5ff,0 5px 17px #075bd833;animation:glow 3s ease-in-out infinite}.brand-name{font-size:28px;line-height:1;font-weight:950;letter-spacing:-1.2px;color:#123d79}.brand-name em{font-style:normal;color:var(--red)}.brand-name small{display:block;margin-top:5px;font-size:9px;letter-spacing:2px;color:#74849b;font-weight:800}
+nav{display:flex;align-items:center;gap:clamp(10px,1.8vw,23px);font-size:13px;font-weight:700;color:#344966}nav a:hover{color:var(--blue)}.nav-cta{background:var(--blue);color:#fff;padding:11px 15px;border-radius:9px}.menu{display:none;border:0;background:none;font-size:25px;color:var(--navy)}
+.hero{position:relative;overflow:hidden;text-align:center;padding:34px 16px 24px;background:linear-gradient(115deg,#eaf4ff,#fff 50%,#eaf4ff);border-bottom:1px solid #d8e7f8}.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 8% 38%,#62b9ff30,transparent 24%),radial-gradient(circle at 92% 24%,#ffc35a27,transparent 25%);pointer-events:none}.hero-inner{position:relative;max-width:1100px;margin:auto}
+.hero-brand{display:flex;align-items:center;justify-content:center;gap:17px}.hero-mark{width:88px;height:88px;border-radius:22px;display:grid;place-items:center;color:#fff;font-size:65px;font-weight:950;background:linear-gradient(145deg,#075bd8 0 48%,#f2a51a 49% 72%,#e52430 73%);box-shadow:0 0 0 6px #fff,0 0 0 9px #d9e9fb,0 8px 28px #075bd844;animation:glow 3s ease-in-out infinite}.hero-title{font-size:clamp(48px,8vw,78px);font-weight:950;letter-spacing:-4px;line-height:1;color:#103e7d}.hero-title span{color:var(--red)}.hero-sub{font-size:clamp(13px,2vw,19px);letter-spacing:2.4px;font-weight:850;color:#244b7c;margin:9px 0 8px}.tagline{font-size:clamp(14px,2vw,18px);font-weight:700;color:#294463;margin:0 0 20px}.tagline strong{color:var(--blue)}
+.search{max-width:920px;margin:0 auto 14px;padding:6px;display:flex;gap:8px;background:#fff;border:1px solid #bdd2ed;border-radius:13px;box-shadow:0 7px 22px #164c8b16}.search input{flex:1;min-width:0;border:0;outline:0;padding:14px 13px;font-size:15px;color:var(--ink)}.search button{border:0;border-radius:9px;background:var(--blue);color:#fff;padding:0 24px;font-weight:800;cursor:pointer}.channels{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.channel{background:#fff;border:1px solid #d1dfef;border-radius:30px;padding:9px 14px;font-size:13px;font-weight:700;color:#304b6d;cursor:pointer}.channel.active,.channel:hover{background:#eaf3ff;border-color:#8db9ed;color:var(--blue)}
+.wrap{max-width:1450px;margin:auto;padding:25px clamp(13px,2.5vw,35px)}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:0 0 15px}.section-head h2{margin:0;color:#173b70;font-size:23px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}.section-head a{font-size:13px;color:var(--blue);font-weight:800}
+.divisions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}.division{min-height:205px;border-radius:15px;padding:19px 17px;color:#fff;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;box-shadow:0 7px 20px #102d5218;transition:transform .2s,box-shadow .2s;overflow:hidden;position:relative}.division:after{content:"";position:absolute;width:150px;height:150px;border:1px solid #ffffff35;border-radius:50%;right:-62px;top:-60px;box-shadow:0 0 0 23px #ffffff0c,0 0 0 48px #ffffff08}.division:hover{transform:translateY(-4px);box-shadow:0 12px 26px #102d5226}.division .icon{font-size:28px}.division h3{font-size:19px;margin:9px 0 6px}.division p{font-size:12px;line-height:1.5;color:#e6f0ff;margin:0;max-width:95%}.division .go{font-size:12px;font-weight:850;border:1px solid #ffffff80;border-radius:8px;padding:9px 12px;margin-top:14px;background:#ffffff12;position:relative;z-index:1}.legal{background:linear-gradient(145deg,#082e68,#1263c4);border-top:4px solid var(--red)}.estate{background:linear-gradient(145deg,#08704d,#159b6a);border-top:4px solid #5ed69c}.pharma{background:linear-gradient(145deg,#3e287d,#6650bb);border-top:4px solid #b7a2ff}.market{background:linear-gradient(145deg,#b65a08,#f29a19);border-top:4px solid #ffd16a}.business{background:linear-gradient(145deg,#074a9b,#1685dc);border-top:4px solid #72c9ff}
+.quick-services{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:17px}.quick{display:flex;align-items:center;gap:10px;padding:13px 12px;background:#fff;border:1px solid var(--line);border-radius:11px;box-shadow:0 2px 8px #183c6508}.quick span{font-size:23px}.quick b{font-size:12px}.quick small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.info-band{margin-top:23px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:18px}.info-band h3{margin:0 0 7px;color:#173b70;font-size:17px}.info-band p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}.info-band a{display:inline-block;margin-top:10px;color:var(--blue);font-size:12px;font-weight:800}
+.metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:20px}.metric{background:#fff;border:1px solid var(--line);border-radius:11px;padding:14px 7px;text-align:center}.metric strong{display:block;color:var(--blue);font-size:18px}.metric span{font-size:11px;color:var(--muted)}
+.bottom{margin:5px clamp(13px,2.5vw,35px) 28px;border-radius:14px;padding:23px 15px;text-align:center;background:linear-gradient(105deg,#082d66,#075bd8);color:#fff;box-shadow:0 8px 23px #0b4b9c22}.bottom strong{font-size:clamp(19px,3vw,27px);letter-spacing:.5px}.bottom p{margin:7px 0 0;color:#dceaff;font-size:12px;letter-spacing:1.2px}
+footer{background:#102e57;color:#d8e5f6;text-align:center;padding:23px 15px;font-size:12px}footer a{margin:0 9px}footer b{color:#fff}
+@keyframes glow{0%,100%{box-shadow:0 0 0 4px #edf5ff,0 5px 18px #075bd833,0 0 7px #e5243050}50%{box-shadow:0 0 0 4px #fff,0 5px 22px #075bd855,0 0 22px #e52430aa}}
+@media(max-width:1050px){.divisions{grid-template-columns:repeat(3,1fr)}.quick-services{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:680px){.header{height:68px}.menu{display:block}.brand .mark{width:47px;height:47px;font-size:34px}.brand-name{font-size:22px}.brand-name small{font-size:8px}nav{display:none;position:absolute;top:67px;left:0;right:0;background:#fff;padding:17px;box-shadow:0 10px 18px #173b7020;flex-direction:column;align-items:stretch}nav.open{display:flex}.hero{padding:27px 12px 20px}.hero-mark{width:62px;height:62px;font-size:46px;border-radius:16px}.hero-title{font-size:clamp(39px,12vw,58px);letter-spacing:-2.5px}.hero-sub{font-size:11px;letter-spacing:1.4px}.tagline{line-height:1.5}.search input{font-size:12px;padding:12px 7px}.search button{padding:0 14px}.channel{padding:8px 10px;font-size:12px}.wrap{padding:20px 12px}.divisions{grid-template-columns:1fr 1fr;gap:9px}.division{min-height:190px;padding:14px}.division h3{font-size:16px}.division p{font-size:11px}.quick-services{grid-template-columns:1fr 1fr;gap:8px}.quick{padding:10px 8px}.info-band{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}.section-head{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <a class="brand" href="#" aria-label="ATLAS home"><span class="logo">A</span><span>ATLAS</span></a>
-      <a class="top-link" href="#discover">Global Discovery ↗</a>
-    </header>
-
-    <main id="discover">
-      <div class="eyebrow"><span class="dot"></span> A NEW PERSPECTIVE ON DISCOVERY</div>
-      <h1>Explore beyond<br><span class="gradient">the ordinary.</span></h1>
-      <p class="intro">One destination to discover knowledge, explore ideas and connect with information from around the world.</p>
-      <div class="orb" aria-hidden="true"></div>
-
-      <form class="search-box" id="searchForm">
-        <span class="search-icon" aria-hidden="true">⌕</span>
-        <input id="query" type="search" placeholder="What would you like to discover?" aria-label="Search query" autocomplete="off" required>
-        <button class="search-button" type="submit">Search ↗</button>
-      </form>
-      <p class="hint">Choose a discovery channel, enter a topic, place, person or question, and search.</p>
-
-      <div class="categories" role="group" aria-label="Search category">
-        <button class="category active" type="button" data-mode="web">🌐 Web</button>
-        <button class="category" type="button" data-mode="ai">✦ AI</button>
-        <button class="category" type="button" data-mode="news">📰 News</button>
-        <button class="category" type="button" data-mode="images">▧ Images</button>
-        <button class="category" type="button" data-mode="videos">▶ Videos</button>
-        <button class="category" type="button" data-mode="knowledge">◇ Knowledge</button>
-      </div>
-
-      <section class="results" id="results" aria-live="polite">
-        <h2 id="resultsTitle">Choose a search channel</h2>
-        <div class="result-card">
-          <a id="resultLink" href="#" target="_blank" rel="noopener noreferrer">Open search results ↗</a>
-          <p id="resultDescription">Your search will open in the selected discovery service.</p>
-        </div>
-      </section>
-    </main>
-    <footer>ATLAS Global Discovery · Explore beyond the ordinary</footer>
-  </div>
-
-  <script>
-    (() => {
-      const input = document.getElementById('query');
-      const form = document.getElementById('searchForm');
-      const buttons = [...document.querySelectorAll('.category')];
-      const results = document.getElementById('results');
-      const title = document.getElementById('resultsTitle');
-      const link = document.getElementById('resultLink');
-      const description = document.getElementById('resultDescription');
-      let mode = 'web';
-
-      const destinations = {
-        web: { label: 'Web', url: q => 'https://www.google.com/search?q=' + q, note: 'Search the web with Google.' },
-        ai: { label: 'AI discovery', url: q => 'https://www.perplexity.ai/search?q=' + q, note: 'Explore an AI-assisted answer and related sources with Perplexity.' },
-        news: { label: 'News', url: q => 'https://news.google.com/search?q=' + q, note: 'Find current news coverage with Google News.' },
-        images: { label: 'Images', url: q => 'https://www.google.com/search?tbm=isch&q=' + q, note: 'Discover image results with Google Images.' },
-        videos: { label: 'Videos', url: q => 'https://www.youtube.com/results?search_query=' + q, note: 'Find videos on YouTube.' },
-        knowledge: { label: 'Knowledge', url: q => 'https://en.wikipedia.org/w/index.php?search=' + q, note: 'Explore encyclopaedia articles on Wikipedia.' }
-      };
-
-      buttons.forEach(button => {
-        button.addEventListener('click', () => {
-          mode = button.dataset.mode;
-          buttons.forEach(item => item.classList.toggle('active', item === button));
-          input.focus();
-        });
-      });
-
-      form.addEventListener('submit', event => {
-        event.preventDefault();
-        const raw = input.value.trim();
-        if (!raw) { input.focus(); return; }
-        const encoded = encodeURIComponent(raw);
-        const destination = destinations[mode];
-        const target = destination.url(encoded);
-
-        title.textContent = destination.label + ' search for "' + raw + '"';
-        link.href = target;
-        link.textContent = 'Open ' + destination.label + ' results ↗';
-        description.textContent = destination.note + ' ATLAS opens the selected service in a new tab.';
-        results.style.display = 'block';
-        window.open(target, '_blank', 'noopener,noreferrer');
-      });
-    })();
-  </script>
-</body>
-</html>
+<header class="header">
+<button class="menu" id="menu" aria-label="Open menu">☰</button>
+<a class="brand" href="#home"><span class="mark">A</span><span class="brand-name">ATLAS <em>3.0</em><small>GLOBAL DISCOVERY & SOLUTIONS</small></span></a>
+<nav id="nav"><a href="#home">Home</a><a href="#discover">Discover</a><a href="#solutions">Solutions</a><a href="#services">Services</a><a href="#about">About ATLAS</a><a class="nav-cta" href="#partner">Partner with ATLAS</a></nav>
+</header>
+<main>
+<section class="hero" id="home"><div class="hero-inner">
+<div class="hero-brand"><div class="hero-mark">A</div><div class="hero-title">ATLAS <span>3.0</span></div></div>
+<div class="hero-sub">GLOBAL DISCOVERY & SOLUTIONS PLATFORM</div>
+<p class="tagline">Search · Shop · <strong>Legal Services</strong> · Real Estate · Pharma Exports · Business Solutions</p>
+<form class="search" id="search"><input id="query" type="search" placeholder="Search the world — products, legal help, property, pharma, business…" required><button type="submit">Search&nbsp; →</button></form>
+<div class="channels">
+<button class="channel active" data-mode="web">🌐 Web</button><button class="channel" data-mode="ai">✦ AI</button><button class="channel" data-mode="shopping">🛒 Shopping</button><button class="channel" data-mode="videos">▶ Videos</button><button class="channel" data-mode="news">▤ News</button><button class="channel" data-mode="legal">⚖ Legal</button><button class="channel" data-mode="property">⌂ Real Estate</button><button class="channel" data-mode="pharma">💊 Pharma</button><button class="channel" data-mode="business">▣ Business</button>
+</div></div></section>
+<section class="wrap" id="discover">
+<div class="section-head"><div><h2 id="solutions">Explore ATLAS solutions</h2><p>Five focused divisions. One connected global platform.</p></div></div>
+<div class="divisions">
+<a class="division legal" href="#legal-info"><div><span class="icon">⚖</span><h3>Global Legal Services</h3><p>Solutions and professional connections for individuals, businesses and corporate organisations.</p></div><span class="go">Explore legal services →</span></a>
+<a class="division estate" href="#estate-info"><div><span class="icon">⌂</span><h3>Global Real Estate</h3><p>Discover property opportunities to buy, sell, rent, lease and invest.</p></div><span class="go">Explore properties →</span></a>
+<a class="division pharma" href="#pharma-info"><div><span class="icon">💊</span><h3>Pharma Exports</h3><p>Connect pharmaceutical manufacturers, exporters, importers and distributors.</p></div><span class="go">Explore pharma →</span></a>
+<a class="division market" href="#market-info"><div><span class="icon">🛍</span><h3>Global Marketplace</h3><p>Discover products, services, sellers and international trade opportunities.</p></div><span class="go">Explore marketplace →</span></a>
+<a class="division business" href="#business-info"><div><span class="icon">▣</span><h3>Business Solutions</h3><p>Business connections, corporate resources, compliance and global expansion.</p></div><span class="go">Explore business →</span></a>
+</div>
+<div class="quick-services" id="services">
+<a class="quick" href="https://chatgpt.com/" target="_blank" rel="noopener"><span>✦</span><div><b>AI Discovery</b><small>Ask · Learn · Create</small></div></a>
+<a class="quick" href="https://news.google.com/" target="_blank" rel="noopener"><span>📰</span><div><b>Global News</b><small>Explore headlines</small></div></a>
+<a class="quick" href="https://www.youtube.com/" target="_blank" rel="noopener"><span>▶</span><div><b>Videos</b><small>Watch and discover</small></div></a>
+<a class="quick" href="https://images.google.com/" target="_blank" rel="noopener"><span>▧</span><div><b>Images</b><small>Visual discovery</small></div></a>
+<a class="quick" href="https://maps.google.com/" target="_blank" rel="noopener"><span>⌖</span><div><b>Maps & Places</b><small>Explore locations</small></div></a>
+<a class="quick" href="https://scholar.google.com/" target="_blank" rel="noopener"><span>▤</span><div><b>Knowledge</b><small>Research resources</small></div></a>
+</div>
+<div class="info-band" id="about">
+<div id="legal-info"><h3>Legal services for people and organisations</h3><p>Discover legal information, document-support resources and connections with qualified professionals in the relevant jurisdiction. Legal advice and representation must be provided by locally authorised practitioners.</p><a href="https://www.google.com/search?q=lawyers+legal+services+near+me" target="_blank" rel="noopener">Find legal resources →</a></div>
+<div id="estate-info"><h3>Real estate opportunities worldwide</h3><p>Explore residential, commercial and land opportunities. Independently verify ownership, title, approvals, listing accuracy and transaction terms before proceeding.</p><a href="https://www.google.com/search?q=global+real+estate+property+listings" target="_blank" rel="noopener">Discover property resources →</a></div>
+<div id="pharma-info"><h3>Pharmaceutical export connections</h3><p>Connect around finished formulations, APIs, generics, medical devices, manufacturers, importers and distributors. Verify licences, GMP status, product registration and destination-country rules before trade.</p><a href="https://www.google.com/search?q=pharmaceutical+exporters+manufacturers+APIs" target="_blank" rel="noopener">Explore pharma trade →</a></div>
+<div id="market-info"><h3>Commerce and marketplace</h3><p>Discover product categories, sellers and services. Seller storefronts, order management, commissions and payment processing are planned platform capabilities requiring secure backend integration.</p><a href="https://www.google.com/shopping" target="_blank" rel="noopener">Explore shopping →</a></div>
+<div id="business-info"><h3>Business and corporate solutions</h3><p>Explore company services, commercial opportunities, compliance resources, professional connections and international expansion information.</p><a href="https://www.google.com/search?q=global+business+services" target="_blank" rel="noopener">Explore business resources →</a></div>
+<div id="partner"><h3>Partner with ATLAS</h3><p>Seller onboarding, professional profiles, partner enquiries and paid business listings can be introduced as verified services in the next platform build.</p><a href="#home">Return to ATLAS search ↑</a></div>
+</div>
+<div class="metrics"><div class="metric"><strong>Global</strong><span>Discovery reach</span></div><div class="metric"><strong>5 Divisions</strong><span>Connected solutions</span></div><div class="metric"><strong>Commerce</strong><span>Marketplace vision</span></div><div class="metric"><strong>Professional</strong><span>Service connections</span></div><div class="metric"><strong>Worldwide</strong><span>Opportunity network</span></div></div>
+</section>
+<div class="bottom"><strong>ATLAS 3.0 · GLOBAL DISCOVERY. GLOBAL SOLUTIONS.</strong><p>CONNECTING PEOPLE · SOLVING PROBLEMS · CREATING OPPORTUNITIES WORLDWIDE</p></div>
+</main>
+<footer><b>ATLAS 3.0 — GLOBAL DISCOVERY & SOLUTIONS PLATFORM</b><p><a href="#home">Home</a><a href="#solutions">Solutions</a><a href="#services">Services</a><a href="#partner">Partner</a></p><span>Platform concept: listings, professional services, trade and payments require verification, operational systems and applicable regulatory compliance.</span></footer>
+<script>
+let mode='web';
+const engines={
+web:q=>'https://www.google.com/search?q='+encodeURIComponent(q),
+ai:q=>'https://chatgpt.com/?q='+encodeURIComponent(q),
+shopping:q=>'https://www.google.com/search?tbm=shop&q='+encodeURIComponent(q),
+videos:q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q),
+news:q=>'https://news.google.com/search?q='+encodeURIComponent(q),
+legal:q=>'https://www.google.com/search?q='+encodeURIComponent(q+' legal services lawyer'),
+property:q=>'https://www.google.com/search?q='+encodeURIComponent(q+' real estate property'),
+pharma:q=>'https://www.google.com/search?q='+encodeURIComponent(q+' pharmaceutical exporters manufacturers APIs'),
+business:q=>'https://www.google.com/search?q='+encodeURIComponent(q+' business services')
+};
+document.querySelectorAll('.channel').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.channel').forEach(item=>item.classList.remove('active'));button.classList.add('active');mode=button.dataset.mode;document.getElementById('query').focus()}));
+document.getElementById('search').addEventListener('submit',event=>{event.preventDefault();const term=document.getElementById('query').value.trim();if(term)window.open(engines[mode](term),'_blank','noopener')});
+document.getElementById('menu').addEventListener('click',()=>document.getElementById('nav').classList.toggle('open'));
+document.querySelectorAll('#nav a').forEach(link=>link.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
+</script>
+</body></html>
