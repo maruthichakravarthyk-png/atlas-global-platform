@@ -1,221 +1,182 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d20">
-<meta name="description" content="ATLAS — Discover, connect and explore a world of knowledge.">
-<title>ATLAS — Global Discovery</title>
-<style>
-:root{--bg:#080d20;--panel:#101a34;--muted:#a9b6d2;--white:#f7f9ff;--cyan:#42d7ff;--violet:#9a70ff;--pink:#ff58bd;--gold:#ffca68;--green:#62e6b1}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#1b2350 0%,#0b1127 42%,#070b18 100%);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
-a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
-header{display:flex;align-items:center;justify-content:space-between;padding:22px 0;gap:18px}
-.brand{display:flex;align-items:center;gap:11px;font-size:27px;font-weight:900;letter-spacing:2px}
-.logo{width:42px;height:42px;border-radius:14px;background:conic-gradient(from 210deg,#42d7ff,#806cff,#ff58bd,#ffca68,#62e6b1,#42d7ff);display:grid;place-items:center;color:#091025;font-weight:1000;box-shadow:0 0 28px #806cff66}
-.brand span:last-child{background:linear-gradient(90deg,#fff,#79e6ff 35%,#c49aff 68%,#ff8ccf);background-clip:text;color:transparent}
-nav{display:flex;gap:24px;color:#c3cde4;font-size:14px}nav a:hover{color:#fff}
-.header-cta{border:1px solid #ffffff30;border-radius:999px;padding:10px 16px;font-size:13px;background:#ffffff0b}
-.hero{text-align:center;padding:55px 0 28px;position:relative;overflow:hidden}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #8d8cff55;background:#8d8cff12;border-radius:999px;padding:8px 14px;color:#d8d5ff;font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
-.pulse{width:7px;height:7px;border-radius:50%;background:#69e9c0;box-shadow:0 0 12px #69e9c0}
-h1{font-size:clamp(42px,7vw,78px);line-height:1.02;letter-spacing:-3px;margin:24px 0 14px}
-.gradient{background:linear-gradient(95deg,#50ddff 5%,#9a7aff 42%,#ff69c5 72%,#ffcb72);background-clip:text;color:transparent}
-.sub{max-width:650px;margin:0 auto;color:#b7c3dd;font-size:clamp(15px,2vw,18px);line-height:1.7}
-.globe-area{height:190px;display:grid;place-items:center;position:relative;margin:12px auto 0}
-.globe{width:150px;height:150px;border-radius:50%;position:relative;background:radial-gradient(circle at 32% 28%,#b3f5ff 0,#39b8ed 12%,#3262cb 38%,#20245f 68%,#111635 100%);box-shadow:inset -20px -12px 32px #030819aa,0 0 35px #5d79ff77,0 0 85px #5a5fff44;animation:float 5s ease-in-out infinite}
-.globe:before,.globe:after{content:"";position:absolute;inset:12px 30px;border:1px solid #a6eaff88;border-radius:50%;transform:rotate(28deg)}
-.globe:after{inset:0 43px;border-color:#b4c6ff77;transform:rotate(-22deg)}
-.orbit{position:absolute;width:230px;height:76px;border:1px solid #b7a6ff77;border-radius:50%;transform:rotate(-18deg);box-shadow:0 0 18px #806cff33}
-.orbit:after{content:"";position:absolute;width:8px;height:8px;background:#ff83d2;border-radius:50%;top:9px;left:30px;box-shadow:0 0 15px #ff83d2}
-@keyframes float{50%{transform:translateY(-8px)}}
-.search-shell{max-width:780px;margin:0 auto;background:#111a32;border:1px solid #a5b9ff44;border-radius:22px;padding:9px;box-shadow:0 18px 70px #0008,0 0 35px #746dff22}
-.search-row{display:flex;gap:8px;align-items:center}
-.search-icon{padding-left:14px;color:#8fdfff;font-size:22px}
-#query{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;font-size:17px;padding:16px 8px}
-#query::placeholder{color:#8492b2}
-#searchButton{border:0;border-radius:15px;padding:15px 24px;color:#081126;font-weight:800;font-size:15px;background:linear-gradient(110deg,#49dfff,#8e8aff 52%,#ff78c8);cursor:pointer;box-shadow:0 5px 22px #7a80ff44}
-#searchButton:disabled{opacity:.6;cursor:wait}
-.hint{color:#8795b4;font-size:12px;margin:12px 0 0}
-.categories{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:24px auto 0}
-.category{border:1px solid #ffffff20;background:#ffffff09;border-radius:999px;padding:10px 16px;color:#dbe4fa;font-size:13px;cursor:pointer}
-.category:hover,.category.active{border-color:#9a8affaa;background:#8b78ff20}
-.section{padding:38px 0}
-.section-title{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px}
-.section-title h2{margin:0;font-size:25px}.section-title p{margin:6px 0 0;color:var(--muted);font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.tile{border:1px solid #ffffff1c;background:linear-gradient(145deg,#182344cc,#10172cdd);border-radius:20px;padding:20px;min-height:140px;transition:.2s}
-.tile:hover{transform:translateY(-3px);border-color:#8c8bff88}
-.tile .symbol{font-size:25px;margin-bottom:13px}.tile h3{margin:0 0 7px;font-size:16px}.tile p{margin:0;color:#aab7d2;font-size:13px;line-height:1.55}
-#result{display:none;margin-top:24px;text-align:left}
-.result-card{padding:17px 18px;margin:12px 0;border:1px solid #ffffff1c;border-radius:15px;background:#111d38}
-.result-card h3{margin:0 0 7px;font-size:17px}.result-card a{color:#75dcff}.result-card p{margin:0;color:#bdc9df;line-height:1.6;font-size:14px}
-.status{color:#b8c5df;font-size:14px;padding:14px 4px}
-.founder{display:flex;align-items:center;gap:20px;border:1px solid #ffffff22;border-radius:22px;padding:24px;background:linear-gradient(110deg,#17264a,#191637 60%,#301a3b)}
-.avatar{width:72px;height:72px;flex:0 0 72px;border-radius:22px;display:grid;place-items:center;background:linear-gradient(135deg,#49dfff,#9a70ff,#ff58bd);font-size:25px;font-weight:900;color:#071126}
-.founder h2{margin:0 0 5px;font-size:20px}.founder p{margin:5px 0;color:#b8c5df;font-size:13px;line-height:1.5}
-footer{border-top:1px solid #ffffff17;margin-top:36px;padding:24px 0 36px;color:#8492ae;font-size:12px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
-@media(max-width:700px){nav{display:none}.hero{padding-top:36px}h1{letter-spacing:-2px}.globe-area{height:165px}.globe{width:125px;height:125px}.orbit{width:195px}.grid{grid-template-columns:1fr 1fr}.tile{padding:16px;min-height:150px}.founder{align-items:flex-start}}
-@media(max-width:430px){.grid{grid-template-columns:1fr}.search-row{gap:3px}.search-icon{padding-left:8px}#query{font-size:15px;padding:14px 5px}#searchButton{padding:14px 15px}.section-title{display:block}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d20">
+  <meta name="description" content="ATLAS is a global discovery platform for exploring web information, AI answers, news, images, videos and knowledge.">
+  <meta property="og:title" content="ATLAS — Global Discovery">
+  <meta property="og:description" content="Explore beyond the ordinary. Discover knowledge, ideas and information from around the world.">
+  <title>ATLAS — Global Discovery</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080d20;
+      --panel: #101a34;
+      --panel2: #121e3c;
+      --muted: #aebbd4;
+      --line: rgba(205,220,255,.16);
+      --cyan: #62d7f5;
+      --pink: #e77be8;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100vh; color: #f7f8ff;
+      background: radial-gradient(ellipse at 50% 30%, #172451 0%, var(--bg) 58%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(100% - 36px, 1000px); margin: 0 auto; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:18px; padding:28px 0 18px; }
+    .brand { display:flex; align-items:center; gap:14px; font-size: clamp(25px, 5vw, 38px); font-weight:850; letter-spacing:5px; }
+    .logo {
+      width:58px; height:58px; border-radius:19px; display:grid; place-items:center;
+      color:#071126; font-size:34px; font-weight:900; letter-spacing:0;
+      background:linear-gradient(135deg,#f05dc9,#6c78ff 48%,#3fe4c4);
+      box-shadow:0 8px 35px #566cff44;
+    }
+    .top-link { border:1px solid var(--line); border-radius:30px; padding:13px 20px; color:#e6edff; background:#ffffff08; }
+    main { text-align:center; padding:62px 0 70px; }
+    .eyebrow { display:inline-flex; align-items:center; gap:10px; border:1px solid #7d8be966; border-radius:30px; padding:12px 22px; color:#cbd6f1; letter-spacing:3px; font-size:13px; }
+    .dot { width:10px; height:10px; border-radius:50%; background:#55e7c3; box-shadow:0 0 14px #55e7c3; }
+    h1 { font-size:clamp(42px, 8vw, 76px); line-height:1.05; letter-spacing:-3px; margin:42px auto 20px; max-width:850px; }
+    .gradient { background:linear-gradient(90deg,#4edcf2,#9c72ff,#f18acb); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .intro { color:#c1cce2; font-size:clamp(17px, 2.5vw, 22px); line-height:1.65; max-width:760px; margin:0 auto 35px; }
+    .orb {
+      width:180px; height:180px; margin:28px auto 42px; border-radius:50%; position:relative;
+      background:radial-gradient(circle at 35% 28%,#8ef7ff 0%,#22a8ef 18%,#254caa 48%,#10183e 75%);
+      box-shadow:0 0 65px #438bff66, inset -18px -18px 35px #060c2c;
+    }
+    .orb:before,.orb:after { content:""; position:absolute; inset:24px -38px; border:1px solid #9ab7ff99; border-radius:50%; transform:rotate(-25deg); }
+    .orb:after { inset:5px 42px; transform:rotate(24deg); }
+    .search-box {
+      display:flex; align-items:center; gap:12px; max-width:760px; margin:0 auto;
+      padding:12px 14px 12px 22px; border:1px solid #8495ca66; border-radius:28px;
+      background:linear-gradient(110deg,#141e3b,#10172f); box-shadow:0 12px 45px #0005;
+    }
+    .search-icon { color:#75dff7; font-size:24px; }
+    input {
+      flex:1; min-width:0; background:transparent; border:0; outline:0; color:white;
+      font:inherit; font-size:20px; padding:12px 0;
+    }
+    input::placeholder { color:#8796b5; }
+    .search-button {
+      border:0; border-radius:22px; padding:17px 28px; color:#081127; font-weight:800;
+      font-size:17px; background:linear-gradient(110deg,#50d9f5,#b66cff 65%,#ef80c9); cursor:pointer;
+    }
+    .hint { color:#9ba9c5; font-size:14px; line-height:1.5; margin:18px auto 30px; }
+    .categories { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; max-width:720px; margin:0 auto; }
+    .category {
+      border:1px solid var(--line); border-radius:30px; padding:14px 20px; color:#dce5fb;
+      background:#ffffff08; font-size:17px; cursor:pointer; transition:.2s;
+    }
+    .category:hover,.category.active { border-color:#a38cff; background:#7169d52b; box-shadow:0 0 22px #8377ff22; }
+    .results { display:none; text-align:left; max-width:760px; margin:48px auto 0; }
+    .results h2 { font-size:25px; margin:0 0 18px; }
+    .result-card { border:1px solid var(--line); border-radius:18px; padding:20px; background:#121e3c; margin:12px 0; }
+    .result-card p { color:var(--muted); line-height:1.6; margin:8px 0 0; }
+    .result-card a { color:var(--cyan); font-weight:750; }
+    footer { border-top:1px solid var(--line); color:#8f9db9; text-align:center; padding:24px 0 34px; font-size:13px; }
+    @media (max-width:560px) {
+      header { padding-top:20px; }
+      .logo { width:48px; height:48px; border-radius:15px; font-size:29px; }
+      .brand { gap:10px; letter-spacing:3px; }
+      .top-link { padding:11px 13px; font-size:13px; }
+      main { padding-top:48px; }
+      h1 { letter-spacing:-2px; margin-top:34px; }
+      .orb { width:150px; height:150px; margin-bottom:32px; }
+      .search-box { padding:9px 9px 9px 15px; border-radius:22px; gap:8px; }
+      input { font-size:17px; }
+      .search-button { padding:15px 17px; font-size:15px; border-radius:17px; }
+      .category { padding:12px 15px; font-size:15px; }
+    }
+  </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <a class="brand" href="#" aria-label="ATLAS home"><span class="logo">A</span><span>ATLAS</span></a>
-  <nav><a href="#discover">Discover</a><a href="#services">Explore</a><a href="#founder">About</a></nav>
-  <a class="header-cta" href="#discover">Global Discovery ↗</a>
-</header>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#" aria-label="ATLAS home"><span class="logo">A</span><span>ATLAS</span></a>
+      <a class="top-link" href="#discover">Global Discovery ↗</a>
+    </header>
 
-<main>
-<section class="hero" id="discover">
-  <div class="eyebrow"><span class="pulse"></span> A new perspective on discovery</div>
-  <h1>Explore beyond<br><span class="gradient">the ordinary.</span></h1>
-  <p class="sub">One destination to discover knowledge, explore ideas and connect with information from around the world.</p>
-  <div class="globe-area" aria-label="Decorative glowing digital globe"><div class="orbit"></div><div class="globe"></div></div>
+    <main id="discover">
+      <div class="eyebrow"><span class="dot"></span> A NEW PERSPECTIVE ON DISCOVERY</div>
+      <h1>Explore beyond<br><span class="gradient">the ordinary.</span></h1>
+      <p class="intro">One destination to discover knowledge, explore ideas and connect with information from around the world.</p>
+      <div class="orb" aria-hidden="true"></div>
 
-  <div class="search-shell">
-    <form class="search-row" id="searchForm">
-      <span class="search-icon">⌕</span>
-      <input id="query" type="search" placeholder="What would you like to discover today?" autocomplete="off" aria-label="Search ATLAS">
-      <button id="searchButton" type="submit">Search ↗</button>
-    </form>
+      <form class="search-box" id="searchForm">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="query" type="search" placeholder="What would you like to discover?" aria-label="Search query" autocomplete="off" required>
+        <button class="search-button" type="submit">Search ↗</button>
+      </form>
+      <p class="hint">Choose a discovery channel, enter a topic, place, person or question, and search.</p>
+
+      <div class="categories" role="group" aria-label="Search category">
+        <button class="category active" type="button" data-mode="web">🌐 Web</button>
+        <button class="category" type="button" data-mode="ai">✦ AI</button>
+        <button class="category" type="button" data-mode="news">📰 News</button>
+        <button class="category" type="button" data-mode="images">▧ Images</button>
+        <button class="category" type="button" data-mode="videos">▶ Videos</button>
+        <button class="category" type="button" data-mode="knowledge">◇ Knowledge</button>
+      </div>
+
+      <section class="results" id="results" aria-live="polite">
+        <h2 id="resultsTitle">Choose a search channel</h2>
+        <div class="result-card">
+          <a id="resultLink" href="#" target="_blank" rel="noopener noreferrer">Open search results ↗</a>
+          <p id="resultDescription">Your search will open in the selected discovery service.</p>
+        </div>
+      </section>
+    </main>
+    <footer>ATLAS Global Discovery · Explore beyond the ordinary</footer>
   </div>
-  <p class="hint">Start with a topic, place, person or question · Initial search prototype powered by Wikipedia</p>
-  <div class="categories">
-    <button class="category active" data-search="Web">🌐 Web</button>
-    <button class="category" data-search="Artificial intelligence">✦ AI</button>
-    <button class="category" data-search="World news">📰 News</button>
-    <button class="category" data-search="Images">▧ Images</button>
-    <button class="category" data-search="Videos">▶ Videos</button>
-    <button class="category" data-search="Knowledge">◈ Knowledge</button>
-  </div>
-  <div id="result" aria-live="polite"></div>
-</section>
 
-<section class="section" id="services">
-  <div class="section-title"><div><h2>Discover more with ATLAS</h2><p>A connected starting point for your curiosity.</p></div></div>
-  <div class="grid">
-    <article class="tile"><div class="symbol">🌐</div><h3>Explore the web</h3><p>Find background knowledge and useful starting points for further research.</p></article>
-    <article class="tile"><div class="symbol">✦</div><h3>AI intelligence</h3><p>A future space for AI-assisted discovery, explanations and summaries.</p></article>
-    <article class="tile"><div class="symbol">📰</div><h3>World news</h3><p>Stay curious about events, ideas and developments around the world.</p></article>
-    <article class="tile"><div class="symbol">▧</div><h3>Visual discovery</h3><p>A future destination for image discovery and visual exploration.</p></article>
-    <article class="tile"><div class="symbol">▶</div><h3>Video discovery</h3><p>Find learning and entertainment resources as this service develops.</p></article>
-    <article class="tile"><div class="symbol">◈</div><h3>Knowledge hub</h3><p>Explore topics across science, culture, technology and society.</p></article>
-  </div>
-</section>
+  <script>
+    (() => {
+      const input = document.getElementById('query');
+      const form = document.getElementById('searchForm');
+      const buttons = [...document.querySelectorAll('.category')];
+      const results = document.getElementById('results');
+      const title = document.getElementById('resultsTitle');
+      const link = document.getElementById('resultLink');
+      const description = document.getElementById('resultDescription');
+      let mode = 'web';
 
-<section class="section" id="founder">
-  <div class="founder">
-    <div class="avatar">MCG</div>
-    <div><h2>K. Maruthi Chakravarthy Goud</h2><p>Founder &amp; Chairman — ATLAS</p><p>D.Pharm., B.A., LL.B., LL.M., (Ph.D)</p><p>Building a global platform for discovery, knowledge and connection.</p></div>
-  </div>
-</section>
-</main>
-<footer><span>© 2026 ATLAS. A global discovery vision.</span><span>Discover · Connect · Explore</span></footer>
-</div>
-<script>
-const form = document.getElementById("searchForm");
-const input = document.getElementById("query");
-const result = document.getElementById("result");
-const searchButton = document.getElementById("searchButton");
+      const destinations = {
+        web: { label: 'Web', url: q => 'https://www.google.com/search?q=' + q, note: 'Search the web with Google.' },
+        ai: { label: 'AI discovery', url: q => 'https://www.perplexity.ai/search?q=' + q, note: 'Explore an AI-assisted answer and related sources with Perplexity.' },
+        news: { label: 'News', url: q => 'https://news.google.com/search?q=' + q, note: 'Find current news coverage with Google News.' },
+        images: { label: 'Images', url: q => 'https://www.google.com/search?tbm=isch&q=' + q, note: 'Discover image results with Google Images.' },
+        videos: { label: 'Videos', url: q => 'https://www.youtube.com/results?search_query=' + q, note: 'Find videos on YouTube.' },
+        knowledge: { label: 'Knowledge', url: q => 'https://en.wikipedia.org/w/index.php?search=' + q, note: 'Explore encyclopaedia articles on Wikipedia.' }
+      };
 
-function cleanSnippet(html) {
-  const element = document.createElement("div");
-  element.innerHTML = html;
-  return element.textContent || element.innerText || "";
-}
+      buttons.forEach(button => {
+        button.addEventListener('click', () => {
+          mode = button.dataset.mode;
+          buttons.forEach(item => item.classList.toggle('active', item === button));
+          input.focus();
+        });
+      });
 
-async function searchAtlas(term) {
-  const query = (term || input.value).trim();
-  result.style.display = "block";
-  result.replaceChildren();
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        const raw = input.value.trim();
+        if (!raw) { input.focus(); return; }
+        const encoded = encodeURIComponent(raw);
+        const destination = destinations[mode];
+        const target = destination.url(encoded);
 
-  if (!query) {
-    result.textContent = "Please enter a topic to search.";
-    input.focus();
-    return;
-  }
-
-  searchButton.disabled = true;
-  searchButton.textContent = "Searching…";
-  const status = document.createElement("div");
-  status.className = "status";
-  status.textContent = 'ATLAS is searching for "' + query + '"…';
-  result.appendChild(status);
-
-  try {
-    const endpoint = "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=" +
-      encodeURIComponent(query) + "&format=json&origin=*&srlimit=8";
-    const response = await fetch(endpoint);
-    if (!response.ok) throw new Error("Search service unavailable");
-    const data = await response.json();
-    const items = data && data.query && data.query.search ? data.query.search : [];
-    result.replaceChildren();
-
-    const heading = document.createElement("h2");
-    heading.textContent = "Search results for “" + query + "”";
-    heading.style.fontSize = "21px";
-    result.appendChild(heading);
-
-    if (!items.length) {
-      const empty = document.createElement("p");
-      empty.className = "status";
-      empty.textContent = "No results found. Try a different search.";
-      result.appendChild(empty);
-      return;
-    }
-
-    items.forEach(item => {
-      const card = document.createElement("article");
-      card.className = "result-card";
-      const title = document.createElement("h3");
-      const link = document.createElement("a");
-      link.href = "https://en.wikipedia.org/?curid=" + encodeURIComponent(item.pageid);
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = item.title;
-      title.appendChild(link);
-      const description = document.createElement("p");
-      description.textContent = cleanSnippet(item.snippet);
-      card.append(title, description);
-      result.appendChild(card);
-    });
-
-    const note = document.createElement("p");
-    note.className = "hint";
-    note.textContent = "Prototype results are provided by Wikipedia. Broader web search and AI services are future integration stages.";
-    result.appendChild(note);
-  } catch (error) {
-    result.replaceChildren();
-    const message = document.createElement("p");
-    message.className = "status";
-    message.textContent = "Search is temporarily unavailable. Please check your connection and try again.";
-    result.appendChild(message);
-  } finally {
-    searchButton.disabled = false;
-    searchButton.textContent = "Search ↗";
-  }
-}
-
-form.addEventListener("submit", event => {
-  event.preventDefault();
-  searchAtlas();
-});
-
-document.querySelectorAll(".category").forEach(button => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll(".category").forEach(item => item.classList.remove("active"));
-    button.classList.add("active");
-    const topic = button.dataset.search;
-    if (topic !== "Web") {
-      input.value = topic;
-      searchAtlas(topic);
-    } else {
-      input.focus();
-    }
-  });
-});
-</script>
+        title.textContent = destination.label + ' search for "' + raw + '"';
+        link.href = target;
+        link.textContent = 'Open ' + destination.label + ' results ↗';
+        description.textContent = destination.note + ' ATLAS opens the selected service in a new tab.';
+        results.style.display = 'block';
+        window.open(target, '_blank', 'noopener,noreferrer');
+      });
+    })();
+  </script>
 </body>
 </html>
