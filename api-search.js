@@ -1,38 +1,45 @@
 
 
+const ATLAS_INDEX = [
+  {
+    title: "ATLAS 3.0 Global Platform",
+    snippet: "Discover information, knowledge and global digital services.",
+    url: "#home"
+  },
+  {
+    title: "Global Legal Services",
+    snippet: "Legal information, professional assistance and solutions.",
+    url: "#solutions"
+  },
+  {
+    title: "Global Real Estate",
+    snippet: "Explore property opportunities and real estate projects.",
+    url: "#solutions"
+  },
+  {
+    title: "Pharmaceutical Exports",
+    snippet: "Discover pharmaceutical products and export opportunities.",
+    url: "#solutions"
+  },
+  {
+    title: "Global Commerce",
+    snippet: "Explore international trade and business opportunities.",
+    url: "#solutions"
+  }
+];
+
 const ATLAS_API = {
   async search(query) {
-    const q = query.trim();
+    const words = query.toLowerCase().trim().split(/\s+/);
 
-    if (!q) return [];
+    if (!query.trim()) return [];
 
-    const url =
-      "https://en.wikipedia.org/w/api.php" +
-      "?action=query&list=search&srsearch=" +
-      encodeURIComponent(q) +
-      "&format=json&origin=*&srlimit=10";
+    return ATLAS_INDEX.filter(item => {
+      const content =
+        (item.title + " " + item.snippet).toLowerCase();
 
-    try {
-      const response = await fetch(url);
-
-      if (!response.ok) {
-        throw new Error("Search service unavailable");
-      }
-
-      const data = await response.json();
-
-      return (data.query?.search || []).map(item => ({
-        title: item.title,
-        snippet: item.snippet.replace(/<[^>]*>/g, ""),
-        url:
-          "https://en.wikipedia.org/wiki/" +
-          encodeURIComponent(item.title.replace(/ /g, "_")),
-        source: "Wikipedia"
-      }));
-    } catch (error) {
-      console.error("ATLAS Search:", error);
-      return [];
-    }
+      return words.some(word => content.includes(word));
+    });
   }
 };
 
