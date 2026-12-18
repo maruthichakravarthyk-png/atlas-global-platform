@@ -1,6 +1,6 @@
 
 
-export async function onRequestGet({ request }) {
+export async function onRequestGet({ request, env }) {
   const url = new URL(request.url);
   const query = url.searchParams.get("q")?.trim();
 
@@ -18,34 +18,51 @@ export async function onRequestGet({ request }) {
     );
   }
 
+  const apiKey = env.FIRECRAWL_API_KEY;
+
+  if (!apiKey) {
+    return Response.json(
+      { error: "Search service is not configured." },
+      { status: 500 }
+    );
+  }
+
   try {
-    const api = new URL("https://en.wikipedia.org/w/api.php");
-
-    api.searchParams.set("action", "query");
-    api.searchParams.set("list", "search");
-    api.searchParams.set("srsearch", query);
-    api.searchParams.set("srlimit", "10");
-    api.searchParams.set("format", "json");
-    api.searchParams.set("origin", "*");
-
-    const response = await fetch(api.toString());
+    const response = await fetch(
+      "https://api.firecrawl.dev/v2/search",
+      {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${apiKey}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          query,
+          limit: 10,
+          sources: [{ type: "web" }]
+        })
+      }
+    );
 
     if (!response.ok) {
-      throw new Error("Search provider unavailable");
+      return Response.json(
+        { error: "Search provider returned an error." },
+        { status: 502 }
+      );
     }
 
     const data = await response.json();
+    const webResults = data.data?.web || [];
 
-    const results = (data.query?.search || []).map(item => ({
-      title: item.title,
-      snippet: item.snippet.replace(/<[^>]*>/g, ""),
-      url: `https://en.wikipedia.org/wiki/${encodeURIComponent(
-        item.title.replace(/ /g, "_")
-      )}`
-    }));
+    const results = webResults.map(item => ({
+      title: item.title || "Untitled result",
+      snippet: item.description || "",
+      url: item.url || ""
+    })).filter(item => item.url);
 
     return Response.json({
       engine: "ATLAS 3.0",
+      provider: "Firecrawl",
       query,
       count: results.length,
       results
