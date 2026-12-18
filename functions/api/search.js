@@ -1,4 +1,4 @@
-JavaScript
+
 
 export async function onRequestGet({ request }) {
   const url = new URL(request.url);
