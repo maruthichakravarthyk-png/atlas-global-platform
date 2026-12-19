@@ -179,7 +179,7 @@ if (form && input) {
         const description = document.createElement("p");
         
 
-description.textContent = (item.snippet || "").replace(/https?:\/\/\S+/g, "").replace(/\[\d+\]/g, "").replace(/[#*_`]/g, "").replace(/\s+/g, " ").trim();       card.appendChild(description);
+description.textContent = (item.snippet || "").replace(/https?:\/\/\S+/g, "").replace(/[\[\]()*_`#]/g, " ").replace(/\s+/g, " ").trim();
 card.appendChild(description);
         resultsBox.appendChild(card);
       });
