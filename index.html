@@ -177,7 +177,8 @@ if (form && input) {
         card.appendChild(title);
 
         const description = document.createElement("p");
-        description.textContent = item.snippet || "";
+        
+description.textContent = (item.snippet || "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[#*_`]/g, "").replace(/\s+/g, " ").trim();
         card.appendChild(description);
 
         resultsBox.appendChild(card);
