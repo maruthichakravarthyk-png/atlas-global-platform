@@ -181,7 +181,9 @@ if (form && input) {
 
 
 
-description.textContent = String(item.snippet || "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\[\[.*?\]\]/g, "").replace(/\s+/g, " ").trim();
+
+
+description.textContent = String(item.snippet || "").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/\[\[[^\]]*\]\]/g, "").replace(/[*_`#>]/g, "").replace(/\s+/g, " ").trim();
 
 card.appendChild(description);
         resultsBox.appendChild(card);
