@@ -101,6 +101,99 @@ footer{border-top:1px solid rgba(87,167,255,.2);padding:22px 4%;text-align:cente
 </main>
 <footer>© 2026 ATLAS 3.0. All Rights Reserved. &nbsp; | &nbsp; Global Discovery &amp; Solutions</footer>
 <script>
+JavaScript
+
+const form = document.getElementById("searchForm");
+const input = document.getElementById("searchInput");
+
+if (form && input) {
+  let resultsBox = document.getElementById("atlasResults");
+
+  if (!resultsBox) {
+    resultsBox = document.createElement("div");
+    resultsBox.id = "atlasResults";
+    resultsBox.style.cssText =
+      "max-width:1100px;margin:20px auto;padding:16px;color:white;";
+    form.insertAdjacentElement("afterend", resultsBox);
+  }
+
+  form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    const query = input.value.trim();
+    if (!query) {
+      input.focus();
+      return;
+    }
+
+    resultsBox.innerHTML = "";
+    const status = document.createElement("p");
+    status.textContent = "ATLAS 3.0 is searching the world...";
+    resultsBox.appendChild(status);
+
+    try {
+      const response = await fetch(
+        "/api/search?q=" + encodeURIComponent(query)
+      );
+
+      if (!response.ok) {
+        throw new Error("Search service error: " + response.status);
+      }
+
+      const data = await response.json();
+      resultsBox.innerHTML = "";
+
+      if (!Array.isArray(data.results) || data.results.length === 0) {
+        resultsBox.textContent = "No results found. Try another search.";
+        return;
+      }
+
+      const heading = document.createElement("h2");
+      heading.textContent = "ATLAS Search Results";
+      resultsBox.appendChild(heading);
+
+      data.results.forEach(function (item) {
+        const card = document.createElement("article");
+        card.style.cssText =
+          "padding:15px;margin:12px 0;border:1px solid #087cff;border-radius:12px;";
+
+        const title = document.createElement("h3");
+        const link = document.createElement("a");
+        link.textContent = item.title || "Search result";
+
+        try {
+          const url = new URL(item.url);
+          if (url.protocol !== "https:" && url.protocol !== "http:") {
+            throw new Error("Invalid URL");
+          }
+          link.href = url.href;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+        } catch {
+          link.removeAttribute("href");
+        }
+
+        title.appendChild(link);
+        card.appendChild(title);
+
+        const description = document.createElement("p");
+        description.textContent = item.snippet || "";
+        card.appendChild(description);
+
+        resultsBox.appendChild(card);
+      });
+    } catch (error) {
+      resultsBox.textContent =
+        "Search unavailable: " + error.message +
+        ". Please try again.";
+    }
+  });
+
+}
+
+
+
+
 
 </script>
 </body>
