@@ -101,16 +101,7 @@ footer{border-top:1px solid rgba(87,167,255,.2);padding:22px 4%;text-align:cente
 </main>
 <footer>© 2026 ATLAS 3.0. All Rights Reserved. &nbsp; | &nbsp; Global Discovery &amp; Solutions</footer>
 <script>
-const menuToggle=document.getElementById('menuToggle');
-const navLinks=document.getElementById('navLinks');
-menuToggle.addEventListener('click',()=>navLinks.classList.toggle('open'));
-navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
-document.getElementById('searchForm').addEventListener('submit',function(e){
-  e.preventDefault();
-  const q=document.getElementById('searchInput').value.trim();
-  if(!q){document.getElementById('searchInput').focus();return;}
-  window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank','noopener');
-});
+
 </script>
 </body>
 </html>
