@@ -237,7 +237,9 @@ if (form && input) {
 
 
 
-description.textContent = String(item.snippet || "").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/\[\[[^\]]*\]\]/g, "").replace(/[*_`#>]/g, "").replace(/\s+/g, " ").trim();
+
+
+        description.textContent = String(item.snippet || item.description || "").replace(/https?:\/\/\S+/gi, "").replace(/\s+/g, " ").trim().slice(0, 260) || "Open this result to view the website.";
 
 card.appendChild(description);
         resultsBox.appendChild(card);
