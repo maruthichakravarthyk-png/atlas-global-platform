@@ -339,6 +339,61 @@ document.getElementById("atlasCategory").addEventListener("change",function(){
 });
 </script>
 
+<section id="atlas-seller-registration" style="background:#0b1d42;color:white;padding:35px 20px;margin:30px 0;border-radius:20px;text-align:center;">
+  <h2 style="color:#ffdc4d;">ATLAS GLOBAL SELLER REGISTRATION</h2>
+  <p>Register your brand and products with ATLAS.</p>
+
+  <form id="atlasSellerForm" style="max-width:550px;margin:auto;text-align:left;">
+    <label>Seller / Company Name</label>
+    <input required name="seller" placeholder="Enter your name or company" style="width:100%;padding:14px;margin:8px 0 18px;border-radius:10px;">
+
+    <label>Contact Number</label>
+    <input required name="phone" type="tel" placeholder="Enter contact number" style="width:100%;padding:14px;margin:8px 0 18px;border-radius:10px;">
+
+    <label>Brand Name</label>
+    <input required name="brand" placeholder="Enter brand name" style="width:100%;padding:14px;margin:8px 0 18px;border-radius:10px;">
+
+    <label>Product Category</label>
+    <select required name="category" style="width:100%;padding:14px;margin:8px 0 18px;border-radius:10px;">
+      <option value="">Choose category</option>
+      <option>Vitamins & Nutrition</option>
+      <option>Skin Care</option>
+      <option>Hair Care</option>
+      <option>Body Care</option>
+      <option>Men's Wellness</option>
+      <option>Women's Wellness</option>
+      <option>Fitness & Nutrition</option>
+      <option>Beauty Products</option>
+      <option>Oral Care</option>
+      <option>Baby & Family Care</option>
+      <option>Hygiene Essentials</option>
+      <option>Natural & Organic Essentials</option>
+    </select>
+
+    <label>Product Details and Price</label>
+    <textarea required name="details" placeholder="Describe your products and prices" style="width:100%;padding:14px;margin:8px 0 18px;border-radius:10px;min-height:100px;"></textarea>
+
+    <button type="submit" style="width:100%;padding:16px;background:#ffdc4d;color:#07152f;border:0;border-radius:12px;font-weight:bold;font-size:17px;">
+      SUBMIT SELLER REGISTRATION
+    </button>
+  </form>
+</section>
+
+<script>
+document.getElementById("atlasSellerForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  const d=new FormData(this);
+  const message="ATLAS SELLER REGISTRATION\n"+
+  "Seller: "+d.get("seller")+"\n"+
+  "Phone: "+d.get("phone")+"\n"+
+  "Brand: "+d.get("brand")+"\n"+
+  "Category: "+d.get("category")+"\n"+
+  "Products and prices: "+d.get("details");
+  window.open("https://wa.me/919182210683?text="+encodeURIComponent(message),"_blank");
+});
+</script>
+
+
 
 </body>
 </html>
