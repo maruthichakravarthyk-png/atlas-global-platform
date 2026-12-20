@@ -296,5 +296,49 @@ card.appendChild(description);
 </section>
 
 
+<section id="atlas-catalogue" style="background:#071b3d;color:white;padding:30px 18px;text-align:center;border-radius:18px;margin:20px 0;">
+  <h2 style="color:#ffdc55;">ATLAS WELLNESS PRODUCT CATALOGUE</h2>
+  <p>Discover trusted wellness and everyday essentials.</p>
+
+  <select id="atlasCategory" style="width:100%;max-width:420px;padding:16px;border-radius:10px;font-size:16px;">
+    <option value="">Choose a product category</option>
+    <option>Vitamins & Nutrition</option>
+    <option>Skin Care</option>
+    <option>Hair Care</option>
+    <option>Body Care</option>
+    <option>Men's Wellness</option>
+    <option>Women's Wellness</option>
+    <option>Fitness & Nutrition</option>
+    <option>Beauty Products</option>
+    <option>Oral Care</option>
+    <option>Baby & Family Care</option>
+    <option>Hygiene Essentials</option>
+    <option>Natural & Organic Essentials</option>
+  </select>
+
+  <div id="atlasCatalogueMessage" style="margin:22px auto;max-width:500px;padding:20px;background:#102b55;border-radius:12px;">
+    Select a category to explore product listings.
+  </div>
+
+  <a href="https://wa.me/919182210683?text=I%20want%20to%20list%20my%20products%20on%20ATLAS"
+     style="display:inline-block;background:#ffdc55;color:#071b3d;padding:15px 22px;border-radius:10px;font-weight:bold;text-decoration:none;">
+    REGISTER AS A SELLER
+  </a>
+</section>
+
+<script>
+document.getElementById("atlasCategory").addEventListener("change",function(){
+  const category = this.value;
+  const message = document.getElementById("atlasCatalogueMessage");
+
+  if(category){
+    message.innerHTML = "<h3>" + category + "</h3><p>Product listings for this category will appear here as sellers join ATLAS.</p><p>Contact ATLAS to enquire about available products.</p><a style='color:#ffdc55;font-weight:bold;' href='https://wa.me/919182210683'>ENQUIRE ON WHATSAPP</a>";
+  }else{
+    message.textContent = "Select a category to explore product listings.";
+  }
+});
+</script>
+
+
 </body>
 </html>
