@@ -591,7 +591,10 @@ document.getElementById("atlasSellerForm").addEventListener("submit",function(e)
   <div id="eva-controls">
     <input id="eva-question" placeholder="Ask ATLAS EVA..."
       onkeydown="if(event.key==='Enter')evaSend()">
-    <button id="eva-send" onclick="evaSend()">SEND</button>
+   
+<button type="button" id="eva-mic" onclick="evaStartVoice()">🎙️</button> <button id="eva-send" onclick="evaSend()">SEND</button>
+  
+<button id="eva-send" onclick="evaSend()">SEND</button>  
   </div>
 </div>
 
@@ -649,9 +652,25 @@ if (s.includes('daughter') && (s.includes('right') || s.includes('property') || 
   return 'Welcome to ATLAS EVA. Please tell me the country and subject, such as divorce, family property, inheritance or civil law. I provide general legal information, not legal advice or representation.';
 }
 
+
 function evaAsk(q) {
   evaDisplay(q,'user');
-  evaDisplay(evaReply(q),'bot');
+  const answer = evaReply(q);
+  evaDisplay(answer,'bot');
+  evaSpeak(answer);
+}
+
+function evaSpeak(message) {
+  if (!('speechSynthesis' in window)) return;
+
+  window.speechSynthesis.cancel();
+
+  const speech = new SpeechSynthesisUtterance(message);
+  speech.lang = 'en-IN';
+  speech.rate = 1;
+  speech.pitch = 1;
+
+  window.speechSynthesis.speak(speech);
 }
 function evaSend() {
   const i=document.getElementById('eva-question');
@@ -659,6 +678,41 @@ function evaSend() {
   if(!q)return;
   evaAsk(q);
   i.value='';
+}
+
+
+function evaStartVoice() {
+  const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    alert('Voice recognition is not supported in this browser. Please try Chrome.');
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+  recognition.lang = navigator.language || 'en-IN';
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
+
+  const mic = document.getElementById('eva-mic');
+  mic.textContent = '🎙️ Listening...';
+
+  recognition.onresult = function(event) {
+    const transcript = event.results[0][0].transcript;
+    document.getElementById('eva-question').value = transcript;
+    evaSend();
+  };
+
+  recognition.onerror = function() {
+    alert('Voice recognition could not complete. Please try again.');
+  };
+
+  recognition.onend = function() {
+    mic.textContent = '🎙️';
+  };
+
+  recognition.start();
 }
 function evaDisplay(t,type) {
   const c=document.getElementById('eva-chat');
