@@ -199,6 +199,23 @@ if (form && input) {
       }
 
       const data = await response.json();
+      
+if (Array.isArray(data.results)) {
+  data.results = data.results.filter(item => {
+    try {
+      const host = new URL(item.url).hostname.toLowerCase();
+
+      return !(
+        host === "wikipedia.org" ||
+        host.endsWith(".wikipedia.org") ||
+        host === "wikimedia.org" ||
+        host.endsWith(".wikimedia.org")
+      );
+    } catch {
+      return false;
+    }
+  });
+}
       resultsBox.innerHTML = "";
 
       if (!Array.isArray(data.results) || data.results.length === 0) {
