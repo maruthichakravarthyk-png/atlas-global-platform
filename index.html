@@ -643,6 +643,34 @@ function evaDisplay(t,type) {
 
 
 
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const menu = document.getElementById('menuToggle');
+  const links = document.getElementById('navLinks');
+
+  if (menu && links) {
+    menu.addEventListener('click', function () {
+      links.style.display =
+        links.style.display === 'flex' ? 'none' : 'flex';
+    });
+  }
+
+  document.querySelectorAll('a[href="#home"]').forEach(function (link) {
+    link.addEventListener('click', function (event) {
+      event.preventDefault();
+      document.getElementById('home').scrollIntoView({
+        behavior: 'smooth'
+      });
+      if (links) links.style.display = 'none';
+    });
+  });
+});
+</script>
+
+
+
+
+
 
 
 
