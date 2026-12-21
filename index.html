@@ -227,8 +227,12 @@ if (Array.isArray(data.results)) {
       heading.textContent = "ATLAS Search Results";
       resultsBox.appendChild(heading);
 
+const seenUrls = new Set();
       data.results.forEach(function (item) {
-        const card = document.createElement("article");
+     
+const normalizedUrl = new URL(item.url).href.split("#")[0].replace(/\/$/, "").toLowerCase();
+if (seenUrls.has(normalizedUrl)) return;
+seenUrls.add(normalizedUrl);   const card = document.createElement("article");
         card.style.cssText =
           "padding:15px;margin:12px 0;border:1px solid #087cff;border-radius:12px;";
 
