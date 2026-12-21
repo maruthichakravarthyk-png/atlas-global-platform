@@ -490,5 +490,117 @@ document.getElementById("atlasSellerForm").addEventListener("submit",function(e)
   </a>
 </section>
 
+
+
+<!-- ATLAS EVA GLOBAL ASSISTANT -->
+<style>
+#eva-launcher {
+  position:fixed;right:18px;bottom:22px;z-index:9999;
+  background:linear-gradient(135deg,#ffdf00,#ff9d00);
+  color:#07152f;border:2px solid white;border-radius:50px;
+  padding:15px 22px;font-size:17px;font-weight:900;
+  box-shadow:0 4px 22px #00cfff88;cursor:pointer;
+}
+#eva-panel {
+  display:none;position:fixed;right:12px;bottom:85px;
+  width:min(350px,calc(100vw - 24px));height:480px;
+  z-index:9999;background:#07152f;color:white;
+  border:2px solid #ffdf00;border-radius:20px;
+  overflow:hidden;box-shadow:0 5px 30px #0009;
+  font-family:Arial,sans-serif;
+}
+#eva-head {
+  background:linear-gradient(120deg,#073c75,#102b50);
+  padding:17px;text-align:center;border-bottom:2px solid #ffdf00;
+}
+#eva-head h2 {color:#ffdf00;margin:0;font-size:23px}
+#eva-head p {margin:6px 0 0;color:#63dcff}
+#eva-chat {height:290px;overflow-y:auto;padding:14px;font-size:15px}
+.eva-msg {padding:11px;margin:9px 0;border-radius:12px;line-height:1.5}
+.eva-bot {background:#17365e;color:white}
+.eva-user {background:#ffdf00;color:#07152f;text-align:right}
+#eva-controls {padding:10px;display:flex;gap:7px}
+#eva-question {
+  flex:1;min-width:0;padding:12px;border-radius:10px;
+  border:1px solid #63dcff;font-size:15px;
+}
+#eva-send {
+  background:#ffdf00;border:0;border-radius:10px;
+  padding:0 16px;font-weight:bold;cursor:pointer;
+}
+.eva-close {float:right;background:transparent;color:white;
+  border:0;font-size:22px;cursor:pointer}
+.eva-links {padding:0 12px 10px;display:flex;gap:6px;flex-wrap:wrap}
+.eva-links button {background:#17365e;color:#ffdf00;
+  border:1px solid #63dcff;border-radius:15px;padding:7px;cursor:pointer}
+</style>
+
+<button id="eva-launcher" onclick="evaToggle()">✦ ATLAS EVA</button>
+
+<div id="eva-panel">
+  <div id="eva-head">
+    <button class="eva-close" onclick="evaToggle()">×</button>
+    <h2>✦ ATLAS EVA</h2>
+    <p>Your Global Digital Assistant</p>
+  </div>
+  <div id="eva-chat">
+    <div class="eva-msg eva-bot">
+      Welcome! I am ATLAS EVA. I can guide you to ATLAS information, legal education resources and wellness categories. How may I help?
+    </div>
+  </div>
+  <div class="eva-links">
+    <button onclick="evaAsk('Global search')">Global Search</button>
+    <button onclick="evaAsk('Legal information')">Legal</button>
+    <button onclick="evaAsk('Wellness products')">Wellness</button>
+  </div>
+  <div id="eva-controls">
+    <input id="eva-question" placeholder="Ask ATLAS EVA..."
+      onkeydown="if(event.key==='Enter')evaSend()">
+    <button id="eva-send" onclick="evaSend()">SEND</button>
+  </div>
+</div>
+
+<script>
+function evaToggle() {
+  const p=document.getElementById('eva-panel');
+  p.style.display=p.style.display==='block'?'none':'block';
+}
+function evaReply(q) {
+  const s=q.toLowerCase();
+  if(s.includes('legal')||s.includes('divorce')||s.includes('property')||s.includes('inheritance')) {
+    return 'Explore the ATLAS Global Legal Information Centre for general legal education, family law, divorce, inheritance and property information. Laws differ by country. This is general information, not legal advice or representation.';
+  }
+  if(s.includes('wellness')||s.includes('health')||s.includes('skin')||s.includes('fitness')) {
+    return 'Welcome to ATLAS Health & Wellness. Explore nutrition, skincare, haircare, fitness and everyday wellness categories. Please consult a qualified health professional for medical advice.';
+  }
+  if(s.includes('search')||s.includes('information')||s.includes('world')) {
+    return 'Welcome to ATLAS Global Search. Use the search facility on the ATLAS homepage to explore information from across the web.';
+  }
+  if(s.includes('contact')||s.includes('help')) {
+    return 'For ATLAS platform enquiries, use the CONTACT ATLAS section on this website.';
+  }
+  return 'Thank you for your question. I am the first ATLAS EVA demonstration assistant. More advanced AI answers and multilingual services will be connected in a future development stage.';
+}
+function evaAsk(q) {
+  evaDisplay(q,'user');
+  evaDisplay(evaReply(q),'bot');
+}
+function evaSend() {
+  const i=document.getElementById('eva-question');
+  const q=i.value.trim();
+  if(!q)return;
+  evaAsk(q);
+  i.value='';
+}
+function evaDisplay(t,type) {
+  const c=document.getElementById('eva-chat');
+  const d=document.createElement('div');
+  d.className='eva-msg '+(type==='user'?'eva-user':'eva-bot');
+  d.textContent=t;
+  c.appendChild(d);
+  c.scrollTop=c.scrollHeight;
+}
+</script>
+<!-- END ATLAS EVA -->
 </body>
 </html>
