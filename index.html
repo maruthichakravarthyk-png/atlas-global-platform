@@ -124,7 +124,8 @@ footer{border-top:1px solid rgba(87,167,255,.2);padding:22px 4%;text-align:cente
       <form class="search-box" id="searchForm">
        
 <input id="searchInput" type="search" placeholder="Search the world with ATLAS 3.0">
-<button type="button" id="atlasMic" onclick="atlasStartVoice()">🎙️</button>
+
+<button type="button" id="atlasMic" onclick="evaStartVoice()">🎙</button>
        
         <button type="submit">⌕ &nbsp; SEARCH</button>
       </form>
@@ -805,7 +806,66 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 });
+</script><script>
+function evaStartVoice() {
+  const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    alert("Voice search is not supported in this browser. Please try Chrome.");
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+  recognition.lang = navigator.language || "en-IN";
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
+
+  recognition.onstart = function() {
+    document.getElementById("atlasMic").textContent = "🔴";
+  };
+
+  recognition.onresult = function(event) {
+    const query = event.results[0][0].transcript;
+    const input = document.getElementById("searchInput");
+    input.value = query;
+
+    document.getElementById("searchForm").requestSubmit();
+
+    const results = document.getElementById("atlasResults");
+    if (results) {
+      const observer = new MutationObserver(function() {
+        const answer = results.innerText.trim();
+        if (answer) {
+          observer.disconnect();
+          const speech = new SpeechSynthesisUtterance(
+            answer.substring(0, 700)
+          );
+          speech.lang = recognition.lang;
+          window.speechSynthesis.cancel();
+          window.speechSynthesis.speak(speech);
+        }
+      });
+      observer.observe(results, {
+        childList: true,
+        subtree: true,
+        characterData: true
+      });
+    }
+  };
+
+  recognition.onerror = function(event) {
+    alert("Voice search error: " + event.error);
+  };
+
+  recognition.onend = function() {
+    document.getElementById("atlasMic").textContent = "🎙";
+  };
+
+  recognition.start();
+}
 </script>
+
 
 
 
