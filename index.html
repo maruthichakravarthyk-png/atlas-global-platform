@@ -594,7 +594,7 @@ document.getElementById("atlasSellerForm").addEventListener("submit",function(e)
    
 <button type="button" id="eva-mic" onclick="evaStartVoice()">🎙️</button> <button id="eva-send" onclick="evaSend()">SEND</button>
   
-<button id="eva-send" onclick="evaSend()">SEND</button>  
+  
   </div>
 </div>
 
@@ -662,6 +662,8 @@ function evaAsk(q) {
 
 
 
+
+
 function evaDetectLanguage(text) {
   if (/[\u0C00-\u0C7F]/.test(text)) return 'te-IN';
   if (/[\u0900-\u097F]/.test(text)) return 'hi-IN';
@@ -669,26 +671,37 @@ function evaDetectLanguage(text) {
 }
 
 function evaSpeak(message) {
-  if (!('speechSynthesis' in window)) return;
+  if (!('speechSynthesis' in window)) {
+    return;
+  }
 
   window.speechSynthesis.cancel();
 
   const speech = new SpeechSynthesisUtterance(message);
-  speech.lang = evaDetectLanguage(message);
+  const language = evaDetectLanguage(message);
+
+  speech.lang = language;
   speech.rate = 1;
   speech.pitch = 1;
 
   const voices = window.speechSynthesis.getVoices();
+
   const matchingVoice = voices.find(
-    voice => voice.lang.toLowerCase() === speech.lang.toLowerCase()
+    voice => voice.lang.toLowerCase() === language.toLowerCase()
   );
 
-  if (matchingVoice) speech.voice = matchingVoice;
+  const fallbackVoice = voices.find(
+    voice => voice.lang.toLowerCase().startsWith(language.substring(0, 2))
+  );
+
+  if (matchingVoice) {
+    speech.voice = matchingVoice;
+  } else if (fallbackVoice) {
+    speech.voice = fallbackVoice;
+  }
 
   window.speechSynthesis.speak(speech);
 }
-
-
 
 function evaStartVoice() {
   const SpeechRecognition =
@@ -725,7 +738,7 @@ function evaStartVoice() {
 
   recognition.onerror = function() {
     mic.textContent = '🎙️';
-    alert('Voice recognition could not complete. Please try again.');
+    alert('Voice recognition failed. Please check microphone permission and try again.');
   };
 
   recognition.onend = function() {
@@ -738,6 +751,7 @@ function evaStartVoice() {
     mic.textContent = '🎙️';
   }
 }
+
 
 
 function evaDisplay(t,type) {
