@@ -660,25 +660,34 @@ function evaAsk(q) {
   evaSpeak(answer);
 }
 
+
+
+function evaDetectLanguage(text) {
+  if (/[\u0C00-\u0C7F]/.test(text)) return 'te-IN';
+  if (/[\u0900-\u097F]/.test(text)) return 'hi-IN';
+  return 'en-IN';
+}
+
 function evaSpeak(message) {
   if (!('speechSynthesis' in window)) return;
 
   window.speechSynthesis.cancel();
 
   const speech = new SpeechSynthesisUtterance(message);
-  speech.lang = 'en-IN';
+  speech.lang = evaDetectLanguage(message);
   speech.rate = 1;
   speech.pitch = 1;
 
+  const voices = window.speechSynthesis.getVoices();
+  const matchingVoice = voices.find(
+    voice => voice.lang.toLowerCase() === speech.lang.toLowerCase()
+  );
+
+  if (matchingVoice) speech.voice = matchingVoice;
+
   window.speechSynthesis.speak(speech);
 }
-function evaSend() {
-  const i=document.getElementById('eva-question');
-  const q=i.value.trim();
-  if(!q)return;
-  evaAsk(q);
-  i.value='';
-}
+
 
 
 function evaStartVoice() {
@@ -691,8 +700,18 @@ function evaStartVoice() {
   }
 
   const recognition = new SpeechRecognition();
-  recognition.lang = navigator.language || 'en-IN';
+  const deviceLanguage = (navigator.language || 'en-IN').toLowerCase();
+
+  if (deviceLanguage.startsWith('te')) {
+    recognition.lang = 'te-IN';
+  } else if (deviceLanguage.startsWith('hi')) {
+    recognition.lang = 'hi-IN';
+  } else {
+    recognition.lang = 'en-IN';
+  }
+
   recognition.interimResults = false;
+  recognition.continuous = false;
   recognition.maxAlternatives = 1;
 
   const mic = document.getElementById('eva-mic');
@@ -705,6 +724,7 @@ function evaStartVoice() {
   };
 
   recognition.onerror = function() {
+    mic.textContent = '🎙️';
     alert('Voice recognition could not complete. Please try again.');
   };
 
@@ -712,8 +732,14 @@ function evaStartVoice() {
     mic.textContent = '🎙️';
   };
 
-  recognition.start();
+  try {
+    recognition.start();
+  } catch (error) {
+    mic.textContent = '🎙️';
+  }
 }
+
+
 function evaDisplay(t,type) {
   const c=document.getElementById('eva-chat');
   const d=document.createElement('div');
