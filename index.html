@@ -565,22 +565,46 @@ function evaToggle() {
   const p=document.getElementById('eva-panel');
   p.style.display=p.style.display==='block'?'none':'block';
 }
+
+
 function evaReply(q) {
-  const s=q.toLowerCase();
-  if(s.includes('legal')||s.includes('divorce')||s.includes('property')||s.includes('inheritance')) {
-    return 'Explore the ATLAS Global Legal Information Centre for general legal education, family law, divorce, inheritance and property information. Laws differ by country. This is general information, not legal advice or representation.';
+  const s = q.toLowerCase();
+
+  if (s.includes('divorce') || s.includes('matrimonial') || s.includes('marriage')) {
+    return 'INDIAN MATRIMONIAL LAW\n\nIndia has different matrimonial laws depending on the religion and applicable law of the parties. Important legislation includes:\n\n1. Hindu Marriage Act, 1955.\n2. Special Marriage Act, 1954.\n3. Divorce and matrimonial provisions under applicable personal laws.\n\nTopics include mutual-consent divorce, contested divorce, maintenance, child custody, judicial separation and matrimonial proceedings. The applicable law and court jurisdiction depend on the facts. Consult a qualified lawyer for case-specific guidance.';
   }
-  if(s.includes('wellness')||s.includes('health')||s.includes('skin')||s.includes('fitness')) {
-    return 'Welcome to ATLAS Health & Wellness. Explore nutrition, skincare, haircare, fitness and everyday wellness categories. Please consult a qualified health professional for medical advice.';
+
+  if (s.includes('maintenance') || s.includes('custody') || s.includes('child')) {
+    return 'FAMILY LAW INFORMATION\n\nIndian family-law matters may include maintenance, interim maintenance, child custody, visitation, guardianship and child welfare. Courts consider applicable law and the circumstances of each case. This is general legal education, not individual legal advice.';
   }
-  if(s.includes('search')||s.includes('information')||s.includes('world')) {
-    return 'Welcome to ATLAS Global Search. Use the search facility on the ATLAS homepage to explore information from across the web.';
+
+  if (s.includes('inheritance') || s.includes('succession') || s.includes('will') || s.includes('partition') || s.includes('property')) {
+    return 'FAMILY PROPERTY AND INHERITANCE\n\nImportant topics include succession, inheritance, wills, partition, co-ownership, title documents and property disputes. Applicable rights depend on personal law, the nature of the property, documents and facts. Obtain a title and legal review before taking action.';
   }
-  if(s.includes('contact')||s.includes('help')) {
-    return 'For ATLAS platform enquiries, use the CONTACT ATLAS section on this website.';
+
+  if (s.includes('nri') || s.includes('overseas') || s.includes('abroad') || s.includes('foreign')) {
+    return 'NRI AND CROSS-BORDER LEGAL INFORMATION\n\nMatters may involve Indian property, powers of attorney, inheritance, matrimonial disputes and court procedures. Indian and foreign laws may both be relevant. Foreign-law advice or representation may require a locally authorised lawyer.';
   }
-  return 'Thank you for your question. I am the first ATLAS EVA demonstration assistant. More advanced AI answers and multilingual services will be connected in a future development stage.';
+
+  if (s.includes('legal') || s.includes('law') || s.includes('court') || s.includes('dispute')) {
+    return 'ATLAS GLOBAL LEGAL INFORMATION CENTRE\n\nExplore general information about Indian and international legal systems, civil disputes, matrimonial law, property, inheritance, human rights and court procedures. Laws differ by country. Please specify the country and subject to find relevant information and official resources.';
+  }
+
+  if (s.includes('wellness') || s.includes('health')) {
+    return 'Welcome to ATLAS Health & Wellness. Explore wellness categories and product information. Product claims and regulatory compliance should be verified.';
+  }
+
+  if (s.includes('search') || s.includes('information')) {
+    return 'Welcome to ATLAS Global Search. Enter a subject to explore information.';
+  }
+
+  if (s.includes('contact') || s.includes('help')) {
+    return 'For ATLAS platform enquiries, use the ATLAS Corporate Contact section.';
+  }
+
+  return 'Welcome to ATLAS EVA. Please tell me the country and subject, such as divorce, family property, inheritance or civil law. I provide general legal information, not legal advice or representation.';
 }
+
 function evaAsk(q) {
   evaDisplay(q,'user');
   evaDisplay(evaReply(q),'bot');
