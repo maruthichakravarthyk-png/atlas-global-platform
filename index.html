@@ -807,45 +807,75 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 });
 </script><script>
+
+
+let evaVoiceLanguage = "en-IN";
+
 function evaStartVoice() {
   const SpeechRecognition =
-    window.SpeechRecognition || window.webkitSpeechRecognition;
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
 
   if (!SpeechRecognition) {
     alert("Voice search is not supported in this browser. Please try Chrome.");
     return;
   }
 
+  const choice = prompt(
+    "Choose your speaking language:\n1 = English\n2 = Telugu\n3 = Hindi",
+    "1"
+  );
+
+  if (choice === null) return;
+
+  const languages = {
+    "1": "en-IN",
+    "2": "te-IN",
+    "3": "hi-IN"
+  };
+
+  if (!languages[choice.trim()]) {
+    alert("Please enter 1, 2 or 3.");
+    return;
+  }
+
+  evaVoiceLanguage = languages[choice.trim()];
+
   const recognition = new SpeechRecognition();
-  recognition.lang = navigator.language || "en-IN";
+  recognition.lang = evaVoiceLanguage;
   recognition.interimResults = false;
   recognition.maxAlternatives = 1;
 
   recognition.onstart = function() {
-    document.getElementById("atlasMic").textContent = "🔴";
+    document.getElementById("atlasMic").textContent = "🎙️ Listening...";
   };
 
   recognition.onresult = function(event) {
     const query = event.results[0][0].transcript;
     const input = document.getElementById("searchInput");
-    input.value = query;
 
+    input.value = query;
     document.getElementById("searchForm").requestSubmit();
 
-    const results = document.getElementById("atlasResults");
+    const results = document.getElementById("results");
+
     if (results) {
       const observer = new MutationObserver(function() {
         const answer = results.innerText.trim();
+
         if (answer) {
           observer.disconnect();
+
           const speech = new SpeechSynthesisUtterance(
             answer.substring(0, 700)
           );
-          speech.lang = recognition.lang;
+
+          speech.lang = evaVoiceLanguage;
           window.speechSynthesis.cancel();
           window.speechSynthesis.speak(speech);
         }
       });
+
       observer.observe(results, {
         childList: true,
         subtree: true,
@@ -859,11 +889,12 @@ function evaStartVoice() {
   };
 
   recognition.onend = function() {
-    document.getElementById("atlasMic").textContent = "🎙";
+    document.getElementById("atlasMic").textContent = "🎙️";
   };
 
   recognition.start();
 }
+
 </script>
 
 
