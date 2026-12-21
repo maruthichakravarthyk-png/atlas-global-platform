@@ -670,6 +670,8 @@ function evaDetectLanguage(text) {
   return 'en-IN';
 }
 
+
+
 function evaSpeak(message) {
   if (!('speechSynthesis' in window)) {
     return;
@@ -677,31 +679,41 @@ function evaSpeak(message) {
 
   window.speechSynthesis.cancel();
 
-  const speech = new SpeechSynthesisUtterance(message);
   const language = evaDetectLanguage(message);
 
-  speech.lang = language;
-  speech.rate = 1;
-  speech.pitch = 1;
+  function speakNow() {
+    const speech = new SpeechSynthesisUtterance(message);
+    speech.lang = language;
+    speech.rate = 0.9;
+    speech.pitch = 1;
 
-  const voices = window.speechSynthesis.getVoices();
+    const voices = window.speechSynthesis.getVoices();
 
-  const matchingVoice = voices.find(
-    voice => voice.lang.toLowerCase() === language.toLowerCase()
-  );
+    const matchingVoice = voices.find(
+      voice => voice.lang.toLowerCase() === language.toLowerCase()
+    );
 
-  const fallbackVoice = voices.find(
-    voice => voice.lang.toLowerCase().startsWith(language.substring(0, 2))
-  );
+    const fallbackVoice = voices.find(
+      voice => voice.lang.toLowerCase().startsWith(language.split('-')[0])
+    );
 
-  if (matchingVoice) {
-    speech.voice = matchingVoice;
-  } else if (fallbackVoice) {
-    speech.voice = fallbackVoice;
+    if (matchingVoice) {
+      speech.voice = matchingVoice;
+    } else if (fallbackVoice) {
+      speech.voice = fallbackVoice;
+    }
+
+    window.speechSynthesis.speak(speech);
   }
 
-  window.speechSynthesis.speak(speech);
+  if (window.speechSynthesis.getVoices().length > 0) {
+    speakNow();
+  } else {
+    window.speechSynthesis.onvoiceschanged = speakNow;
+    setTimeout(speakNow, 1000);
+  }
 }
+
 
 function evaStartVoice() {
   const SpeechRecognition =
