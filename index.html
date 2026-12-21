@@ -870,7 +870,19 @@ function evaStartVoice() {
             answer.substring(0, 700)
           );
 
-          speech.lang = evaVoiceLanguage;
+          
+speech.lang = evaVoiceLanguage;
+
+const voices = window.speechSynthesis.getVoices();
+const languageCode = evaVoiceLanguage.toLowerCase().split("-")[0];
+
+const matchingVoice = voices.find(voice =>
+  voice.lang.toLowerCase().startsWith(languageCode)
+);
+
+if (matchingVoice) {
+  speech.voice = matchingVoice;
+}
           window.speechSynthesis.cancel();
           window.speechSynthesis.speak(speech);
         }
