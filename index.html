@@ -578,13 +578,18 @@ function evaReply(q) {
     return 'FAMILY LAW INFORMATION\n\nIndian family-law matters may include maintenance, interim maintenance, child custody, visitation, guardianship and child welfare. Courts consider applicable law and the circumstances of each case. This is general legal education, not individual legal advice.';
   }
 
+
+    if (s.includes('nri') || (s.includes('overseas') && s.includes('property'))) {
+      return 'NRI PROPERTY DISPUTES IN INDIA\n\nNRIs may face disputes involving inherited property, illegal occupation, forged documents, partition, sale transactions and title issues.\n\nPossible legal remedies include civil suits for declaration of title, partition, possession, permanent or temporary injunctions and appropriate criminal complaints where offences are involved. Depending on the matter, a properly executed Power of Attorney may help an authorised representative act in India.\n\nReview title deeds, registration records, revenue records and applicable limitation requirements. FEMA and other applicable rules may affect certain transactions. Foreign residents may need local counsel for proceedings outside India.\n\nThe appropriate remedy depends on the facts and documents. This is general legal information, not case-specific legal advice.';
+    }
   if (s.includes('inheritance') || s.includes('succession') || s.includes('will') || s.includes('partition') || s.includes('property')) {
     return 'FAMILY PROPERTY AND INHERITANCE\n\nImportant topics include succession, inheritance, wills, partition, co-ownership, title documents and property disputes. Applicable rights depend on personal law, the nature of the property, documents and facts. Obtain a title and legal review before taking action.';
   }
 
-  if (s.includes('nri') || s.includes('overseas') || s.includes('abroad') || s.includes('foreign')) {
-    return 'NRI AND CROSS-BORDER LEGAL INFORMATION\n\nMatters may involve Indian property, powers of attorney, inheritance, matrimonial disputes and court procedures. Indian and foreign laws may both be relevant. Foreign-law advice or representation may require a locally authorised lawyer.';
-  }
+ 
+    if (s.includes('nri') || (s.includes('overseas') && s.includes('property'))) {
+      return 'NRI PROPERTY DISPUTES IN INDIA\n\nNRIs may face disputes involving inherited property, illegal occupation, forged documents, partition, sale transactions and title issues.\n\nPossible legal remedies include civil suits for declaration of title, partition, possession, permanent or temporary injunctions and appropriate criminal complaints where offences are involved. Depending on the matter, a properly executed Power of Attorney may help an authorised representative act in India.\n\nReview title deeds, registration records, revenue records and applicable limitation requirements. FEMA and other applicable rules may affect certain transactions. Foreign residents may need local counsel for proceedings outside India.\n\nThe appropriate remedy depends on the facts and documents. This is general legal information, not case-specific legal advice.';
+    }
 
   if (s.includes('legal') || s.includes('law') || s.includes('court') || s.includes('dispute')) {
     return 'ATLAS GLOBAL LEGAL INFORMATION CENTRE\n\nExplore general information about Indian and international legal systems, civil disputes, matrimonial law, property, inheritance, human rights and court procedures. Laws differ by country. Please specify the country and subject to find relevant information and official resources.';
