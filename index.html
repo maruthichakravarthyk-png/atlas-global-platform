@@ -623,7 +623,8 @@ function evaToggle() {
 function evaReply(q) {
   const s = q.toLowerCase();
 
-  const selector = document.getElementById('evaLanguage');
+  
+const selector = document.getElementById('eva-language');
   const selected = (selector?.value || 'en-IN').toLowerCase();
 
   const isTelugu = selected.includes('te') || selected.includes('telugu');
