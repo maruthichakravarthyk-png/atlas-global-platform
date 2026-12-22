@@ -618,52 +618,77 @@ function evaToggle() {
 }
 
 
+
+
 function evaReply(q) {
   const s = q.toLowerCase();
 
-  if (s.includes('divorce') || s.includes('matrimonial') || s.includes('marriage')) {
-    return 'INDIAN MATRIMONIAL LAW\n\nIndia has different matrimonial laws depending on the religion and applicable law of the parties. Important legislation includes:\n\n1. Hindu Marriage Act, 1955.\n2. Special Marriage Act, 1954.\n3. Divorce and matrimonial provisions under applicable personal laws.\n\nTopics include mutual-consent divorce, contested divorce, maintenance, child custody, judicial separation and matrimonial proceedings. The applicable law and court jurisdiction depend on the facts. Consult a qualified lawyer for case-specific guidance.';
-  }
+  const selector = document.getElementById('evaLanguage');
+  const selected = (selector?.value || 'en-IN').toLowerCase();
 
-  if (s.includes('maintenance') || s.includes('custody') || s.includes('child')) {
-    return 'FAMILY LAW INFORMATION\n\nIndian family-law matters may include maintenance, interim maintenance, child custody, visitation, guardianship and child welfare. Courts consider applicable law and the circumstances of each case. This is general legal education, not individual legal advice.';
-  }
+  const isTelugu = selected.includes('te') || selected.includes('telugu');
+  const isHindi = selected.includes('hi') || selected.includes('hindi');
 
+  let topic = 'general';
 
-    if (s.includes('nri') || (s.includes('overseas') && s.includes('property'))) {
-      return 'NRI PROPERTY DISPUTES IN INDIA\n\nNRIs may face disputes involving inherited property, illegal occupation, forged documents, partition, sale transactions and title issues.\n\nPossible legal remedies include civil suits for declaration of title, partition, possession, permanent or temporary injunctions and appropriate criminal complaints where offences are involved. Depending on the matter, a properly executed Power of Attorney may help an authorised representative act in India.\n\nReview title deeds, registration records, revenue records and applicable limitation requirements. FEMA and other applicable rules may affect certain transactions. Foreign residents may need local counsel for proceedings outside India.\n\nThe appropriate remedy depends on the facts and documents. This is general legal information, not case-specific legal advice.';
+  if (/divorce|విడాకులు|तलाक|divorce/.test(s))
+    topic = 'divorce';
+  else if (/maintenance|భరణం|गुजारा भत्ता/.test(s))
+    topic = 'maintenance';
+  else if (/inheritance|వారసత్వం|विरासत/.test(s))
+    topic = 'inheritance';
+  else if (/daughter|కుమార్తె|बेटी/.test(s))
+    topic = 'daughter';
+  else if (/property|land|భూమి|ఆస్తి|संपत्ति|जमीन/.test(s))
+    topic = 'property';
+  else if (/wellness|health|ఆరోగ్యం|स्वास्थ्य/.test(s))
+    topic = 'wellness';
+  else if (/search|శోధన|खोज/.test(s))
+    topic = 'search';
+  else if (/hello|namaskar|నమస్కారం|नमस्ते/.test(s))
+    topic = 'hello';
+
+  const replies = {
+    en: {
+      general: 'Welcome to ATLAS EVA. Please specify your country and question. I provide general legal information and official resources.',
+      divorce: 'DIVORCE LAW: Legal procedures depend on your country and applicable personal law. Please specify your country and circumstances.',
+      maintenance: 'MAINTENANCE: Financial support rights depend on applicable law and individual circumstances. Please specify your country.',
+      inheritance: 'INHERITANCE: Succession rights depend on applicable law, family relationships and property documents.',
+      daughter: 'DAUGHTERS RIGHTS: Daughters may have important inheritance and property rights under applicable law.',
+      property: 'PROPERTY LAW: Please provide your country, state, survey details and property documents for relevant legal information.',
+      wellness: 'Welcome to ATLAS Wellness. Please describe the health or wellness information you need.',
+      search: 'Welcome to ATLAS Global Search. What would you like to discover?',
+      hello: 'Hello! I am ATLAS EVA. Welcome to ATLAS 3.0. How can I assist you today?'
+    },
+    te: {
+      general: 'ATLAS EVA కు స్వాగతం. దయచేసి మీ దేశం మరియు మీ ప్రశ్న వివరించండి. నేను సాధారణ న్యాయ సమాచారం మరియు అధికారిక వనరులను అందిస్తాను.',
+      divorce: 'విడాకుల చట్టం: విడాకుల ప్రక్రియలు దేశం మరియు వర్తించే చట్టాలపై ఆధారపడి ఉంటాయి. మీ దేశం మరియు పరిస్థితులను తెలియజేయండి.',
+      maintenance: 'భరణం: ఆర్థిక సహాయం పొందే హక్కులు వర్తించే చట్టం మరియు వ్యక్తిగత పరిస్థితులపై ఆధారపడి ఉంటాయి.',
+      inheritance: 'వారసత్వం: వారసత్వ హక్కులు కుటుంబ సంబంధాలు, వర్తించే చట్టాలు మరియు ఆస్తి పత్రాలపై ఆధారపడి ఉంటాయి.',
+      daughter: 'కుమార్తెల హక్కులు: వర్తించే చట్టం ప్రకారం కుమార్తెలకు వారసత్వం మరియు ఆస్తి హక్కులు ఉండవచ్చు.',
+      property: 'ఆస్తి చట్టం: మీ దేశం, రాష్ట్రం, సర్వే నంబర్ మరియు ఆస్తి పత్రాల వివరాలు తెలియజేయండి.',
+      wellness: 'ATLAS ఆరోగ్య విభాగానికి స్వాగతం. మీ ఆరోగ్య సంబంధిత ప్రశ్నను తెలియజేయండి.',
+      search: 'ATLAS గ్లోబల్ సెర్చ్‌కు స్వాగతం. మీరు ఏమి వెతకాలని అనుకుంటున్నారు?',
+      hello: 'నమస్కారం! నేను ATLAS EVA. ATLAS 3.0 కు స్వాగతం. మీకు ఎలా సహాయపడగలను?'
+    },
+    hi: {
+      general: 'ATLAS EVA में आपका स्वागत है। कृपया अपना देश और प्रश्न बताएं। मैं सामान्य कानूनी जानकारी और आधिकारिक स्रोत प्रदान करती हूँ।',
+      divorce: 'तलाक कानून: तलाक की प्रक्रिया आपके देश और लागू कानूनों पर निर्भर करती है। कृपया अपना देश बताएं।',
+      maintenance: 'भरण-पोषण: आर्थिक सहायता के अधिकार लागू कानून और व्यक्तिगत परिस्थितियों पर निर्भर करते हैं।',
+      inheritance: 'उत्तराधिकार: उत्तराधिकार के अधिकार पारिवारिक संबंधों, लागू कानूनों और संपत्ति के दस्तावेजों पर निर्भर करते हैं।',
+      daughter: 'बेटियों के अधिकार: लागू कानून के अनुसार बेटियों को उत्तराधिकार और संपत्ति के अधिकार मिल सकते हैं।',
+      property: 'संपत्ति कानून: कृपया अपना देश, राज्य, सर्वे नंबर और संपत्ति के दस्तावेजों की जानकारी दें।',
+      wellness: 'ATLAS स्वास्थ्य सेवा में आपका स्वागत है। कृपया अपना स्वास्थ्य संबंधी प्रश्न बताएं।',
+      search: 'ATLAS ग्लोबल सर्च में आपका स्वागत है। आप क्या खोजना चाहते हैं?',
+      hello: 'नमस्ते! मैं ATLAS EVA हूँ। ATLAS 3.0 में आपका स्वागत है। मैं आपकी कैसे सहायता कर सकती हूँ?'
     }
-  if (s.includes('inheritance') || s.includes('succession') || s.includes('will') || s.includes('partition') || s.includes('property')) {
-    return 'FAMILY PROPERTY AND INHERITANCE\n\nImportant topics include succession, inheritance, wills, partition, co-ownership, title documents and property disputes. Applicable rights depend on personal law, the nature of the property, documents and facts. Obtain a title and legal review before taking action.';
-  }
+  };
 
- 
-    if (s.includes('nri') || (s.includes('overseas') && s.includes('property'))) {
-      return 'NRI PROPERTY DISPUTES IN INDIA\n\nNRIs may face disputes involving inherited property, illegal occupation, forged documents, partition, sale transactions and title issues.\n\nPossible legal remedies include civil suits for declaration of title, partition, possession, permanent or temporary injunctions and appropriate criminal complaints where offences are involved. Depending on the matter, a properly executed Power of Attorney may help an authorised representative act in India.\n\nReview title deeds, registration records, revenue records and applicable limitation requirements. FEMA and other applicable rules may affect certain transactions. Foreign residents may need local counsel for proceedings outside India.\n\nThe appropriate remedy depends on the facts and documents. This is general legal information, not case-specific legal advice.';
-    }
+  const language = isTelugu ? 'te' : isHindi ? 'hi' : 'en';
 
-  
-if (s.includes('daughter') && (s.includes('right') || s.includes('property') || s.includes('inheritance'))) {
-  return 'DAUGHTERS’ LEGAL RIGHTS IN INDIA\n\nA daughter has important legal rights under Indian law. Under the Hindu Succession Act, 1956, as amended in 2005, a daughter has the same coparcenary rights as a son in Mitakshara joint Hindu family property, subject to applicable legal conditions. She may also inherit property under the applicable succession law. Her rights in self-acquired property, a parent’s estate, and family property depend on the facts, documents and applicable personal law. Daughters may also have rights concerning maintenance, residence and protection under relevant laws. The exact position depends on the family circumstances and the law applicable. Consult a qualified lawyer for case-specific guidance.';
+  return replies[language][topic];
 }
-  if (s.includes('legal') || s.includes('law') || s.includes('court') || s.includes('dispute')) {
-    return 'ATLAS GLOBAL LEGAL INFORMATION CENTRE\n\nExplore general information about Indian and international legal systems, civil disputes, matrimonial law, property, inheritance, human rights and court procedures. Laws differ by country. Please specify the country and subject to find relevant information and official resources.';
-  }
 
-  if (s.includes('wellness') || s.includes('health')) {
-    return 'Welcome to ATLAS Health & Wellness. Explore wellness categories and product information. Product claims and regulatory compliance should be verified.';
-  }
-
-  if (s.includes('search') || s.includes('information')) {
-    return 'Welcome to ATLAS Global Search. Enter a subject to explore information.';
-  }
-
-  if (s.includes('contact') || s.includes('help')) {
-    return 'For ATLAS platform enquiries, use the ATLAS Corporate Contact section.';
-  }
-
-  return 'Welcome to ATLAS EVA. Please tell me the country and subject, such as divorce, family property, inheritance or civil law. I provide general legal information, not legal advice or representation.';
-}
 
 
 function evaSend() {
