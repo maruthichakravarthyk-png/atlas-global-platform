@@ -749,15 +749,14 @@ function evaStartVoice() {
   }
 
   const recognition = new SpeechRecognition();
-  const deviceLanguage = (navigator.language || 'en-IN').toLowerCase();
+  
 
-  if (deviceLanguage.startsWith('te')) {
-    recognition.lang = 'te-IN';
-  } else if (deviceLanguage.startsWith('hi')) {
-    recognition.lang = 'hi-IN';
-  } else {
-    recognition.lang = 'en-IN';
-  }
+const selectedLanguage = document.getElementById('eva-language');
+
+recognition.lang = selectedLanguage
+  ? selectedLanguage.value
+  : 'en-IN';
+
 
   recognition.interimResults = false;
   recognition.continuous = false;
