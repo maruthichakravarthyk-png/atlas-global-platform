@@ -592,7 +592,15 @@ document.getElementById("atlasSellerForm").addEventListener("submit",function(e)
     <button onclick="evaAsk('Legal information')">Legal</button>
     <button onclick="evaAsk('Wellness products')">Wellness</button>
   </div>
-  <div id="eva-controls">
+ 
+<div style="padding:8px 12px;">
+  <select id="eva-language" onchange="evaSetLanguage(this.value)"
+    style="width:100%;padding:12px;border-radius:12px;background:#17365e;color:#fff;border:1px solid #63dcff;font-size:16px;">
+    <option value="en-IN">🇬🇧 English</option>
+    <option value="te-IN">🇮🇳 తెలుగు (Telugu)</option>
+    <option value="hi-IN">🇮🇳 हिन्दी (Hindi)</option>
+  </select>
+</div> <div id="eva-controls">
     <input id="eva-question" placeholder="Ask ATLAS EVA..."
       onkeydown="if(event.key==='Enter')evaSend()">
    
@@ -677,10 +685,13 @@ function evaAsk(q) {
 
 
 
+
 function evaDetectLanguage(text) {
   if (/[\u0C00-\u0C7F]/.test(text)) return 'te-IN';
   if (/[\u0900-\u097F]/.test(text)) return 'hi-IN';
-  return 'en-IN';
+
+  const selector = document.getElementById('eva-language');
+  return selector ? selector.value : 'en-IN';
 }
 
 
