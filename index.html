@@ -657,6 +657,15 @@ if (s.includes('daughter') && (s.includes('right') || s.includes('property') || 
 }
 
 
+function evaSend() {
+  const input = document.getElementById('eva-question');
+  const q = input.value.trim();
+
+  if (!q) return;
+
+  input.value = '';
+  evaAsk(q);
+}
 function evaAsk(q) {
   evaDisplay(q,'user');
   const answer = evaReply(q);
