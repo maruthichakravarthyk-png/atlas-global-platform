@@ -704,7 +704,7 @@ function evaSpeak(message) {
 
   window.speechSynthesis.cancel();
 
-  const language = evaDetectLanguage(message);
+const language = document.getElementById('eva-language')?.value || evaDetectLanguage(message);
 
   function speakNow() {
     const speech = new SpeechSynthesisUtterance(message);
