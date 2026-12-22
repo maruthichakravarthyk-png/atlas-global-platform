@@ -821,25 +821,16 @@ function evaStartVoice() {
     return;
   }
 
-  const choice = prompt(
-    "Choose your speaking language:\n1 = English\n2 = Telugu\n3 = Hindi",
-    "1"
-  );
+  
 
-  if (choice === null) return;
+const browserLanguage = (navigator.language || "en-IN").toLowerCase();
 
-  const languages = {
-    "1": "en-IN",
-    "2": "te-IN",
-    "3": "hi-IN"
-  };
+evaVoiceLanguage = browserLanguage.startsWith("te")
+  ? "te-IN"
+  : browserLanguage.startsWith("hi")
+  ? "hi-IN"
+  : "en-IN";
 
-  if (!languages[choice.trim()]) {
-    alert("Please enter 1, 2 or 3.");
-    return;
-  }
-
-  evaVoiceLanguage = languages[choice.trim()];
 
   const recognition = new SpeechRecognition();
   recognition.lang = evaVoiceLanguage;
@@ -876,13 +867,18 @@ speech.lang = evaVoiceLanguage;
 const voices = window.speechSynthesis.getVoices();
 const languageCode = evaVoiceLanguage.toLowerCase().split("-")[0];
 
+
+
 const matchingVoice = voices.find(voice =>
   voice.lang.toLowerCase().startsWith(languageCode)
 );
 
 if (matchingVoice) {
   speech.voice = matchingVoice;
+} else if (voices.length > 0) {
+  speech.voice = voices[0];
 }
+
           window.speechSynthesis.cancel();
           window.speechSynthesis.speak(speech);
         }
