@@ -2061,6 +2061,96 @@ function atlasStartSearchVoice() {
     overflow-wrap: anywhere !important;
   }
 }
+  
+/* ATLAS 3.O — RADIANT PREMIUM SIGNATURE */
+.brand-mark,
+.hero-copy .pyramid {
+  background: linear-gradient(145deg,#ffb2a5,#ff3548 28%,#c0002d 68%,#690018) !important;
+  filter: drop-shadow(0 0 12px #ff263f) drop-shadow(0 0 22px #ff8a00) !important;
+}
+
+.brand-mark {
+  color: #fff !important;
+  text-shadow: 0 0 8px #fff,0 0 16px #ff263f !important;
+}
+
+.hero-copy h1.atlas-signature {
+  display: inline-flex !important;
+  align-items: baseline !important;
+  justify-content: center !important;
+  flex-wrap: nowrap !important;
+  white-space: nowrap !important;
+  gap: 0 !important;
+}
+
+.hero-copy h1 .atlas-letter,
+.hero-copy h1 .atlas-version {
+  display: inline-block !important;
+  position: relative !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  filter: drop-shadow(0 0 7px #ff9b00)
+          drop-shadow(0 2px 2px #111) !important;
+}
+
+.hero-copy h1 .letter-a1 {
+  background-image: linear-gradient(180deg,#fff4ef,#ff5960,#e00032,#89001c) !important;
+}
+
+.hero-copy h1 .letter-t {
+  background-image: linear-gradient(180deg,#fff7bd,#ffe52d,#ffad00,#b95a00) !important;
+}
+
+.hero-copy h1 .letter-l {
+  background-image: linear-gradient(180deg,#fff0dc,#ff9b2f,#f15b00,#9c2900) !important;
+}
+
+.hero-copy h1 .letter-a2 {
+  background-image: linear-gradient(180deg,#efffed,#8aff8c,#19d66a,#00743b) !important;
+}
+
+.hero-copy h1 .letter-s {
+  background-image: linear-gradient(180deg,#fff5c5,#ffe83d,#ff9b00,#a43d00) !important;
+}
+
+.hero-copy h1 .atlas-version {
+  background-image: linear-gradient(180deg,#fff7d2,#ffd13b,#ff7b18,#a52a12) !important;
+}
+
+.hero-copy h1 .atlas-letter::after {
+  content: "";
+  position: absolute;
+  left: 35%;
+  bottom: -7px;
+  width: 110%;
+  height: 12px;
+  border-bottom: 3px solid #ffe34b;
+  border-radius: 0 0 80% 70%;
+  transform: rotate(-9deg);
+  filter: drop-shadow(0 0 5px #ffcf28)
+          drop-shadow(0 0 9px #ff7900);
+  pointer-events: none;
+}
+
+.hero-copy h1 .letter-a2::after {
+  border-color: #72ff9a;
+}
+
+.hero-copy h1 .letter-s::after {
+  border-color: #ff9a37;
+}
+
+@keyframes atlasLetterGlow {
+  from { opacity: .55; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy h1 .atlas-letter::after {
+    animation: atlasLetterGlow 1.8s ease-in-out infinite alternate;
+  }
+}
 </style>
 </body>
 </html>
