@@ -880,7 +880,9 @@ footer{border-top:1px solid rgba(87,167,255,.2);padding:22px 4%;text-align:cente
 <input id="searchInput" type="search" placeholder="Search the world with ATLAS 3.0">
 
 <button type="button" id="atlasMic" aria-label="Search by voice" title="Search by voice" onclick="atlasStartSearchVoice()">🎙</button>
-       
+  
+<button type="button" id="atlasLens" aria-label="Search by image" title="Search by image" onclick="document.getElementById('atlasImageInput').click()">◎</button>
+<input type="file" id="atlasImageInput" accept="image/*" capture="environment" style="display:none">     
         <button type="submit">⌕ &nbsp; SEARCH</button>
       </form>
       <div class="quick-links"><a href="#search">◉ Web</a><a href="#search">▧ Images</a><a href="#search">▷ Videos</a><a href="#search">▤ News</a><a href="#solutions">♧ Knowledge</a><a href="#solutions">⌖ Maps</a><a href="#ecommerce">🛍 Shopping</a><a href="#solutions">☷ More</a></div>
