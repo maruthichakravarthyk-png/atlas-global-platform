@@ -2151,6 +2151,99 @@ function atlasStartSearchVoice() {
     animation: atlasLetterGlow 1.8s ease-in-out infinite alternate;
   }
 }
+  
+/* ATLAS — FINAL INTEGRATED SEARCH BAR */
+#searchForm.search-box {
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  gap:5px!important;
+  width:92%!important;
+  max-width:760px!important;
+  min-height:64px!important;
+  margin:20px auto!important;
+  padding:6px 8px 6px 16px!important;
+  box-sizing:border-box!important;
+  background:#fff!important;
+  border:3px solid #168cff!important;
+  outline:2px solid #ff9a18!important;
+  outline-offset:2px!important;
+  border-radius:38px!important;
+  box-shadow:0 0 14px #078cff,0 0 20px #ff9a18!important;
+}
+#searchForm #searchInput {
+  flex:1 1 0!important;
+  width:0!important;
+  min-width:0!important;
+  height:44px!important;
+  padding:8px 5px!important;
+  margin:0!important;
+  border:0!important;
+  outline:0!important;
+  background:#fff!important;
+  color:#15213a!important;
+  font-size:14px!important;
+}
+#searchForm .search-actions {
+  display:flex!important;
+  flex:0 0 auto!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  gap:5px!important;
+}
+#searchForm .search-actions button {
+  position:static!important;
+  transform:none!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 0 auto!important;
+  width:auto!important;
+  min-width:35px!important;
+  height:40px!important;
+  margin:0!important;
+  padding:0 7px!important;
+  border:0!important;
+  border-radius:22px!important;
+  white-space:nowrap!important;
+}
+#searchForm #atlasMic {
+  background:#087cff!important;
+  color:#fff!important;
+}
+#searchForm #atlasLens {
+  background:linear-gradient(135deg,#087cff,#f39a21)!important;
+  color:#fff!important;
+}
+#searchForm button[type="submit"] {
+  min-width:70px!important;
+  padding:0 10px!important;
+  background:#08b866!important;
+  color:#fff!important;
+  border:2px solid #ffd43b!important;
+  font-size:11px!important;
+  font-weight:900!important;
+}
+@media(max-width:650px) {
+  #searchForm.search-box {
+    gap:3px!important;
+    padding:5px 6px 5px 10px!important;
+  }
+  #searchForm .search-actions {gap:2px!important}
+  #searchForm .search-actions button {
+    min-width:29px!important;
+    height:35px!important;
+    padding:0 5px!important;
+    font-size:14px!important;
+  }
+  #searchForm button[type="submit"] {
+    min-width:57px!important;
+    padding:0 6px!important;
+    font-size:10px!important;
+  }
+}
 </style>
 </body>
 </html>
