@@ -203,6 +203,48 @@ footer{border-top:1px solid rgba(87,167,255,.2);padding:22px 4%;text-align:cente
   cursor:pointer;
 }
 </style>
+  
+<style>
+#searchForm.search-box{
+ position:relative!important;
+ background:#fff!important;
+ border:2px solid #078cff!important;
+ border-radius:32px!important;
+ padding:12px 14px 68px!important;
+ box-shadow:0 0 12px #078cff,0 0 24px #ff8a00!important;
+ gap:4px!important;
+}
+#searchForm #searchInput{
+ background:#fff!important;
+ color:#172033!important;
+ min-height:48px!important;
+ padding-right:100px!important;
+}
+#searchForm .search-actions{display:contents!important}
+#searchForm .search-actions button{
+ position:absolute!important;
+ min-height:38px!important;
+ width:42px!important;
+ padding:4px!important;
+ border:0!important;
+ border-radius:50%!important;
+}
+#searchForm button#atlasMic:first-of-type{display:none!important}
+#searchForm button#atlasMic:nth-of-type(2){
+ top:16px!important;right:62px!important;
+ background:#078cff!important;color:white!important;
+}
+#searchForm button#atlasLens{
+ top:16px!important;right:14px!important;
+ background:linear-gradient(135deg,#078cff,#ff8a00)!important;
+}
+#searchForm button[type="submit"]{
+ bottom:12px!important;left:50%!important;
+ transform:translateX(-50%)!important;
+ width:auto!important;min-width:130px!important;
+ background:#00bd83!important;color:white!important;
+}
+</style>
 <style id="atlas-master-screenshot-match">
 /* ATLAS 3.O — approved master screenshot composition */
 @media (min-width: 901px) {
