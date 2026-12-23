@@ -925,6 +925,50 @@ footer{border-top:1px solid rgba(87,167,255,.2);padding:22px 4%;text-align:cente
   const input = document.getElementById("searchInput");
   if (!form || !input) return;
 
+// ATLAS 3.0 VOICE SEARCH
+const mic = document.getElementById("atlasMic");
+const lens = document.getElementById("atlasLens");
+const imageInput = document.getElementById("atlasImageInput");
+
+if (mic) {
+  mic.addEventListener("click", () => {
+    const Speech = window.SpeechRecognition ||
+                   window.webkitSpeechRecognition;
+
+    if (!Speech) {
+      alert("Voice search is not supported in this browser.");
+      return;
+    }
+
+    const recognition = new Speech();
+    recognition.lang = "en-IN";
+    recognition.continuous = false;
+    recognition.interimResults = false;
+
+    recognition.onresult = (event) => {
+      input.value = event.results[0][0].transcript;form.requestSubmit()
+    };
+
+    recognition.onerror = () => {
+      alert("Please try voice search again.");
+    };
+
+    recognition.start();
+  });
+}
+
+// ATLAS 3.0 LENS IMAGE SELECTION
+if (lens && imageInput) {
+  lens.addEventListener("click", () => {
+    imageInput.click();
+  });
+
+  imageInput.addEventListener("change", () => {
+    if (imageInput.files.length > 0) {
+      window.open("https://lens.google.com/", "_blank");
+    }
+  });
+}
   
 
   // ATLAS 3.0 INTERNAL SEARCH ENGINE
