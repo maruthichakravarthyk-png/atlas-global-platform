@@ -994,16 +994,22 @@ filter:drop-shadow(0 0 12px #ff263f) drop-shadow(0 0 22px #ff8a00)!important;
 background:linear-gradient(145deg,#ffb1a5,#e00032 48%,#71001c)!important;
 }
 </style>
-
 <style id="atlas-robot-mobile-recovery">
 @media screen and (max-width:650px) {
+  .hero {
+    overflow:visible !important;
+  }
+
   .hero-inner {
     display:grid !important;
-    grid-template-columns:minmax(90px,1fr) minmax(0,1.8fr) minmax(65px,.8fr) !important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;
+    grid-template-rows:auto auto auto !important;
     align-items:center !important;
-    gap:4px !important;
-    min-height:270px !important;
+    gap:8px !important;
+    min-height:0 !important;
+    height:auto !important;
     overflow:visible !important;
+    padding:8px 8px 18px !important;
   }
 
   .hero-inner > img.hero-art.robot {
@@ -1011,32 +1017,57 @@ background:linear-gradient(145deg,#ffb1a5,#e00032 48%,#71001c)!important;
     visibility:visible !important;
     opacity:1 !important;
     position:relative !important;
+    inset:auto !important;
     grid-column:1 !important;
     grid-row:1 !important;
     width:100% !important;
-    height:220px !important;
-    max-height:220px !important;
+    height:190px !important;
+    max-height:190px !important;
     object-fit:contain !important;
     object-position:center !important;
-    z-index:20 !important;
-    border:1px solid #00cfff !important;
-    border-radius:12px !important;
-    background:linear-gradient(145deg,#071b4b,#020a25) !important;
-    filter:drop-shadow(0 0 12px #00bfff) !important;
+    z-index:2 !important;
+  }
+
+  .hero-inner > img.hero-art.globe {
+    display:block !important;
+    visibility:visible !important;
+    opacity:1 !important;
+    position:relative !important;
+    inset:auto !important;
+    grid-column:2 !important;
+    grid-row:1 !important;
+    width:100% !important;
+    height:190px !important;
+    max-height:190px !important;
+    object-fit:contain !important;
+    object-position:center !important;
+    z-index:2 !important;
   }
 
   .hero-inner > .hero-copy {
-    grid-column:2 !important;
-    grid-row:1 !important;
+    grid-column:1 / -1 !important;
+    grid-row:2 !important;
+    width:100% !important;
     min-width:0 !important;
+    position:relative !important;
+    z-index:3 !important;
+    padding:12px 4px !important;
   }
 
   .hero-inner > .globe-display-box {
-    grid-column:3 !important;
-    grid-row:1 !important;
+    grid-column:1 / -1 !important;
+    grid-row:3 !important;
+    position:relative !important;
+    inset:auto !important;
+    width:min(100%,300px) !important;
+    margin:0 auto !important;
+    display:block !important;
+    visibility:visible !important;
+    opacity:1 !important;
   }
 }
 </style>
+
 
 </head>
 <body>
