@@ -994,6 +994,50 @@ filter:drop-shadow(0 0 12px #ff263f) drop-shadow(0 0 22px #ff8a00)!important;
 background:linear-gradient(145deg,#ffb1a5,#e00032 48%,#71001c)!important;
 }
 </style>
+
+<style id="atlas-robot-mobile-recovery">
+@media screen and (max-width:650px) {
+  .hero-inner {
+    display:grid !important;
+    grid-template-columns:minmax(90px,1fr) minmax(0,1.8fr) minmax(65px,.8fr) !important;
+    align-items:center !important;
+    gap:4px !important;
+    min-height:270px !important;
+    overflow:visible !important;
+  }
+
+  .hero-inner > img.hero-art.robot {
+    display:block !important;
+    visibility:visible !important;
+    opacity:1 !important;
+    position:relative !important;
+    grid-column:1 !important;
+    grid-row:1 !important;
+    width:100% !important;
+    height:220px !important;
+    max-height:220px !important;
+    object-fit:contain !important;
+    object-position:center !important;
+    z-index:20 !important;
+    border:1px solid #00cfff !important;
+    border-radius:12px !important;
+    background:linear-gradient(145deg,#071b4b,#020a25) !important;
+    filter:drop-shadow(0 0 12px #00bfff) !important;
+  }
+
+  .hero-inner > .hero-copy {
+    grid-column:2 !important;
+    grid-row:1 !important;
+    min-width:0 !important;
+  }
+
+  .hero-inner > .globe-display-box {
+    grid-column:3 !important;
+    grid-row:1 !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <header class="site-header">
