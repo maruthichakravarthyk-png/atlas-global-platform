@@ -2630,7 +2630,109 @@ grid-template-columns: minmax(0,.72fr) minmax(0,1.9fr) minmax(0,.72fr) !importan
   }
 
 }
- </style>
+ 
+
+/* ATLAS 3.O — FINAL MOBILE MASTER LAYOUT */
+@media (max-width: 650px) {
+  .hero {
+    overflow: hidden !important;
+    padding: 16px 2% 20px !important;
+  }
+
+  .hero-inner {
+    display: grid !important;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.8fr) minmax(0, .9fr) !important;
+    align-items: center !important;
+    gap: 5px !important;
+    width: 100% !important;
+    min-height: 300px !important;
+    padding: 5px !important;
+  }
+
+  .hero-inner > img.hero-art.robot {
+    display: block !important;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    width: 100% !important;
+    height: 210px !important;
+    object-fit: contain !important;
+    opacity: 1 !important;
+    position: relative !important;
+  }
+
+  .hero-inner > .globe-display-box {
+    display: flex !important;
+    grid-column: 3 !important;
+    grid-row: 1 !important;
+    width: 100% !important;
+    height: 210px !important;
+    min-width: 0 !important;
+    padding: 7px 3px !important;
+  }
+
+  .hero-inner > .atlas-rotating-globe {
+    display: none !important;
+  }
+
+  .hero-copy {
+    display: block !important;
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 25px 0 12px !important;
+    text-align: center !important;
+  }
+
+  .hero-copy .pyramid {
+    width: 52px !important;
+    height: 46px !important;
+  }
+
+  .hero-copy h1.atlas-signature {
+    font-size: clamp(23px, 7vw, 31px) !important;
+    white-space: nowrap !important;
+  }
+
+  .hero-copy .tagline {
+    font-size: 8px !important;
+    letter-spacing: .4px !important;
+  }
+
+  .hero-copy .slogan {
+    font-size: 6px !important;
+    padding: 5px 2px !important;
+  }
+
+  #searchForm.search-box {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: 5px !important;
+    gap: 3px !important;
+  }
+
+  #searchForm input {
+    min-width: 0 !important;
+    font-size: 10px !important;
+  }
+
+  #searchForm .search-actions button {
+    min-width: 27px !important;
+    width: 29px !important;
+    padding: 2px !important;
+  }
+
+  .hero-copy .quick-links {
+    font-size: 7px !important;
+    gap: 5px !important;
+  }
+
+  .service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+</style>
 </body>
 </html>
 
