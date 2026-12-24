@@ -1092,7 +1092,18 @@ background:linear-gradient(145deg,#ffb1a5,#e00032 48%,#71001c)!important;
       <div class="tagline">GLOBAL DISCOVERY &amp; SOLUTIONS</div>
       <div class="slogan">ONE PLATFORM. GLOBAL POSSIBILITIES.</div>
       <span id="search" class="search-anchor" aria-hidden="true"></span>
-      <form class="search-box" id="searchForm" aria-label="Search the web with ATLAS">
+    
+<button type="button" id="atlasLens"
+  aria-label="ATLAS Lens - Search by Image"
+  onclick="document.getElementById('atlasImageInput').click()"
+  style="position:absolute;right:0;top:-45px;z-index:10;">
+  📷 ATLAS Lens
+</button>
+<input type="file" id="atlasImageInput"
+  accept="image/*" capture="environment"
+  style="display:none;">
+
+  <form class="search-box" id="searchForm" aria-label="Search the web with ATLAS">
        
 <input id="searchInput" type="search" placeholder="Search the world with ATLAS 3.0">
 
@@ -1101,8 +1112,7 @@ background:linear-gradient(145deg,#ffb1a5,#e00032 48%,#71001c)!important;
   
 
 <button type="button" id="atlasMic" aria-label="Search by voice" title="Search by voice" onclick="atlasStartSearchVoice()">🎙</button>
-<button type="button" id="atlasLens" aria-label="Search by image" title="Search by image" onclick="document.getElementById('atlasImageInput').click()">◎</button>
-<input type="file" id="atlasImageInput" accept="image/*" capture="environment" style="display:none">     
+     
         
 <button type="submit" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button>
 </div> </form>
