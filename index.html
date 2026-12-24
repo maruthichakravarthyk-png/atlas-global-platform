@@ -2423,6 +2423,75 @@ html,body {
 }
 }
 
+
+
+
+/* ATLAS 3.0 - FINAL DESKTOP SEARCH AND EVA FIX */
+
+@media (min-width: 901px) {
+
+  .hero-inner {
+    display: grid !important;
+    grid-template-columns: minmax(190px, .8fr) minmax(600px, 2.2fr) minmax(190px, .8fr) !important;
+    width: 96% !important;
+    max-width: 1440px !important;
+    margin: 0 auto !important;
+    gap: 14px !important;
+    align-items: center !important;
+  }
+
+  .hero-copy {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  #searchForm.search-box {
+    display: flex !important;
+    width: 100% !important;
+    max-width: 900px !important;
+    min-height: 68px !important;
+    margin: 24px auto !important;
+    border-radius: 50px !important;
+    overflow: visible !important;
+  }
+
+  #searchForm input {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    font-size: 19px !important;
+  }
+
+  #eva-launcher {
+    display: flex !important;
+    position: fixed !important;
+    right: 25px !important;
+    bottom: 25px !important;
+    z-index: 100001 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+
+  #eva-panel {
+    position: fixed !important;
+    right: 25px !important;
+    bottom: 90px !important;
+    z-index: 100000 !important;
+    width: 380px !important;
+    max-width: calc(100vw - 40px) !important;
+    max-height: 75vh !important;
+    overflow-y: auto !important;
+  }
+
+  .hero-inner img.hero-art.robot,
+  .hero-inner > .globe-display-box {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+}
+
+
   </style>
 </body>
 </html>
