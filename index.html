@@ -1235,14 +1235,12 @@ if (lens && imageInput) {
 
   form.insertAdjacentElement("afterend", results);
 
-  form.addEventListener("submit", async (event) => {
+  form.addEventListener("submit", (event) => {
     event.preventDefault();
     const query = input.value.trim();
     if (!query) return;
 
     results.hidden = false;
-    results.innerHTML = "<h2>ATLAS 3.0 Search Results</h2><p>Searching worldwide...</p>";
-
     results.innerHTML = "";
     const heading = document.createElement("h2");
     heading.textContent = "ATLAS 3.0 Web Search";
