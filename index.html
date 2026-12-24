@@ -2845,7 +2845,66 @@ grid-template-columns: minmax(0,.72fr) minmax(0,1.9fr) minmax(0,.72fr) !importan
   display: block !important;
 }
 }}</style>
-</body>
+
+<style id="atlas-pyramid-3d-orbits">
+.hero-copy .atlas-pyramid-orbit{
+  top:-100px!important;
+  width:clamp(160px,38vw,290px)!important;
+  height:100px!important;
+  perspective:800px!important;
+  overflow:visible!important;
+  z-index:20!important;
+}
+.hero-copy .atlas-pyramid-orbit .orbit-ring-one{
+  animation:atlasRingA 5s linear infinite!important;
+}
+.hero-copy .atlas-pyramid-orbit .orbit-ring-two{
+  animation:atlasRingB 3.8s linear infinite!important;
+}
+.hero-copy .atlas-pyramid-orbit .orbit-ring-three{
+  animation:atlasRingC 2.8s linear infinite!important;
+}
+.hero-copy .atlas-pyramid-orbit:before,
+.hero-copy .atlas-pyramid-orbit:after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:90%;
+  height:100%;
+  border:2px solid #00eaff;
+  border-radius:50%;
+  box-shadow:0 0 12px #00eaff,0 0 25px #ffbd22;
+  pointer-events:none;
+}
+.hero-copy .atlas-pyramid-orbit:before{
+  animation:atlasRingD 4s linear infinite;
+}
+.hero-copy .atlas-pyramid-orbit:after{
+  width:70%;
+  height:115%;
+  border-color:#ffbd22;
+  animation:atlasRingE 6s linear infinite reverse;
+}
+@keyframes atlasRingA{
+  to{transform:translate(-50%,-50%) rotateX(68deg) rotateZ(360deg)}
+}
+@keyframes atlasRingB{
+  to{transform:translate(-50%,-50%) rotateX(48deg) rotateY(25deg) rotateZ(-360deg)}
+}
+@keyframes atlasRingC{
+  to{transform:translate(-50%,-50%) rotateX(78deg) rotateY(-20deg) rotateZ(360deg)}
+}
+@keyframes atlasRingD{
+  to{transform:translate(-50%,-50%) rotateY(360deg) rotateX(20deg)}
+}
+@keyframes atlasRingE{
+  to{transform:translate(-50%,-50%) rotateY(360deg) rotateX(-25deg)}
+}
+@media(max-width:650px){
+  .hero-copy .atlas-pyramid-orbit{top:-78px!important;width:180px!important;height:65px!important}
+}
+</style></body>
 </html>
 
 
