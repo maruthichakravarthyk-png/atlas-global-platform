@@ -2940,7 +2940,43 @@ grid-template-columns: minmax(0,.72fr) minmax(0,1.9fr) minmax(0,.72fr) !importan
 @media(max-width:650px){
   .hero-copy .atlas-pyramid-orbit{top:-78px!important;width:180px!important;height:65px!important}
 }
-</style></body>
+</style>
+
+<style id="atlas-robo-visibility-fix">
+@media (max-width:650px) {
+  .hero-inner {
+    display: grid !important;
+   grid-template-columns: minmax(0,.85fr) minmax(0,1.8fr) minmax(0,.85fr) !important;
+    align-items: center !important;
+    gap: 5px !important;
+    min-height: 270px !important;
+  }
+
+  .hero-inner > img.hero-art.robot {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative !important;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    width: 100% !important;
+    height: 220px !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    z-index: 20 !important;
+  }
+
+  .hero-inner > .hero-copy {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    min-width: 0 !important;
+  }
+}
+</style>
+
+
+
+</body>
 </html>
 
 
