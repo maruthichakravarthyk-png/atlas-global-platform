@@ -2320,7 +2320,109 @@ function atlasStartSearchVoice() {
   border:2px solid #ffd43b!important;
   font-size:10px!important;
 }
-</style>
+
+
+/* ATLAS 3.O — MOBILE DISPLAY FIX */
+@media (max-width:650px) {
+html,body {
+  max-width:100%;
+  overflow-x:hidden!important;
+}
+.nav {
+  padding:8px 4%!important;
+  gap:8px!important;
+}
+.brand-name {font-size:16px!important;}
+
+.hero {
+  padding:14px 2% 16px!important;
+  min-height:0!important;
+  overflow:hidden!important;
+}
+.hero-inner {
+  display:grid!important;
+  grid-template-columns:minmax(0,.72fr) minmax(0,1.9fr) minmax(0,.72fr)!important;
+  gap:3px!important;
+  min-height:235px!important;
+}
+.hero-inner>img.hero-art.robot {
+  display:block!important;
+  position:relative!important;
+  top:auto!important;
+  left:auto!important;
+  right:auto!important;
+  grid-column:1;
+  grid-row:1;
+  width:100%!important;
+  height:190px!important;
+  opacity:1!important;
+  object-fit:contain!important;
+}
+.hero-inner>.globe-display-box {
+  display:flex!important;
+  grid-column:3!important;
+  grid-row:1!important;
+  height:190px!important;
+  min-width:0!important;
+  padding:6px 3px!important;
+  gap:6px!important;
+}
+.hero-inner>.globe-display-box>.atlas-rotating-globe {
+  width:min(100%,95px)!important;
+}
+.hero-copy {
+  grid-column:2!important;
+  grid-row:1!important;
+  min-width:0!important;
+  padding:15px 0!important;
+}
+.hero-copy h1.atlas-signature {
+  font-size:clamp(18px,5.4vw,27px)!important;
+}
+#searchForm {
+  width:100%!important;
+  min-width:0!important;
+}
+#searchForm input {
+  min-width:0!important;
+  font-size:11px!important;
+}
+.service-grid {
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  width:100%!important;
+  padding:12px 4% 20px!important;
+  gap:10px!important;
+}
+.service-card {
+  min-width:0!important;
+  min-height:105px!important;
+  padding:10px 5px!important;
+}
+.trust-strip {
+  flex-wrap:wrap!important;
+  justify-content:center!important;
+  gap:10px!important;
+}
+.solution-grid {
+  grid-template-columns:1fr!important;
+}
+.section {
+  padding:35px 5%!important;
+}
+}
+@media(max-width:380px) {
+.hero-inner {min-height:215px!important;}
+.hero-inner>img.hero-art.robot,
+.hero-inner>.globe-display-box {
+  height:170px!important;
+}
+.hero-copy h1.atlas-signature {
+  font-size:18px!important;
+}
+}
+
+  </style>
 </body>
 </html>
 
