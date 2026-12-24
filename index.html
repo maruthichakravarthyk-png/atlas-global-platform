@@ -2794,7 +2794,26 @@ grid-template-columns: minmax(0,.72fr) minmax(0,1.9fr) minmax(0,.72fr) !importan
 #searchForm .search-actions button#atlasMic:nth-of-type(2){
  display:none!important;
 }
-}</style>
+
+#searchForm .search-actions button[type="submit"]{
+  display:flex!important;
+  visibility:visible!important;
+  opacity:1!important;
+  width:54px!important;
+  min-width:54px!important;
+  height:54px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding:0!important;
+  font-size:0!important;
+  position:relative!important;
+  z-index:10!important;
+}
+#searchForm .search-actions button[type="submit"]::before{
+  content:"⌕";
+  font-size:32px;
+  color:#087cff;
+}}</style>
 </body>
 </html>
 
