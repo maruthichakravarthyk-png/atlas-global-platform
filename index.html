@@ -260,7 +260,7 @@ footer{border-top:1px solid rgba(87,167,255,.2);padding:22px 4%;text-align:cente
  top:16px!important;right:62px!important;
  background:#078cff!important;color:white!important;
 }
-#searchForm button#atlasLens{
+#atlasLens{
  top:16px!important;right:14px!important;
  background:linear-gradient(135deg,#078cff,#ff8a00)!important;
 }
@@ -298,7 +298,7 @@ footer{border-top:1px solid rgba(87,167,255,.2);padding:22px 4%;text-align:cente
   background:#078cff!important;
   color:white!important;
 }
-#searchForm button#atlasLens{
+#atlasLens{
   position:absolute!important;
   top:14px!important;
   right:14px!important;
@@ -2829,20 +2829,25 @@ grid-template-columns: minmax(0,.72fr) minmax(0,1.9fr) minmax(0,.72fr) !importan
 
 /* ATLAS 3.0 — SEARCH BUTTON AND MICROPHONE FIX */
 
+
 #searchForm .search-actions {
   display: flex !important;
+  position: absolute !important;
+  top: 50% !important;
+  right: 12px !important; 
+  transform: translateY(-50%) !important;
   align-items: center !important;
   justify-content: flex-end !important;
   gap: 8px !important;
-  flex-shrink: 0 !important;
+  flex-wrap: nowrap !important;
 }
 
 #searchForm #atlasMic {
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  width: 42px !important;
-  min-width: 42px !important;
+  width: 36px !important;
+  min-width: 36px !important;
   height: 40px !important;
   padding: 0 !important;
   border: 1px solid #ffffff !important;
@@ -2851,6 +2856,7 @@ grid-template-columns: minmax(0,.72fr) minmax(0,1.9fr) minmax(0,.72fr) !importan
   color: #ffffff !important;
   font-size: 18px !important;
   order: 1 !important;
+  position: static !important;
   flex-shrink: 0 !important;
 }
 
