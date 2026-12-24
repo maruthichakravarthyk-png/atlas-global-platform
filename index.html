@@ -47,6 +47,32 @@ color:transparent;
 .search-box{margin:22px auto 13px;max-width:650px;display:flex;align-items:center;padding:5px 6px 5px 15px;border-radius:40px;background:#f9fbff;border:2px solid #59f7ff;box-shadow:0 0 18px #00baff,0 0 36px rgba(0,255,180,.25)}
 .search-box input{min-width:0;flex:1;border:0;outline:0;background:transparent;color:#13213d;font-size:14px;padding:10px 6px}
 .search-box button{border:0;border-radius:30px;padding:11px 20px;background:linear-gradient(100deg,#14b94f,#00a8d9);color:white;font-weight:900;cursor:pointer;box-shadow:0 0 12px #00ffb4}
+
+
+.search-box{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.search-actions{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:8px;
+  flex-shrink:0;
+}
+#atlasMic{
+  flex-shrink:0;
+  order:1;
+  padding:10px;
+}
+.search-box button[type="submit"]{
+  flex-shrink:0;
+  order:2;
+  margin-left:0;
+  padding:11px 18px;
+  white-space:nowrap;
+}
 .quick-links{display:flex;justify-content:center;flex-wrap:wrap;gap:17px;color:#e7f4ff;font-size:12px}.quick-links a:hover{color:#58f5ff}
 .service-grid{max-width:1200px;margin:0 auto;padding:4px 4% 22px;display:grid;grid-template-columns:repeat(6,1fr);gap:12px;position:relative;z-index:4}
 .service-card{min-height:104px;border:1px solid var(--glow);border-radius:17px;background:linear-gradient(145deg,rgba(15,39,92,.95),rgba(4,12,39,.98));box-shadow:0 0 13px color-mix(in srgb,var(--glow) 70%,transparent),inset 0 0 18px rgba(255,255,255,.06);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px 7px;transition:transform .2s,background .2s}
