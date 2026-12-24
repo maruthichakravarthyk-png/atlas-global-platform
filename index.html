@@ -1099,10 +1099,12 @@ background:linear-gradient(145deg,#ffb1a5,#e00032 48%,#71001c)!important;
 
 <div class="search-actions" style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap"><button type="button" id="atlasMic" aria-label="Search by voice" title="Search by voice" onclick="atlasStartSearchVoice()">🎙</button>
   
+
 <button type="button" id="atlasMic" aria-label="Search by voice" title="Search by voice" onclick="atlasStartSearchVoice()">🎙</button>
 <button type="button" id="atlasLens" aria-label="Search by image" title="Search by image" onclick="document.getElementById('atlasImageInput').click()">◎</button>
 <input type="file" id="atlasImageInput" accept="image/*" capture="environment" style="display:none">     
-        <button type="submit">⌕ &nbsp; SEARCH</button>
+        
+<button type="submit" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button>
 </div> </form>
       <div class="quick-links"><a href="#search">◉ Web</a><a href="#search">▧ Images</a><a href="#search">▷ Videos</a><a href="#search">▤ News</a><a href="#solutions">♧ Knowledge</a><a href="#solutions">⌖ Maps</a><a href="#ecommerce">🛍 Shopping</a><a href="#solutions">☷ More</a></div>
     </div>
