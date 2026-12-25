@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#050b25">
-<meta name="description" content="ATLAS 3.0 — Global Discovery & Solutions. One platform. Global possibilities.">
-<title>ATLAS 3.0 | Global Discovery & Solutions</title>
+<meta name="description" content="ATLAS 3.O — Global Discovery & Solutions. One platform. Global possibilities.">
+<title>ATLAS 3.O | Global Discovery & Solutions</title>
 <style>
 :root{--navy:#050b25;--blue:#087cff;--cyan:#35f3ff;--gold:#ffd34d;--green:#3dff9a;--muted:#b9c8e9}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#030817;color:#fff;font-family:Inter,Arial,Helvetica,sans-serif}
@@ -444,7 +444,7 @@ footer{border-top:1px solid rgba(87,167,255,.2);padding:22px 4%;text-align:cente
 
 
 <style id="atlas-mobile-wordmark-size-match">
-/* Mobile adjustment: enlarge the central ATLAS 3.0 wordmark to echo the approved desktop composition. */
+/* Mobile adjustment: enlarge the central ATLAS 3.O wordmark to echo the approved desktop composition. */
 @media (max-width: 650px) {
   .hero-inner {
     grid-template-columns: minmax(0,.68fr) minmax(0,2.2fr) minmax(0,.68fr);
@@ -1504,7 +1504,7 @@ background:linear-gradient(145deg,#ffb1a5,#e00032 48%,#71001c)!important;
   </div>
 </section>
 <section class="section" id="contact">
-  <h2>Explore the World with ATLAS 3.0</h2>
+  <h2>Explore the World with ATLAS 3.O</h2>
   <p class="section-intro">A global discovery and solutions platform for people, professionals and businesses.</p>
 </section>
 
@@ -1512,7 +1512,7 @@ background:linear-gradient(145deg,#ffb1a5,#e00032 48%,#71001c)!important;
   <h2>ATLAS Global Legal Information Centre</h2>
   <p>Explore general legal information on divorce, family property, inheritance, NRI property disputes and civil matters. Legal rules differ by country. Consult an authorised lawyer for case-specific advice.</p>
 </section></main>
-<footer>© 2026 ATLAS 3.0. All Rights Reserved. &nbsp; | &nbsp; Global Discovery &amp; Solutions</footer>
+<footer>© 2026 ATLAS 3.O. All Rights Reserved. &nbsp; | &nbsp; Global Discovery &amp; Solutions</footer>
 <script>
 (() => {
   "use strict";
@@ -1520,7 +1520,7 @@ background:linear-gradient(145deg,#ffb1a5,#e00032 48%,#71001c)!important;
   const input = document.getElementById("searchInput");
   if (!form || !input) return;
 
-// ATLAS 3.0 VOICE SEARCH
+// ATLAS 3.O VOICE SEARCH
 const mic = document.getElementById("atlasMic");
 const lens = document.getElementById("atlasLens");
 const imageInput = document.getElementById("atlasImageInput");
@@ -1552,7 +1552,7 @@ if (mic) {
   });
 }
 
-// ATLAS 3.0 LENS IMAGE SELECTION
+// ATLAS 3.O LENS IMAGE SELECTION
 if (lens && imageInput) {
   lens.addEventListener("click", () => {
     imageInput.click();
@@ -2044,11 +2044,14 @@ overflow-y:auto;box-shadow:0 5px 30px #0009;
     <h2>✦ ATLAS EVA</h2>
     <p>Your Global Digital Assistant</p>
   </div>
-  <div id="eva-chat">
-    <div class="eva-msg eva-bot">
-      Welcome! I am ATLAS EVA. I can guide you to ATLAS information, legal education resources and wellness categories. How may I help?
-    </div>
+  <div class="eva-msg eva-bot" id="eva-welcome">
+    Welcome to ATLAS 3.O – One Platform, Global Possibilities! I am EVA, your intelligent digital presenter and guide.
+    <br><br><strong>Founded by K. Maruthi Chakravarthy Goud, Advocate, High Court of Telangana State, Hyderabad.</strong>
+    <br><br>Explore global search, legal services, real estate, pharmaceutical exports, e-commerce, technology and digital solutions.
+    <br><br><strong>One Vision. One Global Platform. Endless Possibilities.</strong>
+    <br><br><strong>WhatsApp: <a href="https://wa.me/919182210683" target="_blank" rel="noopener noreferrer">+91 9182210683</a></strong>
   </div>
+  <button type="button" id="eva-intro-play" onclick="evaPlayIntro()" style="margin:0 12px 12px;padding:10px 15px;border:1px solid #ffdf00;border-radius:18px;background:linear-gradient(100deg,#b87900,#ffdf00);color:#07152f;font-weight:900;cursor:pointer;">▶ Play Welcome Presentation</button>
   <div class="eva-links">
     <button onclick="evaAsk('Global search')">Global Search</button>
     <button onclick="evaAsk('Legal information')">Legal</button>
@@ -2126,7 +2129,7 @@ const selector = document.getElementById('eva-language');
       property: 'PROPERTY LAW: Please provide your country, state, survey details and property documents for relevant legal information.',
       wellness: 'Welcome to ATLAS Wellness. Please describe the health or wellness information you need.',
       search: 'Welcome to ATLAS Global Search. What would you like to discover?',
-      hello: 'Hello! I am ATLAS EVA. Welcome to ATLAS 3.0. How can I assist you today?'
+      hello: 'Hello! I am ATLAS EVA. Welcome to ATLAS 3.O. How can I assist you today?'
     },
     te: {
       general: 'ATLAS EVA కు స్వాగతం. దయచేసి మీ దేశం మరియు మీ ప్రశ్న వివరించండి. నేను సాధారణ న్యాయ సమాచారం మరియు అధికారిక వనరులను అందిస్తాను.',
@@ -2137,7 +2140,7 @@ const selector = document.getElementById('eva-language');
       property: 'ఆస్తి చట్టం: మీ దేశం, రాష్ట్రం, సర్వే నంబర్ మరియు ఆస్తి పత్రాల వివరాలు తెలియజేయండి.',
       wellness: 'ATLAS ఆరోగ్య విభాగానికి స్వాగతం. మీ ఆరోగ్య సంబంధిత ప్రశ్నను తెలియజేయండి.',
       search: 'ATLAS గ్లోబల్ సెర్చ్‌కు స్వాగతం. మీరు ఏమి వెతకాలని అనుకుంటున్నారు?',
-      hello: 'నమస్కారం! నేను ATLAS EVA. ATLAS 3.0 కు స్వాగతం. మీకు ఎలా సహాయపడగలను?'
+      hello: 'నమస్కారం! నేను ATLAS EVA. ATLAS 3.O కు స్వాగతం. మీకు ఎలా సహాయపడగలను?'
     },
     hi: {
       general: 'ATLAS EVA में आपका स्वागत है। कृपया अपना देश और प्रश्न बताएं। मैं सामान्य कानूनी जानकारी और आधिकारिक स्रोत प्रदान करती हूँ।',
@@ -2148,7 +2151,7 @@ const selector = document.getElementById('eva-language');
       property: 'संपत्ति कानून: कृपया अपना देश, राज्य, सर्वे नंबर और संपत्ति के दस्तावेजों की जानकारी दें।',
       wellness: 'ATLAS स्वास्थ्य सेवा में आपका स्वागत है। कृपया अपना स्वास्थ्य संबंधी प्रश्न बताएं।',
       search: 'ATLAS ग्लोबल सर्च में आपका स्वागत है। आप क्या खोजना चाहते हैं?',
-      hello: 'नमस्ते! मैं ATLAS EVA हूँ। ATLAS 3.0 में आपका स्वागत है। मैं आपकी कैसे सहायता कर सकती हूँ?'
+      hello: 'नमस्ते! मैं ATLAS EVA हूँ। ATLAS 3.O में आपका स्वागत है। मैं आपकी कैसे सहायता कर सकती हूँ?'
     }
   };
 
@@ -2565,7 +2568,7 @@ function atlasStartSearchVoice() {
 
 
 
-/* ATLAS 3.0 - MOBILE SEARCH RESULTS FIX */
+/* ATLAS 3.O - MOBILE SEARCH RESULTS FIX */
 @media screen and (max-width: 650px) {
   #atlasSearchResults {
     display: block !important;
@@ -2583,7 +2586,7 @@ function atlasStartSearchVoice() {
     text-align: left !important;
   }
 
-/* ATLAS 3.0 - MOBILE SEARCH RESULTS FINAL FIX */
+/* ATLAS 3.O - MOBILE SEARCH RESULTS FINAL FIX */
 
 @media screen and (max-width:650px) {
 
@@ -3003,7 +3006,7 @@ html,body {
 
 
 
-/* ATLAS 3.0 - FINAL DESKTOP SEARCH AND EVA FIX */
+/* ATLAS 3.O - FINAL DESKTOP SEARCH AND EVA FIX */
 
 @media (min-width: 901px) {
 
@@ -3071,7 +3074,7 @@ html,body {
 
  
 
-/* ATLAS 3.0 - MOBILE LAYOUT CORRECTION */
+/* ATLAS 3.O - MOBILE LAYOUT CORRECTION */
 @media (max-width: 650px) {
 
   .hero-inner {
@@ -3235,7 +3238,7 @@ grid-template-columns: minmax(0,.72fr) minmax(0,1.9fr) minmax(0,.72fr) !importan
   }
 }
 
-/* ATLAS 3.0 MOBILE MASTER CORRECTION */
+/* ATLAS 3.O MOBILE MASTER CORRECTION */
 @media(max-width:650px){
 
 .hero-inner{
@@ -3292,7 +3295,7 @@ grid-template-columns: minmax(0,.72fr) minmax(0,1.9fr) minmax(0,.72fr) !importan
 }
 
 
-/* ATLAS 3.0 — SEARCH BUTTON AND MICROPHONE FIX */
+/* ATLAS 3.O — SEARCH BUTTON AND MICROPHONE FIX */
 
 
 #searchForm .search-actions {
