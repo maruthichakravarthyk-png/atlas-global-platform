@@ -1418,13 +1418,34 @@ background:linear-gradient(145deg,#ffb1a5,#e00032 48%,#71001c)!important;
 
   <form class="search-box" id="searchForm" aria-label="Search the web with ATLAS">
     <span class="atlas-search-mark" aria-hidden="true">
-      <svg viewBox="0 0 48 48" role="img" focusable="false">
-        <defs><linearGradient id="atlasSearchA" x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0" stop-color="#e53935"/><stop offset=".34" stop-color="#fbbc04"/>
-          <stop offset=".66" stop-color="#34a853"/><stop offset="1" stop-color="#4285f4"/>
-        </linearGradient></defs>
-        <path d="M24 4 46 43H35L24 23 13 43H2L24 4Z" fill="url(#atlasSearchA)"/>
-        <path d="M17 31h14l5 9H12l5-9Z" fill="#fbbc04" opacity=".96"/>
+      <svg viewBox="0 0 64 64" role="img" focusable="false">
+        <defs>
+          <linearGradient id="atlasSearchA" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#650018"/><stop offset=".28" stop-color="#c90032"/>
+            <stop offset=".58" stop-color="#ff254d"/><stop offset=".82" stop-color="#9d001f"/>
+            <stop offset="1" stop-color="#ffb52e"/>
+          </linearGradient>
+          <linearGradient id="atlasSearchGold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#fff6ad"/><stop offset=".45" stop-color="#ffc52f"/>
+            <stop offset="1" stop-color="#a94b00"/>
+          </linearGradient>
+          <linearGradient id="atlasOrbit" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ea4335"/><stop offset=".28" stop-color="#fbbc04"/>
+            <stop offset=".55" stop-color="#34a853"/><stop offset=".78" stop-color="#4285f4"/>
+            <stop offset="1" stop-color="#a142f4"/>
+          </linearGradient>
+          <filter id="atlasAShadow" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="2.2" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <path d="M32 4 60 57H45L32 31 19 57H4L32 4Z" fill="#28000d" stroke="url(#atlasSearchGold)" stroke-width="2.3" stroke-linejoin="round" filter="url(#atlasAShadow)"/>
+        <path d="M32 8 55 54H47L32 25 17 54H9L32 8Z" fill="url(#atlasSearchA)" stroke="#ff6b4b" stroke-width="1.2" stroke-linejoin="round"/>
+        <path d="M32 25 41 45H23L32 25Z" fill="#07152f" stroke="#ffcf59" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M14 49H50" stroke="url(#atlasSearchGold)" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M5 35C15 13 43 12 58 28" fill="none" stroke="url(#atlasOrbit)" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M8 38C21 23 44 22 58 34" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width=".9"/>
+        <circle cx="57" cy="28" r="2.5" fill="#fff4b0"/>
       </svg>
     </span>
     <input id="searchInput" type="search" placeholder="Search ATLAS 3.O..." aria-label="Search ATLAS 3.O">
