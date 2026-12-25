@@ -93,6 +93,16 @@ footer{border-top:1px solid rgba(87,167,255,.2);padding:22px 4%;text-align:cente
 .hero-copy::before{content:"";position:absolute;z-index:0;pointer-events:none;left:50%;top:-66px;transform:translateX(-50%);width:8px;height:86px;background:radial-gradient(circle at 50% 82%,#fff 0 3px,#fff2a6 4px,#ffc32e 7px,transparent 15px),linear-gradient(180deg,transparent 0%,rgba(255,190,35,.12) 12%,#ffcf45 72%,#fff 82%,#ffb51d 92%,transparent 100%);filter:drop-shadow(0 0 9px #ffbd2f) drop-shadow(0 0 20px #ff8d00)}
 .hero-copy::after{content:"";position:absolute;z-index:1;pointer-events:none;left:50%;top:-13px;transform:translateX(-50%);width:112px;height:17px;border:2px solid #ffd34d;border-radius:50%;box-shadow:0 0 8px #fff2a0,0 0 20px #ffb323,inset 0 0 8px #ffb323}
 .hero-copy .pyramid{position:relative;z-index:2;filter:drop-shadow(0 0 12px #ffb323) drop-shadow(0 0 22px #ff8a00)}
+/* Animated golden light crown above the Pyramid A */
+.hero-copy::before{animation:pyramid-beam-pulse 2.8s ease-in-out infinite}
+.hero-copy::after{transform-origin:center;animation:pyramid-light-orbit 5s linear infinite}
+@keyframes pyramid-beam-pulse{0%,100%{opacity:.72;filter:drop-shadow(0 0 7px #ffbd2f) drop-shadow(0 0 14px #ff8d00)}50%{opacity:1;filter:drop-shadow(0 0 15px #fff2a0) drop-shadow(0 0 30px #ff8d00)}}
+@keyframes pyramid-light-orbit{from{transform:translateX(-50%) rotate(0deg)}to{transform:translateX(-50%) rotate(360deg)}}
+.founder-contact{position:relative;z-index:4;display:flex;flex-direction:column;align-items:center;gap:4px;margin:7px auto 3px;font-size:clamp(10px,1.1vw,13px);line-height:1.25}
+.founder-designation{font-weight:800;letter-spacing:.7px;color:#ffe7a0;text-shadow:0 0 8px rgba(255,190,45,.65)}
+.founder-whatsapp{color:#8fffc0!important;text-decoration:none!important;font-weight:800;text-shadow:0 0 8px rgba(37,211,102,.55)}
+.founder-whatsapp:hover{text-decoration:underline!important}
+
 .hero-copy h1,.hero-copy .tagline,.hero-copy .slogan,.hero-copy .search-box,.hero-copy .quick-links{position:relative;z-index:3}
 .hero-copy h1{background:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 3px 12px rgba(255,180,20,.45);filter:drop-shadow(0 0 8px rgba(255,180,30,.55))}
 .hero-copy h1 .atlas-letter,.hero-copy h1 .atlas-version{display:inline-block;background-clip:text;-webkit-background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent!important;filter:drop-shadow(0 2px 2px rgba(0,0,0,.55))}
@@ -147,6 +157,9 @@ footer{border-top:1px solid rgba(87,167,255,.2);padding:22px 4%;text-align:cente
   .hero-copy .pyramid{width:clamp(42px,12vw,52px);height:clamp(38px,11vw,48px);}
   .hero-copy h1{font-size:clamp(20px,6.2vw,29px);letter-spacing:-1.15px;}
   .hero-copy .tagline{font-size:clamp(6.5px,1.95vw,8px);letter-spacing:.25px;}
+  .founder-contact{font-size:clamp(6.2px,1.75vw,8px);gap:3px;margin:5px auto 2px}
+  .founder-designation{letter-spacing:.2px}
+
   .hero-copy .slogan{font-size:clamp(5.8px,1.65vw,7px);}
   .hero-copy .quick-links{font-size:clamp(6.5px,1.8vw,7.5px);gap:6px 7px;}
   .service-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px 4% 20px;}
@@ -1411,6 +1424,10 @@ background:linear-gradient(145deg,#ffb1a5,#e00032 48%,#71001c)!important;
       <div class="pyramid" aria-label="Pyramid A emblem"></div>
       <h1 class="atlas-signature"><span class="atlas-letter letter-a1">A</span><span class="atlas-letter letter-t">T</span><span class="atlas-letter letter-l">L</span><span class="atlas-letter letter-a2">A</span><span class="atlas-letter letter-s">S</span> <span class="atlas-version">3.0</span><svg class="atlas-flourish" viewBox="0 0 600 70" aria-hidden="true" focusable="false"><defs><linearGradient id="atlasTailGold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff7ad"/><stop offset=".28" stop-color="#ffb51b"/><stop offset=".55" stop-color="#fffbd0"/><stop offset=".78" stop-color="#ffcc38"/><stop offset="1" stop-color="#fff"/></linearGradient></defs><path d="M8 48 C78 8 112 8 154 34 S245 66 320 34 S455 8 590 26" fill="none" stroke="url(#atlasTailGold)" stroke-width="5" stroke-linecap="round"/><path d="M8 48 C78 8 112 8 154 34 S245 66 320 34 S455 8 590 26" fill="none" stroke="#fff8c4" stroke-width="1.4" stroke-linecap="round"/></svg></h1>
       <div class="tagline">GLOBAL DISCOVERY &amp; SOLUTIONS</div>
+      <div class="founder-contact">
+        <span class="founder-designation">Advocate, High Court</span>
+        <a class="founder-whatsapp" href="https://wa.me/919182210683?text=Hello%2C%20I%20am%20contacting%20you%20through%20ATLAS%203.O" target="_blank" rel="noopener noreferrer" aria-label="Contact Advocate on WhatsApp">WhatsApp: +91 91822 10683</a>
+      </div>
       <div class="slogan">ONE PLATFORM. GLOBAL POSSIBILITIES.</div>
       <span id="search" class="search-anchor" aria-hidden="true"></span>
     
