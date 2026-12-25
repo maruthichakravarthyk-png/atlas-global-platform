@@ -1523,84 +1523,102 @@ if (lens && imageInput) {
 }
   
 
-  // ATLAS 3.O OWN-SITE SEARCH — never redirects to another search engine.
+  // ATLAS 3.O INDEPENDENT SEARCH — searches ATLAS-owned content locally.
+  // This engine works in the browser and does not require an external search API.
   const results = document.createElement("section");
   results.id = "atlasSearchResults";
   results.hidden = true;
+  results.setAttribute("aria-live", "polite");
   results.style.cssText = "margin:20px auto;padding:22px;max-width:900px;background:linear-gradient(145deg,#071638,#0b2450);color:#fff;border:1px solid #28dfff;border-radius:18px;box-shadow:0 0 24px rgba(0,210,255,.22);";
-
   form.insertAdjacentElement("afterend", results);
 
+  // ATLAS's own searchable knowledge catalogue. Add new ATLAS pages here as they launch.
+  const atlasKnowledge = [
+    {title:"About ATLAS 3.O",category:"ATLAS",href:"#home",text:"ATLAS 3.O is an independent global discovery and solutions platform. Its mission is to connect people, professionals and businesses with useful knowledge, services, opportunities and digital tools through one platform."},
+    {title:"Global Legal Services",category:"LEGAL",href:"#global-legal",text:"ATLAS Global Legal Information Centre covers general legal information about civil matters, family law, divorce, inheritance, property disputes, NRI legal issues and access to professional legal services. Laws differ by jurisdiction and case-specific advice should be obtained from an authorised lawyer."},
+    {title:"Global Real Estate",category:"REAL ESTATE",href:"#real-estate",text:"ATLAS Global Real Estate is designed to help people discover property opportunities, land and housing information, real-estate projects, property services and international market connections."},
+    {title:"ATLAS E-Commerce",category:"E-COMMERCE",href:"#ecommerce",text:"ATLAS E-Commerce is the platform's commerce and shopping area, intended to connect customers, sellers, products, brands and business opportunities. Seller enquiries and product discovery form part of the ATLAS marketplace vision."},
+    {title:"Pharma & Wellness",category:"PHARMA",href:"#atlas-wellness",text:"ATLAS Pharma and Wellness focuses on pharmaceutical products, healthcare-related business discovery, wellness essentials, nutrition, personal care, beauty, hygiene and pharma export opportunities."},
+    {title:"AI & Technology",category:"TECHNOLOGY",href:"#solutions",text:"ATLAS AI and Technology explores digital innovation, artificial intelligence, software, emerging technologies and practical technology solutions for individuals and businesses."},
+    {title:"Global Solutions",category:"GLOBAL",href:"#solutions",text:"ATLAS Global Solutions brings together discovery, professional services, commerce, real estate, technology and business connections for users seeking opportunities across borders."},
+    {title:"ATLAS Search",category:"SEARCH",href:"#home",text:"ATLAS Search is the independent on-site search engine. It searches ATLAS-owned descriptions and published website sections directly in the browser. Search results link to the relevant ATLAS content and do not depend on Google or an external search provider."},
+    {title:"ATLAS EVA",category:"ASSISTANT",href:"#home",text:"ATLAS EVA is the planned digital assistant experience within ATLAS 3.O, designed to help visitors navigate the platform and discover its services and information."},
+    {title:"ATLAS Seller & Business Opportunities",category:"BUSINESS",href:"#ecommerce",text:"Businesses and sellers can explore opportunities to present products, connect with customers and participate in the ATLAS commerce ecosystem. Product availability and seller participation depend on onboarding."},
+    {title:"ATLAS Global Discovery",category:"DISCOVERY",href:"#contact",text:"ATLAS Global Discovery helps visitors explore knowledge, services, people, business sectors and opportunities through a unified digital destination."}
+  ];
+
   function buildAtlasIndex() {
-    const entries = [];
-    const seen = new Set();
-    document.querySelectorAll("section[id], article, main [id]").forEach((node) => {
+    const entries = atlasKnowledge.slice();
+    const seen = new Set(entries.map(item => item.title.toLowerCase() + "|" + item.href));
+    document.querySelectorAll("section[id], article, main [id]").forEach(node => {
       if (node.id === "atlasSearchResults" || node.closest("#atlasSearchResults")) return;
-      const text = (node.innerText || node.textContent || "").replace(/\\s+/g, " ").trim();
+      const text = (node.innerText || node.textContent || "").replace(/\s+/g, " ").trim();
       if (!text || text.length < 35) return;
       const headingNode = node.querySelector("h1,h2,h3,h4");
-      const title = (headingNode ? headingNode.innerText : node.getAttribute("aria-label") || node.id.replace(/[-_]/g, " "))
-        .replace(/\\s+/g, " ").trim();
+      const title = (headingNode ? headingNode.innerText : node.getAttribute("aria-label") || node.id.replace(/[-_]/g, " ")).replace(/\s+/g, " ").trim();
       if (!title) return;
       const href = node.id ? "#" + node.id : "";
       const key = title.toLowerCase() + "|" + href;
       if (seen.has(key)) return;
       seen.add(key);
-      entries.push({ title, text, href });
+      entries.push({title, category:"ATLAS PAGE", text, href});
     });
     return entries;
   }
 
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const query = input.value.trim();
-    if (!query) return;
-
-    const terms = query.toLowerCase().split(/\\s+/).filter(Boolean);
-    const matches = buildAtlasIndex().map((entry) => {
-      const haystack = (entry.title + " " + entry.text).toLowerCase();
-      const score = terms.reduce((total, term) => total + (haystack.includes(term) ? 1 : 0), 0);
-      return { ...entry, score };
-    }).filter((entry) => entry.score > 0)
-      .sort((a, b) => b.score - a.score)
-      .slice(0, 20);
+  function renderAtlasResults(query) {
+    const terms = query.toLocaleLowerCase().normalize("NFKC").split(/\s+/).filter(Boolean);
+    const matches = buildAtlasIndex().map(entry => {
+      const title = entry.title.toLocaleLowerCase();
+      const body = (entry.category + " " + entry.text).toLocaleLowerCase();
+      const score = terms.reduce((total, term) => total
+        + (title.includes(term) ? 5 : 0)
+        + (body.includes(term) ? 1 : 0), 0)
+        + (title.includes(query.toLocaleLowerCase()) ? 4 : 0);
+      return {...entry, score};
+    }).filter(entry => entry.score > 0)
+      .sort((a,b) => b.score - a.score || a.title.localeCompare(b.title))
+      .slice(0,20);
 
     results.hidden = false;
     results.replaceChildren();
-
     const heading = document.createElement("h2");
-    heading.textContent = "ATLAS 3.O Search Results";
+    heading.textContent = "ATLAS 3.O Search";
     heading.style.cssText = "color:#55eaff;margin:0 0 8px;font-size:24px;";
     const summary = document.createElement("p");
     summary.textContent = matches.length
-      ? matches.length + " result(s) found in ATLAS pages for: " + query
-      : "No matching pages are currently indexed inside ATLAS for: " + query;
-    summary.style.cssText = "color:#d7e8ff;margin:0 0 16px;";
-
+      ? matches.length + " ATLAS result(s) for “" + query + "”"
+      : "No ATLAS content matched “" + query + "”. Try a topic such as legal services, real estate, e-commerce, pharma, wellness, AI, technology or global solutions.";
+    summary.style.cssText = "color:#d7e8ff;margin:0 0 16px;line-height:1.55;";
     results.append(heading, summary);
 
-    if (!matches.length) {
-      const note = document.createElement("p");
-      note.textContent = "This is ATLAS's own website index. It does not display Google or other search-engine results. A separate global web index and search backend are required for worldwide web results.";
-      note.style.cssText = "color:#b9cbe8;line-height:1.6;";
-      results.append(note);
-    }
-
-    matches.forEach((entry) => {
+    matches.forEach(entry => {
       const card = document.createElement("article");
-      card.style.cssText = "padding:14px 0;border-top:1px solid rgba(90,210,255,.35);";
+      card.style.cssText = "padding:15px 0;border-top:1px solid rgba(90,210,255,.35);";
+      const category = document.createElement("div");
+      category.textContent = entry.category;
+      category.style.cssText = "color:#50eaff;font-size:10px;font-weight:900;letter-spacing:1.3px;margin-bottom:5px;";
       const title = document.createElement(entry.href ? "a" : "h3");
       title.textContent = entry.title;
       title.style.cssText = "display:block;color:#ffe27a;font-size:18px;font-weight:800;text-decoration:none;margin-bottom:6px;";
       if (entry.href) title.href = entry.href;
       const snippet = document.createElement("p");
-      snippet.textContent = entry.text.slice(0, 240) + (entry.text.length > 240 ? "…" : "");
+      snippet.textContent = entry.text.slice(0,260) + (entry.text.length > 260 ? "…" : "");
       snippet.style.cssText = "color:#d7e8ff;line-height:1.55;margin:0;";
-      card.append(title, snippet);
+      card.append(category,title,snippet);
       results.append(card);
     });
+    results.scrollIntoView({behavior:"smooth",block:"start"});
+  }
 
-    results.scrollIntoView({ behavior: "smooth", block: "start" });
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const query = input.value.trim();
+    if (!query) {
+      input.focus();
+      return;
+    }
+    renderAtlasResults(query);
   });
 
 })();
