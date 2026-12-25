@@ -2076,6 +2076,20 @@ overflow-y:auto;box-shadow:0 5px 30px #0009;
 </div>
 
 <script>
+function evaPlayIntro() {
+  const language = document.getElementById('eva-language')?.value || 'en-IN';
+  const english = 'Welcome to ATLAS 3.O – One Platform, Global Possibilities! I am EVA, your intelligent digital presenter and guide. ATLAS 3.O is founded by K. Maruthi Chakravarthy Goud, Advocate, High Court of Telangana State, Hyderabad. Explore global search, legal services, real estate opportunities, pharmaceutical exports, e-commerce, technology and digital solutions. Contact our Founder on WhatsApp at plus nine one, nine one eight two two one zero six eight three. One Vision. One Global Platform. Endless Possibilities. Welcome to ATLAS 3.O!';
+  const telugu = 'అట్లాస్ త్రీ ఓ కు స్వాగతం. ఒకే వేదిక, ప్రపంచ అవకాశాలు. నేను ఈవా, మీ డిజిటల్ గైడ్. అట్లాస్ త్రీ ఓ స్థాపకులు కె. మారుతి చక్రవర్తి గౌడ్, అడ్వకేట్, తెలంగాణ హైకోర్టు, హైదరాబాద్. గ్లోబల్ సెర్చ్, న్యాయ సేవలు, రియల్ ఎస్టేట్, ఫార్మా ఎగుమతులు, ఈ కామర్స్ మరియు సాంకేతిక పరిష్కారాలను అన్వేషించండి. వాట్సాప్ ద్వారా సంప్రదించండి: ప్లస్ నైన్ వన్, తొమ్మిది ఒకటి ఎనిమిది రెండు రెండు ఒకటి సున్నా ఆరు ఎనిమిది మూడు. అట్లాస్ త్రీ ఓ కు స్వాగతం!';
+  const hindi = 'एटलस थ्री ओ में आपका स्वागत है। एक मंच, वैश्विक संभावनाएँ। मैं ईवा हूँ, आपकी डिजिटल गाइड। एटलस थ्री ओ के संस्थापक के. मारुति चक्रवर्ती गौड़, एडवोकेट, तेलंगाना उच्च न्यायालय, हैदराबाद हैं। वैश्विक खोज, कानूनी सेवाएँ, रियल एस्टेट, फार्मा निर्यात, ई-कॉमर्स और तकनीकी समाधानों का अन्वेषण करें। व्हाट्सऐप पर संपर्क करें: प्लस नाइन वन, नौ एक आठ दो दो एक शून्य छह आठ तीन। स्वागत है!';
+  if (!('speechSynthesis' in window)) { alert('Speech playback is not supported in this browser.'); return; }
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(language === 'te-IN' ? telugu : language === 'hi-IN' ? hindi : english);
+  utterance.lang = language;
+  utterance.rate = 0.92;
+  utterance.pitch = 1.05;
+  window.speechSynthesis.speak(utterance);
+}
+
 function evaSetLanguage(language) {
   const allowed = ["en-IN", "te-IN", "hi-IN"];
   const selector = document.getElementById("eva-language");
