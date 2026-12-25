@@ -1654,6 +1654,59 @@ if (lens && imageInput) {
       return;
     }
     renderAtlasResults(query);
+
+    // Fetch live global web results from the protected Cloudflare Pages Function.
+    const globalPanel = document.createElement("section");
+    globalPanel.style.cssText = "margin:18px 0 0;padding:18px;background:rgba(4,18,48,.92);border:1px solid #21d8ff;border-radius:16px;";
+    const globalHeading = document.createElement("h3");
+    globalHeading.textContent = "🌐 ATLAS GLOBAL WEB RESULTS";
+    globalHeading.style.cssText = "color:#61eaff;margin:0 0 8px;font-size:19px;";
+    const globalStatus = document.createElement("p");
+    globalStatus.textContent = "Searching the wider web…";
+    globalStatus.style.cssText = "color:#d7e8ff;margin:0 0 12px;";
+    globalPanel.append(globalHeading, globalStatus);
+    results.append(globalPanel);
+    globalPanel.scrollIntoView({behavior:"smooth",block:"nearest"});
+
+    fetch("/api/search?q=" + encodeURIComponent(query), {headers:{"Accept":"application/json"}})
+      .then(async response => {
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.error || "Global search is not available yet.");
+        return data;
+      })
+      .then(data => {
+        globalStatus.textContent = data.count
+          ? data.count + " global web results for “" + query + "”"
+          : "No web results were returned for this query.";
+        (data.results || []).forEach(item => {
+          const article = document.createElement("article");
+          article.style.cssText = "padding:13px 0;border-top:1px solid rgba(90,210,255,.3);";
+          const link = document.createElement("a");
+          link.href = item.url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = item.title;
+          link.style.cssText = "display:block;color:#ffe27a;font-size:17px;font-weight:800;text-decoration:none;margin-bottom:6px;";
+          const snippet = document.createElement("p");
+          snippet.textContent = item.snippet || "";
+          snippet.style.cssText = "color:#d7e8ff;line-height:1.5;margin:0 0 5px;";
+          const source = document.createElement("small");
+          source.textContent = new URL(item.url).hostname;
+          source.style.cssText = "color:#69dfff;";
+          article.append(link,snippet,source);
+          globalPanel.append(article);
+        });
+      })
+      .catch(error => {
+        globalStatus.textContent = error.message;
+        const fallback = document.createElement("a");
+        fallback.href = "https://www.bing.com/search?q=" + encodeURIComponent(query);
+        fallback.target = "_blank";
+        fallback.rel = "noopener noreferrer";
+        fallback.textContent = "Open global web results for “" + query + "”";
+        fallback.style.cssText = "display:inline-block;margin-top:8px;color:#ffe27a;font-weight:800;";
+        globalPanel.append(fallback);
+      });
   });
 
 })();
