@@ -3594,6 +3594,50 @@ grid-template-columns: minmax(0,.72fr) minmax(0,1.9fr) minmax(0,.72fr) !importan
 }
 </style>
 
+
+<style id="atlas-mobile-visibility-repair-v2">
+/* Final mobile visibility repair. Desktop styling is untouched. */
+@media screen and (max-width:650px){
+  .hero-inner{overflow:visible!important}
+  .hero-inner>.globe-display-box{
+    display:flex!important;visibility:visible!important;opacity:1!important;
+    position:relative!important;grid-area:globe!important;grid-column:2!important;
+    grid-row:5!important;min-height:175px!important;height:clamp(175px,48vw,225px)!important;
+    width:100%!important;max-width:100%!important;z-index:5!important;
+    align-items:center!important;justify-content:center!important;
+    border:1px solid rgba(35,220,255,.85)!important;border-radius:16px!important;
+    background:radial-gradient(ellipse at center,rgba(0,104,180,.28),rgba(3,12,37,.96))!important;
+    box-shadow:0 0 14px rgba(0,210,255,.45),inset 0 0 18px rgba(0,120,255,.18)!important;
+  }
+  .hero-inner>.globe-display-box>.atlas-rotating-globe{
+    display:block!important;visibility:visible!important;opacity:1!important;
+    width:min(76%,150px)!important;height:auto!important;aspect-ratio:1!important;
+    max-width:150px!important;flex:0 0 auto!important;
+  }
+  .hero-inner>.globe-display-box .globe-box-caption{
+    display:block!important;visibility:visible!important;opacity:1!important;
+    color:#a9f5ff!important;font-size:8px!important;letter-spacing:1px!important;
+  }
+  .hero-inner>.hero-art.globe{display:none!important}
+  .service-grid{
+    display:grid!important;visibility:visible!important;opacity:1!important;
+    position:relative!important;z-index:10!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    width:100%!important;max-width:100%!important;
+    margin:0 auto!important;padding:18px 4% 28px!important;
+    gap:10px!important;box-sizing:border-box!important;
+  }
+  .service-grid>.service-card{
+    display:flex!important;visibility:visible!important;opacity:1!important;
+    min-width:0!important;min-height:108px!important;
+    align-items:center!important;justify-content:center!important;
+  }
+}
+@media(max-width:380px){
+  .hero-inner>.globe-display-box{min-height:160px!important;height:160px!important}
+  .hero-inner>.globe-display-box>.atlas-rotating-globe{width:min(72%,118px)!important}
+}
+</style>
 </body>
 </html>
 
