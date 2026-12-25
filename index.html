@@ -1442,7 +1442,7 @@ background:linear-gradient(145deg,#ffb1a5,#e00032 48%,#71001c)!important;
 <body>
 <header class="site-header">
   <nav class="nav" aria-label="Main navigation">
-    <a class="brand" href="#home"><span class="brand-mark">A</span><span class="brand-name">ATLAS <span>3.0</span></span></a>
+    <a class="brand" href="#home"><span class="brand-mark">A</span><span class="brand-name">ATLAS <span>3.O</span></span></a>
     <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
     <div class="nav-links" id="navLinks">
       <a href="#home" onclick="window.scrollTo(0,0);return false">⌂ Home</a><a href="#searchForm">⌕ Search</a><a href="#global-legal">⚖ Legal</a><a href="#solutions">▥ Real Estate</a><a href="#atlas-catalogue">🛒 E-Commerce</a><a href="#atlas-wellness">✚ Pharma &amp; Wellness</a><a href="#solutions">✧ AI &amp; Tech</a><a href="#solutions">◎ Global Solutions</a>
@@ -4001,6 +4001,202 @@ grid-template-columns: minmax(0,.72fr) minmax(0,1.9fr) minmax(0,.72fr) !importan
  .eva-hero-presenter,.eva-hero-presenter>img,.eva-hero-presenter:after,.eva-hero-caption button{animation:none!important}
 }
 </style>
+
+
+<style id="atlas-3o-mobile-layout-correction">
+/* ATLAS 3.O mobile correction — keep the approved desktop composition unchanged. */
+.brand-mark{
+  position:relative!important;
+  background:linear-gradient(145deg,#ff9b8c 0%,#ed1b35 28%,#a90025 68%,#520014 100%)!important;
+  color:#fff!important;
+  filter:drop-shadow(0 0 7px rgba(255,25,65,.8)) drop-shadow(0 0 12px rgba(255,178,42,.45))!important;
+}
+.brand-mark:after{
+  content:"";position:absolute;left:50%;top:-7px;width:25px;height:8px;
+  transform:translateX(-50%);border-top:2px solid #ffd34d;border-radius:50%;
+  filter:drop-shadow(0 0 5px #ffd34d);pointer-events:none;
+}
+@media(max-width:650px){
+  html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!important}
+  #home.hero{overflow:visible!important;min-height:0!important;padding:20px 4% 24px!important}
+  #home .hero-inner{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    grid-template-areas:"copy copy" "robot eva" "globe globe"!important;
+    grid-template-rows:auto auto auto!important;
+    align-items:stretch!important;justify-items:stretch!important;
+    gap:15px 11px!important;width:100%!important;max-width:620px!important;
+    min-height:0!important;margin:0 auto!important;padding:0!important;
+    overflow:visible!important;
+  }
+  #home .hero-inner>.hero-copy{
+    display:block!important;grid-area:copy!important;grid-column:1/-1!important;grid-row:1!important;
+    position:relative!important;inset:auto!important;width:100%!important;min-width:0!important;
+    margin:0!important;padding:32px 0 4px!important;text-align:center!important;overflow:visible!important;
+  }
+  #home .hero-copy>.atlas-pyramid-orbit{
+    display:block!important;position:relative!important;inset:auto!important;
+    left:auto!important;top:auto!important;transform:none!important;
+    width:clamp(145px,42vw,190px)!important;height:48px!important;
+    margin:0 auto -7px!important;overflow:visible!important;pointer-events:none!important;
+  }
+  #home .hero-copy>.pyramid{
+    display:block!important;position:relative!important;z-index:3!important;
+    width:clamp(55px,15vw,68px)!important;height:clamp(49px,13.5vw,61px)!important;
+    margin:0 auto 8px!important;
+  }
+  #home .hero-copy>h1.atlas-signature{
+    display:block!important;width:100%!important;max-width:100%!important;
+    margin:0 auto 8px!important;padding:0 2px 7px!important;
+    white-space:nowrap!important;text-align:center!important;
+    font-size:clamp(35px,9.8vw,48px)!important;line-height:1.12!important;
+    letter-spacing:-.065em!important;
+  }
+  #home .hero-copy>.tagline{font-size:clamp(10px,2.8vw,13px)!important;letter-spacing:.8px!important;white-space:normal!important;margin:5px 0!important}
+  #home .hero-copy>.founder-contact{font-size:10px!important;gap:4px!important;margin:6px auto!important}
+  #home .hero-copy>.slogan{display:inline-block!important;max-width:100%!important;white-space:normal!important;font-size:9px!important;padding:7px 11px!important;margin:5px auto!important}
+  #home .hero-inner>.hero-art.robot{
+    display:block!important;visibility:visible!important;opacity:1!important;
+    grid-area:robot!important;grid-column:1!important;grid-row:2!important;
+    position:relative!important;inset:auto!important;width:100%!important;height:clamp(165px,46vw,205px)!important;
+    max-height:none!important;min-width:0!important;margin:0!important;object-fit:contain!important;
+    border:2px solid #078cff!important;border-radius:16px!important;
+    background:radial-gradient(ellipse at 50% 35%,#102d67,#030b27 76%)!important;
+    box-shadow:0 0 14px #008cff,0 0 28px rgba(0,125,255,.45)!important;
+  }
+  #home .hero-inner>.eva-hero-presenter{
+    display:flex!important;visibility:visible!important;opacity:1!important;
+    grid-area:eva!important;grid-column:2!important;grid-row:2!important;
+    position:relative!important;inset:auto!important;width:100%!important;
+    height:clamp(165px,46vw,205px)!important;min-width:0!important;margin:0!important;
+    border:2px solid #17cfff!important;border-radius:16px!important;overflow:hidden!important;
+    background:linear-gradient(150deg,#071d4b,#020719)!important;
+    box-shadow:0 0 16px #008cff,0 0 30px rgba(0,190,255,.42)!important;
+  }
+  #home .hero-inner>.eva-hero-presenter>img{
+    display:block!important;width:100%!important;height:100%!important;min-height:0!important;
+    object-fit:cover!important;object-position:center 18%!important;
+  }
+  #home .eva-hero-caption{left:0!important;right:0!important;bottom:0!important;padding:8px 4px!important;gap:3px!important}
+  #home .eva-hero-caption strong{font-size:clamp(11px,3vw,14px)!important;letter-spacing:1px!important}
+  #home .eva-hero-caption span{font-size:9px!important}
+  #home .eva-hero-caption button{font-size:9px!important;padding:7px 9px!important;white-space:nowrap!important}
+  #home .hero-inner>.hero-art.globe{
+    display:block!important;visibility:visible!important;opacity:1!important;
+    grid-area:globe!important;grid-column:1/-1!important;grid-row:3!important;
+    position:relative!important;inset:auto!important;width:min(78%,290px)!important;
+    height:clamp(170px,48vw,220px)!important;max-height:none!important;
+    min-width:0!important;margin:0 auto!important;object-fit:contain!important;
+    border:0!important;border-radius:0!important;background:transparent!important;
+    box-shadow:none!important;animation:atlasMobileGlobeSpin 18s linear infinite!important;
+    transform-style:preserve-3d!important;
+  }
+  #home .hero-inner>.globe-display-box{display:none!important}
+  #home #searchForm.search-box{
+    display:flex!important;flex-flow:row wrap!important;align-items:center!important;
+    width:100%!important;max-width:100%!important;min-width:0!important;height:auto!important;
+    min-height:58px!important;margin:15px auto 10px!important;padding:6px 8px!important;
+    gap:5px!important;overflow:visible!important;border-radius:28px!important;
+  }
+  #home #searchForm .atlas-search-mark{flex:0 0 31px!important;width:31px!important}
+  #home #searchForm .atlas-search-mark svg{width:29px!important;height:29px!important}
+  #home #searchForm #searchInput{display:block!important;flex:1 1 90px!important;width:0!important;min-width:0!important;height:42px!important;min-height:42px!important;font-size:13px!important}
+  #home #searchForm .search-actions{display:flex!important;position:static!important;flex:0 0 auto!important;gap:1px!important}
+  #home #searchForm .search-actions #atlasSearchButton,
+  #home #searchForm .search-actions #atlasMic,
+  #home #searchForm .search-actions #atlasLens{
+    display:inline-flex!important;position:static!important;flex:0 0 33px!important;
+    width:33px!important;min-width:33px!important;height:36px!important;min-height:36px!important;
+    padding:5px!important;border-radius:50%!important;
+  }
+  #home #searchForm .search-actions svg{width:23px!important;height:23px!important}
+  #home #searchForm .quick-links{display:flex!important;flex:0 0 100%!important;width:100%!important;justify-content:center!important;flex-wrap:wrap!important;gap:7px 10px!important;font-size:9px!important}
+  #home .service-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;padding:16px 4% 25px!important}
+  #eva-launcher{right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;z-index:100001!important}
+  #eva-panel{right:10px!important;bottom:calc(72px + env(safe-area-inset-bottom))!important;width:min(350px,calc(100vw - 20px))!important;height:auto!important;max-height:70dvh!important;z-index:100000!important}
+}
+@keyframes atlasMobileGlobeSpin{
+  0%{transform:perspective(700px) rotateY(0deg) rotateZ(-2deg)}
+  50%{transform:perspective(700px) rotateY(180deg) rotateZ(2deg)}
+  100%{transform:perspective(700px) rotateY(360deg) rotateZ(-2deg)}
+}
+@media(prefers-reduced-motion:reduce){#home .hero-inner>.hero-art.globe{animation:none!important}}
+@media(max-width:380px){
+  #home .hero-copy>h1.atlas-signature{font-size:clamp(32px,9.3vw,37px)!important}
+  #home .hero-inner>.hero-art.robot,#home .hero-inner>.eva-hero-presenter{height:158px!important}
+}
+@media(min-width:651px){.brand-mark:after{top:-8px}}
+/* EVA's portrait has a visible speaking state while her browser voice is playing. */
+.eva-speaking>img,.eva-presenter-portrait.eva-speaking img{
+  animation:evaSpeakingPortrait .42s ease-in-out infinite alternate!important;
+  filter:brightness(1.12) drop-shadow(0 0 8px rgba(0,220,255,.75));
+}
+.eva-speaking .eva-hero-caption strong:after{
+  content:"  •••";font-size:.8em;letter-spacing:2px;animation:evaVoiceDots .8s steps(3,end) infinite;
+}
+@keyframes evaSpeakingPortrait{from{transform:scale(1) translateY(0)}to{transform:scale(1.025) translateY(-2px)}}
+@keyframes evaVoiceDots{from{opacity:.35}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.eva-speaking>img,.eva-presenter-portrait.eva-speaking img{animation:none!important}}
+</style>
+<script id="atlas-eva-speaking-state">
+function evaSetSpeaking(active){
+  document.querySelectorAll('.eva-hero-presenter,.eva-presenter-portrait').forEach(function(el){
+    el.classList.toggle('eva-speaking',!!active);
+  });
+  const caption=document.querySelector('.eva-hero-caption span');
+  if(caption) caption.textContent=active?'EVA is speaking…':'Your Global Digital Guide';
+  const head=document.querySelector('#eva-head p');
+  if(head) head.textContent=active?'EVA is speaking…':'Your Global Digital Assistant';
+}
+(function(){
+  const originalPlayIntro=window.evaPlayIntro;
+  if(typeof originalPlayIntro==='function'){
+    window.evaPlayIntro=function(){
+      if(!('speechSynthesis' in window)){originalPlayIntro();return;}
+      const language=document.getElementById('eva-language')?.value||'en-IN';
+      const english='Welcome to ATLAS 3.O – One Platform, Global Possibilities! I am EVA, your intelligent digital presenter and guide. Explore global search, legal services, real estate, pharmaceutical exports, e-commerce, technology and digital solutions. One Vision. One Global Platform. Endless Possibilities. Welcome to ATLAS 3.O!';
+      const telugu='అట్లాస్ త్రీ ఓ కు స్వాగతం. ఒకే వేదిక, ప్రపంచ అవకాశాలు. నేను ఈవా, మీ డిజిటల్ గైడ్. గ్లోబల్ సెర్చ్, న్యాయ సేవలు, రియల్ ఎస్టేట్, ఫార్మా ఎగుమతులు, ఈ కామర్స్ మరియు సాంకేతిక పరిష్కారాలను అన్వేషించండి. అట్లాస్ త్రీ ఓ కు స్వాగతం!';
+      const hindi='एटलस थ्री ओ में आपका स्वागत है। एक मंच, वैश्विक संभावनाएँ। मैं ईवा हूँ, आपकी डिजिटल गाइड। वैश्विक खोज, कानूनी सेवाएँ, रियल एस्टेट, फार्मा निर्यात, ई-कॉमर्स और तकनीकी समाधानों का अन्वेषण करें। स्वागत है!';
+      window.speechSynthesis.cancel();
+      const utterance=new SpeechSynthesisUtterance(language==='te-IN'?telugu:language==='hi-IN'?hindi:english);
+      utterance.lang=language;utterance.rate=.92;utterance.pitch=1.05;
+      utterance.onstart=function(){evaSetSpeaking(true)};
+      utterance.onend=function(){evaSetSpeaking(false)};
+      utterance.onerror=function(){evaSetSpeaking(false)};
+      window.speechSynthesis.speak(utterance);
+    };
+  }
+  const originalSpeak=window.evaSpeak;
+  if(typeof originalSpeak==='function'){
+    window.evaSpeak=function(message){
+      if(!('speechSynthesis' in window)){originalSpeak(message);return;}
+      const language=document.getElementById('eva-language')?.value||'en-IN';
+      window.speechSynthesis.cancel();
+      const utterance=new SpeechSynthesisUtterance(message);
+      utterance.lang=language;utterance.rate=.9;utterance.pitch=1;
+      const voices=window.speechSynthesis.getVoices();
+      const voice=voices.find(v=>v.lang.toLowerCase()===language.toLowerCase())||
+        voices.find(v=>v.lang.toLowerCase().startsWith(language.split('-')[0]));
+      if(voice) utterance.voice=voice;
+      utterance.onstart=function(){evaSetSpeaking(true)};
+      utterance.onend=function(){evaSetSpeaking(false)};
+      utterance.onerror=function(){evaSetSpeaking(false)};
+      window.speechSynthesis.speak(utterance);
+    };
+  }
+  const originalToggle=window.evaToggle;
+  if(typeof originalToggle==='function'){
+    window.evaToggle=function(){
+      const panel=document.getElementById('eva-panel');
+      if(!panel)return;
+      const opening=getComputedStyle(panel).display==='none';
+      panel.style.display=opening?'block':'none';
+      if(opening){window.evaPlayIntro?.();}
+      else{if('speechSynthesis' in window)window.speechSynthesis.cancel();evaSetSpeaking(false);}
+    };
+  }
+})();
+</script>
 
 </body>
 </html>
