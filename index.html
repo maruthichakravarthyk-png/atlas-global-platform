@@ -4669,7 +4669,7 @@ function evaSetSpeaking(active){
   const originalParent=form.parentElement;
   function placeSearch(){
     if(window.matchMedia('(min-width:901px)').matches){
-      if(form.parentElement!==hero)hero.appendChild(form);
+      if(form.parentElement!==inner)inner.appendChild(form);
     }else if(form.parentElement!==originalParent){
       originalParent.appendChild(form);
     }
@@ -4697,6 +4697,38 @@ function evaSetSpeaking(active){
     font-size:14px!important;font-weight:800!important;line-height:1!important;
     white-space:nowrap!important;
   }
+}
+</style>
+
+
+<style id="atlas-search-left-under-robo-layout">
+@media(min-width:901px){
+  #home{display:block!important;overflow:visible!important}
+  #home>.hero-inner{
+    display:grid!important;
+    grid-template-columns:minmax(170px,.8fr) minmax(360px,1.7fr) minmax(170px,.8fr)!important;
+    grid-template-rows:minmax(360px,auto) auto!important;
+    align-items:center!important;row-gap:0!important;
+    min-height:500px!important;height:auto!important;
+  }
+  #home>.hero-inner>.hero-art.robot{grid-column:1!important;grid-row:1!important}
+  #home>.hero-inner>.hero-copy{grid-column:2!important;grid-row:1!important}
+  #home>.hero-inner>.hero-art.globe,
+  #home>.hero-inner>.globe-display-box,
+  #home>.hero-inner>.eva-hero-presenter{grid-column:3!important;grid-row:1!important}
+  #home>.hero-inner>#searchForm.search-box{
+    grid-column:1 / span 2!important;grid-row:2!important;
+    justify-self:start!important;align-self:start!important;
+    position:relative!important;z-index:12!important;
+    width:min(100%,560px)!important;max-width:560px!important;
+    margin:-8px 0 12px 0!important;
+  }
+}
+@media(min-width:901px) and (max-width:1150px){
+  #home>.hero-inner{
+    grid-template-columns:minmax(170px,.8fr) minmax(390px,1.8fr) minmax(170px,.8fr)!important;
+  }
+  #home>.hero-inner>#searchForm.search-box{width:min(100%,540px)!important;max-width:540px!important}
 }
 </style>
 
