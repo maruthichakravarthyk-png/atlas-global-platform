@@ -1698,7 +1698,9 @@ if (lens && imageInput) {
           const article = document.createElement("article");
           article.style.cssText = "padding:13px 0;border-top:1px solid rgba(90,210,255,.3);";
           const link = document.createElement("a");
-          const safeUrl = /^https?:\\/\\//i.test(String(item.url || "")) ? item.url : "#";\n          link.href = safeUrl;
+          const rawUrl = String(item.url || "");
+          const safeUrl = rawUrl.startsWith("https://") || rawUrl.startsWith("http://") ? rawUrl : "#";
+          link.href = safeUrl;
           link.target = "_blank";
           link.rel = "noopener noreferrer";
           link.textContent = cleanGlobalText(item.title) || "Open result";
