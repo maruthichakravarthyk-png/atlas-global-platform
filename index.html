@@ -4257,6 +4257,78 @@ function evaSetSpeaking(active){
 @media(prefers-reduced-motion:reduce){.eva-hero-presenter>img{animation:none!important}}
 </style>
 
+
+<style id="atlas-desktop-globe-behind-eva-v1">
+/* Desktop composition: a large independently rotating Earth behind the human EVA presenter. */
+@media (min-width:901px){
+  #home .hero-inner{position:relative!important;isolation:isolate!important;overflow:visible!important}
+  #home .hero-inner>.globe-display-box{
+    position:absolute!important;right:-8px!important;top:50%!important;
+    transform:translateY(-50%)!important;
+    width:clamp(360px,32vw,455px)!important;height:clamp(360px,32vw,455px)!important;
+    min-width:0!important;padding:0!important;gap:0!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    border:0!important;border-radius:50%!important;
+    background:radial-gradient(circle,rgba(0,92,180,.17),rgba(0,18,58,.05) 62%,transparent 73%)!important;
+    box-shadow:none!important;overflow:visible!important;z-index:3!important;
+    pointer-events:none!important;
+  }
+  #home .hero-inner>.globe-display-box:before{
+    content:"";position:absolute;inset:4%;border:2px solid rgba(0,208,255,.6);
+    border-radius:50%;box-shadow:0 0 18px #00bfff,0 0 40px rgba(0,150,255,.45);
+    transform:rotate(-18deg) scaleX(1.12);pointer-events:none;
+  }
+  #home .hero-inner>.globe-display-box:after{
+    content:"";position:absolute;inset:12% -5%;border:3px solid rgba(255,190,45,.75);
+    border-radius:50%;box-shadow:0 0 14px rgba(255,180,20,.75);
+    transform:rotate(22deg);pointer-events:none;
+  }
+  #home .hero-inner>.globe-display-box>.globe-box-caption{display:none!important}
+  #home .hero-inner>.globe-display-box>.atlas-rotating-globe{
+    width:clamp(310px,27vw,370px)!important;max-width:none!important;
+    aspect-ratio:1!important;flex:0 0 auto!important;margin:0!important;
+    border-radius:50%!important;position:relative!important;z-index:2!important;
+    animation:atlas-globe-spin 16s linear infinite!important;
+    box-shadow:inset -38px -12px 48px rgba(0,0,0,.78),
+      inset 12px 0 30px rgba(105,225,255,.48),
+      0 0 28px #00dfff,0 0 68px rgba(0,145,255,.85)!important;
+  }
+  #home .hero-inner>.eva-hero-presenter{
+    grid-column:3!important;grid-row:1!important;
+    position:relative!important;z-index:7!important;
+    justify-self:center!important;align-self:end!important;
+    width:clamp(220px,19vw,275px)!important;height:405px!important;
+    margin:0!important;overflow:visible!important;
+    border:0!important;border-radius:0!important;
+    background:transparent!important;box-shadow:none!important;
+  }
+  #home .hero-inner>.eva-hero-presenter>img{
+    width:100%!important;height:100%!important;min-height:0!important;
+    object-fit:contain!important;object-position:center bottom!important;
+    border:0!important;border-radius:0!important;
+    filter:drop-shadow(0 0 14px rgba(0,190,255,.45))!important;
+  }
+  #home .hero-inner>.eva-hero-presenter:after{display:none!important}
+  #home .hero-inner>.eva-hero-presenter .eva-hero-caption{
+    left:50%!important;right:auto!important;bottom:0!important;
+    width:max-content!important;max-width:100%!important;
+    transform:translateX(-50%)!important;
+    padding:9px 16px!important;border:1px solid rgba(0,210,255,.8)!important;
+    border-radius:14px!important;background:linear-gradient(90deg,rgba(2,12,40,.96),rgba(4,32,78,.96))!important;
+    box-shadow:0 0 18px rgba(0,190,255,.5)!important;
+  }
+  #home .hero-inner>.eva-hero-presenter .eva-hero-caption strong{font-size:19px!important}
+}
+@media (min-width:901px) and (max-width:1150px){
+  #home .hero-inner>.globe-display-box{right:-16px!important;width:350px!important;height:350px!important}
+  #home .hero-inner>.globe-display-box>.atlas-rotating-globe{width:295px!important}
+  #home .hero-inner>.eva-hero-presenter{width:215px!important;height:355px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #home .hero-inner>.globe-display-box>.atlas-rotating-globe{animation:none!important}
+}
+</style>
+
 </body>
 </html>
 
