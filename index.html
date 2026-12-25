@@ -1277,6 +1277,119 @@ background:linear-gradient(145deg,#ffb1a5,#e00032 48%,#71001c)!important;
 }
 </style>
 
+
+<style id="atlas-mobile-final-v1">
+/* ATLAS 3.O mobile adaptation. All rules are mobile-scoped; desktop remains unchanged. */
+@media (max-width:650px){
+  html,body{width:100%;max-width:100%;overflow-x:hidden!important}
+  .site-header{position:sticky!important;top:0!important;z-index:999!important}
+  .nav{min-height:58px!important;padding:8px 12px!important;gap:8px!important;display:flex!important;align-items:center!important}
+  .brand{display:flex!important;align-items:center!important;gap:7px!important;flex:0 0 auto!important}
+  .brand-mark{width:34px!important;height:34px!important}
+  .brand-name{font-size:16px!important;white-space:nowrap!important}
+  .menu-toggle{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:42px!important;min-height:42px!important;margin-left:auto!important}
+  .nav-links{z-index:1000!important;max-height:70vh!important;overflow-y:auto!important}
+  .nav-links a{padding:12px!important;font-size:14px!important}
+  main,.hero{width:100%!important;max-width:100%!important;min-width:0!important}
+  .hero{min-height:0!important;padding:12px 10px 18px!important;overflow:visible!important}
+  .hero-inner{
+    display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    grid-template-areas:"copy copy" "robot globe"!important;gap:10px!important;
+    width:100%!important;max-width:100%!important;min-height:0!important;height:auto!important;
+    padding:0!important;overflow:visible!important
+  }
+  .hero-inner>.hero-copy{
+    grid-area:copy!important;grid-column:1/-1!important;grid-row:1!important;
+    display:block!important;position:relative!important;inset:auto!important;
+    width:100%!important;min-width:0!important;max-width:100%!important;
+    padding:18px 0 8px!important;text-align:center!important;overflow:visible!important
+  }
+  .hero-copy .atlas-pyramid-orbit{pointer-events:none!important}
+  .hero-copy .pyramid{margin:0 auto 8px!important}
+  .hero-copy h1.atlas-signature{
+    display:flex!important;justify-content:center!important;align-items:baseline!important;flex-wrap:wrap!important;
+    max-width:100%!important;font-size:clamp(32px,9vw,43px)!important;line-height:1.08!important;
+    letter-spacing:-.035em!important
+  }
+  .hero-copy .atlas-flourish{max-width:95%!important}
+  .hero-copy .tagline{font-size:clamp(10px,2.8vw,13px)!important;line-height:1.4!important;white-space:normal!important}
+  .hero-copy .slogan{display:inline-block!important;max-width:95%!important;white-space:normal!important;font-size:9px!important}
+  .hero-inner>.hero-art.robot{
+    grid-area:robot!important;grid-column:1!important;grid-row:2!important;
+    display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;inset:auto!important;
+    width:100%!important;height:clamp(145px,42vw,185px)!important;max-height:none!important;min-width:0!important;
+    object-fit:cover!important;object-position:center!important;border:1.5px solid #078cff!important;
+    border-radius:15px!important;padding:4px!important;background:#061333!important;
+    box-shadow:0 0 14px rgba(0,150,255,.55)!important
+  }
+  .hero-inner>.hero-art.globe{display:none!important}
+  .hero-inner>.globe-display-box{
+    grid-area:globe!important;grid-column:2!important;grid-row:2!important;
+    display:flex!important;visibility:visible!important;opacity:1!important;position:relative!important;inset:auto!important;
+    width:100%!important;height:clamp(145px,42vw,185px)!important;min-width:0!important;max-width:100%!important;
+    margin:0!important;padding:8px 4px!important;gap:5px!important;overflow:hidden!important;border-radius:15px!important
+  }
+  .hero-inner>.globe-display-box>.atlas-rotating-globe{
+    display:block!important;width:min(78%,140px)!important;max-width:140px!important;flex:0 0 auto!important;
+    aspect-ratio:1!important
+  }
+  .globe-box-caption{font-size:8px!important;letter-spacing:.5px!important}
+  #atlasLens{
+    position:relative!important;top:auto!important;right:auto!important;left:auto!important;inset:auto!important;
+    display:flex!important;width:max-content!important;max-width:100%!important;margin:12px auto 8px!important;
+    padding:9px 15px!important;font-size:13px!important
+  }
+  #searchForm.search-box{
+    display:flex!important;flex-direction:column!important;align-items:stretch!important;
+    position:relative!important;inset:auto!important;width:100%!important;max-width:100%!important;min-width:0!important;
+    min-height:0!important;margin:10px auto 12px!important;padding:10px!important;gap:9px!important;
+    border:2px solid #39edff!important;border-radius:21px!important;
+    background:rgba(249,252,255,.98)!important;box-shadow:0 0 14px rgba(0,190,255,.4)!important;
+    overflow:visible!important
+  }
+  #searchForm #searchInput{
+    display:block!important;position:static!important;inset:auto!important;transform:none!important;
+    width:100%!important;min-width:0!important;min-height:48px!important;padding:11px 13px!important;
+    border:1px solid #d4e4f5!important;border-radius:14px!important;background:#fff!important;
+    color:#13213d!important;font-size:16px!important
+  }
+  #searchForm .search-actions{
+    display:flex!important;position:static!important;inset:auto!important;transform:none!important;
+    width:100%!important;justify-content:center!important;align-items:center!important;gap:12px!important
+  }
+  #searchForm .search-actions button,#searchForm button#atlasMic,#searchForm button[type="submit"]{
+    display:inline-flex!important;position:static!important;inset:auto!important;left:auto!important;right:auto!important;
+    top:auto!important;bottom:auto!important;transform:none!important;align-items:center!important;justify-content:center!important;
+    width:auto!important;min-width:58px!important;min-height:44px!important;margin:0!important;padding:9px 18px!important;
+    border-radius:22px!important;font-size:14px!important;white-space:nowrap!important
+  }
+  #searchForm button#atlasMic{background:linear-gradient(135deg,#16e4ff,#087cff)!important;color:#fff!important}
+  #searchForm button[type="submit"]{min-width:122px!important;background:linear-gradient(100deg,#12bd4e,#087cff)!important;color:#fff!important}
+  #searchForm .quick-links{
+    display:flex!important;position:static!important;width:100%!important;max-width:100%!important;
+    justify-content:flex-start!important;align-items:center!important;flex-wrap:nowrap!important;overflow-x:auto!important;
+    white-space:nowrap!important;gap:12px!important;padding:5px 2px 7px!important;font-size:10px!important;
+    scrollbar-width:none!important
+  }
+  #searchForm .quick-links::-webkit-scrollbar{display:none!important}
+  #searchForm .quick-links a{flex:0 0 auto!important}
+  #atlasSearchResults{width:100%!important;max-width:100%!important;margin:12px auto!important;padding:14px!important;overflow-wrap:anywhere!important}
+  #atlasSearchResults h2{font-size:20px!important}
+  .service-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;padding:16px 10px 22px!important}
+  .service-card{min-width:0!important;min-height:104px!important;padding:11px 7px!important}
+  .section{padding:26px 13px!important}
+  .solution-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  #eva-launcher{position:fixed!important;right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;z-index:1200!important}
+  #eva-panel{right:10px!important;bottom:calc(66px + env(safe-area-inset-bottom))!important;max-width:calc(100vw - 20px)!important}
+}
+@media (max-width:380px){
+  .nav{padding-left:8px!important;padding-right:8px!important}
+  .brand-name{font-size:14px!important}
+  .hero-inner>.hero-art.robot,.hero-inner>.globe-display-box{height:145px!important}
+  #searchForm button[type="submit"]{min-width:108px!important;padding-left:14px!important;padding-right:14px!important}
+}
+</style>
+
 </head>
 <body>
 <header class="site-header">
