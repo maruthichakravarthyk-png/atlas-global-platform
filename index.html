@@ -3972,6 +3972,36 @@ grid-template-columns: minmax(0,.72fr) minmax(0,1.9fr) minmax(0,.72fr) !importan
 }
 </style>
 
+
+<style id="atlas-eva-liveliness">
+/* Subtle life and presence for EVA's portrait panel; no false lip-sync claim. */
+.eva-hero-presenter{
+  animation:evaFloat 4.8s ease-in-out infinite, evaAura 3.2s ease-in-out infinite alternate!important;
+  transform-origin:50% 80%;
+}
+.eva-hero-presenter>img{
+  animation:evaPortraitMotion 6s ease-in-out infinite;
+}
+.eva-hero-presenter:after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.12) 48%,transparent 68%);
+  transform:translateX(-130%);animation:evaLightSweep 7s ease-in-out infinite;
+}
+.eva-hero-caption{z-index:2}
+.eva-hero-caption button{
+  animation:evaButtonPulse 2.4s ease-in-out infinite;
+  cursor:pointer;
+}
+@keyframes evaFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@keyframes evaAura{from{box-shadow:0 0 12px #008cff,0 0 24px rgba(0,190,255,.28),inset 0 0 14px rgba(255,255,255,.06)}to{box-shadow:0 0 22px #00d9ff,0 0 42px rgba(0,190,255,.58),inset 0 0 20px rgba(255,255,255,.12)}}
+@keyframes evaPortraitMotion{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.025) translateY(-2px)}}
+@keyframes evaLightSweep{0%,55%{transform:translateX(-130%)}82%,100%{transform:translateX(130%)}}
+@keyframes evaButtonPulse{0%,100%{filter:brightness(1);box-shadow:0 0 7px rgba(255,202,44,.28)}50%{filter:brightness(1.22);box-shadow:0 0 18px rgba(255,202,44,.72)}}
+@media(prefers-reduced-motion:reduce){
+ .eva-hero-presenter,.eva-hero-presenter>img,.eva-hero-presenter:after,.eva-hero-caption button{animation:none!important}
+}
+</style>
+
 </body>
 </html>
 
