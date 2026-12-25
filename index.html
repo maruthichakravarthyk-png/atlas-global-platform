@@ -4735,6 +4735,51 @@ function evaSetSpeaking(active){
 }
 </style>
 
+
+<style id="atlas-eva-presenter-alignment-polish">
+/* ATLAS EVA: align the live presenter cleanly with the hero artwork. */
+@media (min-width:651px){
+  #home .hero-inner>.eva-hero-presenter{
+    grid-column:3!important;grid-row:1!important;
+    justify-self:center!important;align-self:end!important;
+    width:clamp(185px,18vw,245px)!important;
+    height:clamp(370px,38vw,470px)!important;
+    margin:0!important;padding:0!important;isolation:isolate!important;
+  }
+  #home .hero-inner>.eva-hero-presenter:before{
+    content:""!important;position:absolute!important;
+    left:10%!important;right:10%!important;bottom:1%!important;height:30px!important;
+    border-radius:50%!important;
+    background:radial-gradient(ellipse,rgba(0,218,255,.34),rgba(0,115,255,.12) 48%,transparent 74%)!important;
+    filter:blur(5px)!important;z-index:-1!important;pointer-events:none!important;
+  }
+  #home .hero-inner>.eva-hero-presenter>img{
+    object-fit:contain!important;object-position:center bottom!important;
+    transform-origin:center bottom!important;
+    filter:drop-shadow(0 0 10px rgba(0,190,255,.4)) drop-shadow(0 6px 8px rgba(0,0,0,.3))!important;
+  }
+}
+@media(max-width:650px){
+  #home .hero-inner>.eva-hero-presenter{
+    grid-column:2!important;grid-row:2!important;
+    justify-self:center!important;align-self:end!important;
+    width:100%!important;max-width:220px!important;
+    height:clamp(245px,69vw,305px)!important;isolation:isolate!important;
+  }
+  #home .hero-inner>.eva-hero-presenter:before{
+    content:""!important;position:absolute!important;left:8%!important;right:8%!important;
+    bottom:0!important;height:24px!important;border-radius:50%!important;
+    background:radial-gradient(ellipse,rgba(0,220,255,.3),rgba(0,110,255,.1) 52%,transparent 75%)!important;
+    filter:blur(4px)!important;z-index:-1!important;pointer-events:none!important;
+  }
+  #home .hero-inner>.eva-hero-presenter>img{
+    object-fit:contain!important;object-position:center bottom!important;
+    transform-origin:center bottom!important;
+    filter:drop-shadow(0 0 9px rgba(0,190,255,.38)) drop-shadow(0 4px 6px rgba(0,0,0,.25))!important;
+  }
+}
+</style>
+
 </body>
 </html>
 
