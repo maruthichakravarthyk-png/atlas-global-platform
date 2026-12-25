@@ -3926,6 +3926,52 @@ grid-template-columns: minmax(0,.72fr) minmax(0,1.9fr) minmax(0,.72fr) !importan
 }
 </style>
 
+
+<style id="atlas-eva-mobile-layout-fix">
+/* Final mobile hero layout: Robo AI and EVA share one row; brand/search remain unobstructed. */
+@media(max-width:650px){
+  #home .hero-inner{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    grid-template-rows:auto auto!important;
+    align-items:start!important;
+    justify-items:stretch!important;
+    gap:12px!important;
+    padding:18px 14px 22px!important;
+    overflow:visible!important;
+  }
+  #home .hero-inner>.hero-art.robot{
+    grid-column:1!important;grid-row:1!important;
+    width:100%!important;height:190px!important;min-width:0!important;
+    object-fit:cover!important;object-position:center top!important;
+    border-radius:16px!important;
+  }
+  #home .hero-inner>.eva-hero-presenter{
+    grid-column:2!important;grid-row:1!important;
+    position:relative!important;inset:auto!important;
+    width:100%!important;height:190px!important;min-width:0!important;
+    margin:0!important;align-self:stretch!important;justify-self:stretch!important;
+    border-radius:16px!important;z-index:2!important;
+  }
+  #home .hero-inner>.hero-copy{
+    grid-column:1/-1!important;grid-row:2!important;
+    width:100%!important;min-width:0!important;
+    position:relative!important;inset:auto!important;
+    margin:0!important;z-index:1!important;
+  }
+  #home .hero-inner>.hero-art.globe,
+  #home .hero-inner>.globe-display-box{display:none!important}
+  #home .eva-hero-presenter>img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 16%!important}
+  #home .eva-hero-caption{padding:7px 3px!important;gap:3px!important}
+  #home .eva-hero-caption strong{font-size:13px!important;letter-spacing:1px!important}
+  #home .eva-hero-caption span{font-size:9px!important}
+  #home .eva-hero-caption button{font-size:9px!important;padding:6px 9px!important}
+}
+@media(max-width:380px){
+  #home .hero-inner>.hero-art.robot,#home .hero-inner>.eva-hero-presenter{height:165px!important}
+}
+</style>
+
 </body>
 </html>
 
