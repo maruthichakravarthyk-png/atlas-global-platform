@@ -4198,6 +4198,65 @@ function evaSetSpeaking(active){
 })();
 </script>
 
+
+<style id="atlas-eva-live-presenter-design">
+/* New EVA portrait asset: use the same character in the homepage and assistant. */
+.eva-hero-presenter>img,
+.eva-presenter-portrait>img{
+  object-fit:cover!important;object-position:50% 22%!important;
+}
+.eva-hero-presenter>img{
+  animation:evaLiveIdle 5.5s ease-in-out infinite!important;
+  transform-origin:50% 35%;
+}
+.eva-hero-presenter .eva-hero-caption strong:before{
+  content:"● LIVE  ";color:#41ff9b;font-size:.72em;
+  text-shadow:0 0 8px #41ff9b;vertical-align:middle;
+}
+.eva-presenter-portrait{
+  min-height:160px!important;overflow:hidden!important;
+  position:relative!important;
+  background:linear-gradient(145deg,#071d4b,#071126 70%,#15365d)!important;
+}
+.eva-presenter-portrait>img{
+  display:block!important;width:118px!important;height:150px!important;
+  flex:0 0 118px!important;border-radius:12px!important;
+  object-fit:cover!important;object-position:50% 20%!important;
+  box-shadow:0 0 15px rgba(0,195,255,.45)!important;
+}
+.eva-presenter-portrait>div{display:flex!important;flex-direction:column!important;gap:7px!important}
+.eva-presenter-portrait strong{color:#ffd34d!important;font-size:19px!important}
+.eva-presenter-portrait span{color:#e5f6ff!important}
+.eva-presenter-portrait:after{
+  content:"● EVA LIVE";position:absolute;left:12px;top:12px;
+  padding:5px 9px;border-radius:20px;background:rgba(0,25,40,.82);
+  color:#59ffad;font-size:10px;font-weight:900;letter-spacing:1px;
+  border:1px solid rgba(89,255,173,.75);box-shadow:0 0 10px rgba(89,255,173,.3);
+}
+@keyframes evaLiveIdle{
+  0%,100%{transform:scale(1) translateY(0)}
+  50%{transform:scale(1.018) translateY(-2px)}
+}
+.eva-speaking .eva-hero-caption strong:before,
+.eva-presenter-portrait.eva-speaking:after{
+  color:#fff!important;background-color:#b8002d!important;
+  box-shadow:0 0 16px #ff244e!important;
+}
+.eva-speaking .eva-hero-caption strong:before{content:"● SPEAKING  "!important}
+.eva-presenter-portrait.eva-speaking:after{content:"● EVA SPEAKING"!important}
+@media(max-width:650px){
+  #home .hero-inner>.eva-hero-presenter{
+    height:clamp(190px,54vw,235px)!important;
+  }
+  #home .hero-inner>.eva-hero-presenter>img{
+    object-position:50% 20%!important;
+  }
+  .eva-presenter-portrait{min-height:145px!important}
+  .eva-presenter-portrait>img{width:104px!important;height:135px!important;flex-basis:104px!important}
+}
+@media(prefers-reduced-motion:reduce){.eva-hero-presenter>img{animation:none!important}}
+</style>
+
 </body>
 </html>
 
