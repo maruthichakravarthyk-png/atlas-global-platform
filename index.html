@@ -4644,6 +4644,45 @@ function evaSetSpeaking(active){
 }
 </style>
 
+
+<style id="atlas-search-below-full-hero-layout">
+@media(min-width:901px){
+  #home{display:flex!important;flex-direction:column!important;align-items:stretch!important;overflow:visible!important}
+  #home>.hero-inner{width:100%!important;flex:0 0 auto!important}
+  #home>#searchForm.search-box{
+    position:relative!important;z-index:12!important;
+    width:min(92%,960px)!important;max-width:960px!important;
+    margin:22px auto 30px!important;
+  }
+  #home #searchForm .quick-links{flex-wrap:wrap!important}
+}
+@media(min-width:901px) and (max-width:1150px){
+  #home>#searchForm.search-box{width:94%!important}
+}
+</style>
+<script id="atlas-search-responsive-placement">
+(function(){
+  const form=document.getElementById('searchForm');
+  const hero=document.getElementById('home');
+  const inner=hero&&hero.querySelector('.hero-inner');
+  if(!form||!hero||!inner)return;
+  const originalParent=form.parentElement;
+  function placeSearch(){
+    if(window.matchMedia('(min-width:901px)').matches){
+      if(form.parentElement!==hero)hero.appendChild(form);
+    }else if(form.parentElement!==originalParent){
+      originalParent.appendChild(form);
+    }
+  }
+  placeSearch();
+  let resizeTimer;
+  window.addEventListener('resize',function(){
+    clearTimeout(resizeTimer);
+    resizeTimer=setTimeout(placeSearch,120);
+  },{passive:true});
+})();
+</script>
+
 </body>
 </html>
 
