@@ -3387,7 +3387,8 @@ grid-template-columns: minmax(0,.72fr) minmax(0,1.9fr) minmax(0,.72fr) !importan
   display:inline-flex!important;width:auto!important;max-width:100%!important;
  }
  .hero-copy>#searchForm.search-box{
-  grid-area:search!important;display:flex!important;flex-direction:column!important;
+  flex-direction:row!important;
+
   position:relative!important;width:100%!important;max-width:650px!important;
   min-width:0!important;height:auto!important;min-height:0!important;
   margin:5px auto 12px!important;padding:9px!important;gap:8px!important;
@@ -3396,14 +3397,14 @@ grid-template-columns: minmax(0,.72fr) minmax(0,1.9fr) minmax(0,.72fr) !importan
   background:rgba(249,252,255,.98)!important;
  }
  #searchForm #searchInput{
-  display:block!important;width:100%!important;min-width:0!important;
+  display:block!important;flex:1 1 auto!important;width:0!important;
   min-height:48px!important;padding:10px 14px!important;box-sizing:border-box!important;
   border:0!important;border-radius:22px!important;background:#fff!important;
   color:#13213d!important;font-size:15px!important;
  }
  #searchForm .search-actions{
   display:flex!important;position:static!important;inset:auto!important;transform:none!important;
-  width:100%!important;justify-content:center!important;align-items:center!important;gap:10px!important;
+  width:auto!important;flex:0 0 auto!important;;justify-content:center!important;align-items:center!important;gap:10px!important;
  }
  #searchForm .search-actions button{
   position:static!important;inset:auto!important;transform:none!important;
