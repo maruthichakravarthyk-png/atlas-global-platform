@@ -1410,34 +1410,84 @@ if (lens && imageInput) {
 }
   
 
-  // ATLAS 3.0 INTERNAL SEARCH ENGINE
+  // ATLAS 3.O OWN-SITE SEARCH — never redirects to another search engine.
   const results = document.createElement("section");
   results.id = "atlasSearchResults";
   results.hidden = true;
-  results.style.cssText = "margin:20px auto;padding:20px;max-width:900px;background:#071638;color:white;border:2px solid #00dfff;border-radius:16px;";
+  results.style.cssText = "margin:20px auto;padding:22px;max-width:900px;background:linear-gradient(145deg,#071638,#0b2450);color:#fff;border:1px solid #28dfff;border-radius:18px;box-shadow:0 0 24px rgba(0,210,255,.22);";
 
   form.insertAdjacentElement("afterend", results);
+
+  function buildAtlasIndex() {
+    const entries = [];
+    const seen = new Set();
+    document.querySelectorAll("section[id], article, main [id]").forEach((node) => {
+      if (node.id === "atlasSearchResults" || node.closest("#atlasSearchResults")) return;
+      const text = (node.innerText || node.textContent || "").replace(/\\s+/g, " ").trim();
+      if (!text || text.length < 35) return;
+      const headingNode = node.querySelector("h1,h2,h3,h4");
+      const title = (headingNode ? headingNode.innerText : node.getAttribute("aria-label") || node.id.replace(/[-_]/g, " "))
+        .replace(/\\s+/g, " ").trim();
+      if (!title) return;
+      const href = node.id ? "#" + node.id : "";
+      const key = title.toLowerCase() + "|" + href;
+      if (seen.has(key)) return;
+      seen.add(key);
+      entries.push({ title, text, href });
+    });
+    return entries;
+  }
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     const query = input.value.trim();
     if (!query) return;
 
+    const terms = query.toLowerCase().split(/\\s+/).filter(Boolean);
+    const matches = buildAtlasIndex().map((entry) => {
+      const haystack = (entry.title + " " + entry.text).toLowerCase();
+      const score = terms.reduce((total, term) => total + (haystack.includes(term) ? 1 : 0), 0);
+      return { ...entry, score };
+    }).filter((entry) => entry.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 20);
+
     results.hidden = false;
-    results.innerHTML = "";
+    results.replaceChildren();
+
     const heading = document.createElement("h2");
-    heading.textContent = "ATLAS 3.0 Web Search";
-    heading.style.color = "#50eaff";
-    const message = document.createElement("p");
-    message.textContent = "Opening live web results for: " + query;
-    const link = document.createElement("a");
-    link.href = "https://www.google.com/search?q=" + encodeURIComponent(query);
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = "Open live web results";
-    link.style.cssText = "display:inline-block;margin-top:8px;padding:12px 18px;border-radius:24px;background:linear-gradient(100deg,#12bd4e,#00a8d9,#087cff);color:#fff;font-weight:900";
-    results.append(heading, message, link);
-    window.open(link.href, "_blank", "noopener");
+    heading.textContent = "ATLAS 3.O Search Results";
+    heading.style.cssText = "color:#55eaff;margin:0 0 8px;font-size:24px;";
+    const summary = document.createElement("p");
+    summary.textContent = matches.length
+      ? matches.length + " result(s) found in ATLAS pages for: " + query
+      : "No matching pages are currently indexed inside ATLAS for: " + query;
+    summary.style.cssText = "color:#d7e8ff;margin:0 0 16px;";
+
+    results.append(heading, summary);
+
+    if (!matches.length) {
+      const note = document.createElement("p");
+      note.textContent = "This is ATLAS's own website index. It does not display Google or other search-engine results. A separate global web index and search backend are required for worldwide web results.";
+      note.style.cssText = "color:#b9cbe8;line-height:1.6;";
+      results.append(note);
+    }
+
+    matches.forEach((entry) => {
+      const card = document.createElement("article");
+      card.style.cssText = "padding:14px 0;border-top:1px solid rgba(90,210,255,.35);";
+      const title = document.createElement(entry.href ? "a" : "h3");
+      title.textContent = entry.title;
+      title.style.cssText = "display:block;color:#ffe27a;font-size:18px;font-weight:800;text-decoration:none;margin-bottom:6px;";
+      if (entry.href) title.href = entry.href;
+      const snippet = document.createElement("p");
+      snippet.textContent = entry.text.slice(0, 240) + (entry.text.length > 240 ? "…" : "");
+      snippet.style.cssText = "color:#d7e8ff;line-height:1.55;margin:0;";
+      card.append(title, snippet);
+      results.append(card);
+    });
+
+    results.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
 })();
