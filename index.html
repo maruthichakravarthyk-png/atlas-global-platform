@@ -1438,6 +1438,86 @@ background:linear-gradient(145deg,#ffb1a5,#e00032 48%,#71001c)!important;
   .hero-inner>.hero-art.robot,.hero-inner>.eva-hero-presenter{height:165px!important}
 }
 </style>
+
+<style id="atlas-eva-live-motion">
+/* EVA live-presence motion: lightweight CSS animation, no external service required. */
+.hero-inner>.eva-hero-presenter{
+  transform:translateZ(0);
+  animation:evaIdleFloat 4.8s ease-in-out infinite;
+  transition:box-shadow .35s ease,border-color .35s ease;
+}
+.hero-inner>.eva-hero-presenter>img{
+  transform-origin:50% 72%;
+  animation:evaPresenterBreath 5.2s ease-in-out infinite;
+  will-change:transform,filter;
+}
+.eva-hero-caption::before{
+  content:"● LIVE PRESENTER";
+  align-self:center;
+  color:#6dffb1;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:1.6px;
+  text-shadow:0 0 9px #00ff91;
+  animation:evaLivePulse 1.8s ease-in-out infinite;
+}
+.eva-hero-caption span::after{
+  content:"  •  READY TO TALK";
+  color:#8fffe1;
+  font-size:10px;
+  letter-spacing:.7px;
+}
+.hero-inner>.eva-hero-presenter.eva-speaking{
+  border-color:#ffe15a;
+  box-shadow:0 0 20px #00d9ff,0 0 48px rgba(0,220,255,.78),0 0 70px rgba(255,190,30,.28),inset 0 0 24px rgba(255,255,255,.13);
+  animation:evaSpeakingFloat 1.35s ease-in-out infinite;
+}
+.hero-inner>.eva-hero-presenter.eva-speaking>img{
+  animation:evaSpeakingPresenter .72s ease-in-out infinite alternate;
+  filter:brightness(1.08) saturate(1.12);
+}
+.hero-inner>.eva-hero-presenter.eva-speaking .eva-hero-caption::before{
+  content:"● EVA IS SPEAKING";
+  color:#fff17a;
+  text-shadow:0 0 8px #ffdf45,0 0 18px #ff9e00;
+  animation:evaLivePulse .55s ease-in-out infinite;
+}
+.hero-inner>.eva-hero-presenter.eva-speaking .eva-hero-caption span::after{
+  content:"  •  VOICE ACTIVE )))";
+  color:#62f7ff;
+  animation:evaVoiceWave .65s ease-in-out infinite alternate;
+}
+@keyframes evaIdleFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-5px)}
+}
+@keyframes evaPresenterBreath{
+  0%,100%{transform:scale(1) translateY(0)}
+  50%{transform:scale(1.012) translateY(-2px)}
+}
+@keyframes evaSpeakingFloat{
+  0%,100%{transform:translateY(0) rotate(0deg)}
+  25%{transform:translateY(-4px) rotate(-.35deg)}
+  75%{transform:translateY(2px) rotate(.35deg)}
+}
+@keyframes evaSpeakingPresenter{
+  from{transform:scale(1.012) translateY(0) rotate(-.25deg)}
+  to{transform:scale(1.035) translateY(-3px) rotate(.25deg)}
+}
+@keyframes evaLivePulse{
+  0%,100%{opacity:.68}
+  50%{opacity:1}
+}
+@keyframes evaVoiceWave{
+  from{opacity:.65;letter-spacing:.4px}
+  to{opacity:1;letter-spacing:1.4px}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-inner>.eva-hero-presenter,.hero-inner>.eva-hero-presenter>img,
+ .eva-hero-caption::before,.hero-inner>.eva-hero-presenter.eva-speaking .eva-hero-caption span::after{animation:none!important}
+}
+</style>
+
 </head>
 <body>
 <header class="site-header">
@@ -2128,6 +2208,11 @@ function evaPlayIntro() {
   utterance.lang = language;
   utterance.rate = 0.92;
   utterance.pitch = 1.05;
+  const presenter = document.querySelector('#home .eva-hero-presenter');
+  presenter?.classList.add('eva-speaking');
+  utterance.onstart = () => presenter?.classList.add('eva-speaking');
+  utterance.onend = () => presenter?.classList.remove('eva-speaking');
+  utterance.onerror = () => presenter?.classList.remove('eva-speaking');
   window.speechSynthesis.speak(utterance);
 }
 
