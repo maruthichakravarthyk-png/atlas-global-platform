@@ -1429,6 +1429,9 @@ background:linear-gradient(145deg,#ffb1a5,#e00032 48%,#71001c)!important;
     </span>
     <input id="searchInput" type="search" placeholder="Search ATLAS 3.O..." aria-label="Search ATLAS 3.O">
     <div class="search-actions">
+      <button type="submit" id="atlasSearchButton" aria-label="Search ATLAS" title="Search ATLAS">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="13.5" cy="13.5" r="8.5" fill="none" stroke="#4285f4" stroke-width="3.2"/><path d="m20 20 7 7" stroke="#34a853" stroke-width="4" stroke-linecap="round"/><path d="M7.5 7.5a8.5 8.5 0 0 1 12 0" fill="none" stroke="#ea4335" stroke-width="2.5" stroke-linecap="round"/><path d="M7.5 19.5a8.5 8.5 0 0 0 12 0" fill="none" stroke="#fbbc04" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </button>
       <button type="button" id="atlasMic" aria-label="Search by voice" title="Search by voice">
         <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4a4 4 0 0 0-4 4v9a4 4 0 0 0 8 0V8a4 4 0 0 0-4-4Z" fill="#4285f4"/><path d="M7 15v2a9 9 0 0 0 18 0v-2h-4v2a5 5 0 0 1-10 0v-2Z" fill="#34a853"/><path d="M7 15H3v2a13 13 0 0 0 7 11l2-4a9 9 0 0 1-5-7Z" fill="#fbbc04"/><path d="M25 15h4v2a13 13 0 0 1-7 11l-2-4a9 9 0 0 0 5-7Z" fill="#ea4335"/></svg>
       </button>
@@ -3691,6 +3694,7 @@ grid-template-columns: minmax(0,.72fr) minmax(0,1.9fr) minmax(0,.72fr) !importan
   flex:0 0 auto!important;flex-flow:row nowrap!important;align-items:center!important;
   justify-content:flex-end!important;gap:8px!important;width:auto!important;margin:0!important;
 }
+#searchForm .search-actions #atlasSearchButton,
 #searchForm .search-actions #atlasMic,
 #searchForm .search-actions #atlasLens{
   display:inline-flex!important;position:static!important;inset:auto!important;transform:none!important;
@@ -3700,8 +3704,10 @@ grid-template-columns: minmax(0,.72fr) minmax(0,1.9fr) minmax(0,.72fr) !importan
   border-radius:50%!important;background:transparent!important;box-shadow:none!important;
   cursor:pointer!important;
 }
+#searchForm .search-actions #atlasSearchButton svg,
 #searchForm .search-actions #atlasMic svg,
 #searchForm .search-actions #atlasLens svg{display:block!important;width:27px!important;height:27px!important}
+#searchForm .search-actions #atlasSearchButton:hover,
 #searchForm .search-actions #atlasMic:hover,
 #searchForm .search-actions #atlasLens:hover{background:#f1f3f4!important}
 #searchForm .search-actions .atlas-submit-hidden{
@@ -3722,11 +3728,13 @@ grid-template-columns: minmax(0,.72fr) minmax(0,1.9fr) minmax(0,.72fr) !importan
   #searchForm .atlas-search-mark svg{width:31px!important;height:31px!important}
   #searchForm #searchInput{height:44px!important;min-height:44px!important;padding:0 4px!important;font-size:14px!important}
   #searchForm .search-actions{gap:2px!important}
+  #searchForm .search-actions #atlasSearchButton,
   #searchForm .search-actions #atlasMic,
   #searchForm .search-actions #atlasLens{
     flex-basis:36px!important;width:36px!important;min-width:36px!important;
     height:38px!important;min-height:38px!important;padding:6px!important;
   }
+  #searchForm .search-actions #atlasSearchButton svg,
   #searchForm .search-actions #atlasMic svg,
   #searchForm .search-actions #atlasLens svg{width:25px!important;height:25px!important}
   #searchForm .quick-links{gap:6px 10px!important;font-size:10px!important}
@@ -3736,6 +3744,7 @@ grid-template-columns: minmax(0,.72fr) minmax(0,1.9fr) minmax(0,.72fr) !importan
   #searchForm .atlas-search-mark{flex-basis:29px!important;width:29px!important}
   #searchForm .atlas-search-mark svg{width:28px!important;height:28px!important}
   #searchForm #searchInput{font-size:12px!important}
+  #searchForm .search-actions #atlasSearchButton,
   #searchForm .search-actions #atlasMic,
   #searchForm .search-actions #atlasLens{flex-basis:32px!important;width:32px!important;min-width:32px!important}
 }
