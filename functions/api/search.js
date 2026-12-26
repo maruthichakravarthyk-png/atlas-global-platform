@@ -60,8 +60,11 @@ export async function onRequestGet({ request, env }) {
         .replace(/\]\(/g, "")
         .replace(/\*\*|__|~~|\`/g, "")
         .replace(/^\s{0,3}#{1,6}\s*/gm, "")
-        .replace(/\bIndiacategory\s*:\s*/gi, " ")
-        .replace(/\bcategory\s*:\s*/gi, " ")
+        // Firecrawl can occasionally concatenate the search term and
+        // metadata label ("Indiacategory - Indiacategory"). Remove both forms.
+        .replace(/\bIndia\s*category\b/gi, " ")
+        .replace(/\bcategory\s*[-:|]?\s*/gi, " ")
+        .replace(/\bIndia\s*[-–—]\s*\b/gi, " ")
         .replace(/\b(?:India\s*-\s*)?\d+\s+hours?\s+ago\b/gi, " ")
         .replace(/\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},\s+\d{4}\b/gi, " ")
         .replace(/https?:\/\/\S+/gi, " ")
