@@ -82,9 +82,9 @@ footer{border-top:1px solid var(--line);padding:22px 4%;text-align:center;color:
 <p class="intro">Original ATLAS 3.O presenter identities. EVA joins the dedicated news desk; every AI-presented report will be labelled and reviewed by a human editor.</p>
 <div class="anchors">
  <article class="anchor-card"><h3>EVA • Global News Presenter</h3><p>Our established ATLAS 3.O presenter in her white professional suit. Browser voice playback works without a D-ID subscription.</p><div class="eva-stage" id="evaStage"><img class="eva-portrait" src="/eva-live-presenter.webp" alt="EVA, ATLAS 3.O global presenter in a white professional suit"></div><div class="eva-tools"><textarea class="eva-script" id="evaScript">Hello! Welcome to ATLAS 3.O Global News. I am EVA, your AI news presenter. Bringing you verified updates from Telangana, India and around the world.</textarea><div class="eva-buttons"><button type="button" id="evaSpeak">▶ EVA — Speak</button><button type="button" class="stop" id="evaStop">■ Stop</button></div><div class="local-note">Free browser speech demo. Voice availability depends on the device and browser. This is not yet a live AI conversation or a 24/7 broadcast.</div></div></article>
- <article class="anchor-card"><h3>National News • AI Anchor</h3><p>Planned presenter for India's national bulletins, public affairs and major developments.</p><div class="anchor-mount">National presenter setup — next development phase.</div></article>
- <article class="anchor-card"><h3>Telangana News • AI Anchor</h3><p>Planned presenter for Hyderabad, Telangana districts and local public-interest reporting.</p><div class="anchor-mount">Telangana presenter setup — next development phase.</div></article>
- <article class="anchor-card"><h3>Special Reports • AI Correspondent</h3><p>Planned presenter for business, legal affairs, science, technology and explainers.</p><div class="anchor-mount">Special reports presenter setup — next development phase.</div></article>
+ <article class="anchor-card"><h3>ATLAS Telangana • State News Anchor</h3><p>Our dedicated state presenter for Hyderabad, all Telangana districts, public affairs and local developments.</p><div class="anchor-mount" style="min-height:110px"><div><strong>తెలంగాణ వార్తలు</strong><br><small>ATLAS TELANGANA NEWS DESK</small></div></div><div class="eva-tools"><textarea class="eva-script regional-script" id="telanganaScript">నమస్కారం. ఇది అట్లాస్ తెలంగాణ వార్తలు. తెలంగాణ రాష్ట్రం, హైదరాబాద్ మరియు జిల్లాల తాజా వార్తలను విశ్వసనీయ వనరుల ఆధారంగా మీ ముందుకు తీసుకువస్తున్నాం.</textarea><div class="eva-buttons"><button type="button" class="anchor-speak" data-script="telanganaScript" data-lang="te-IN">▶ Telangana — Speak</button><button type="button" class="stop">■ Stop</button></div></div></article>
+ <article class="anchor-card"><h3>ATLAS India • National News Anchor</h3><p>Our dedicated national presenter for Parliament, government, public policy and major developments across India.</p><div class="anchor-mount" style="min-height:110px"><div><strong>INDIA NEWS</strong><br><small>ATLAS NATIONAL NEWS DESK</small></div></div><div class="eva-tools"><textarea class="eva-script" id="indiaScript">Namaskar. You are watching ATLAS India News. We bring you verified national updates, public affairs and important developments from across India.</textarea><div class="eva-buttons"><button type="button" class="anchor-speak" data-script="indiaScript" data-lang="en-IN">▶ India — Speak</button><button type="button" class="stop">■ Stop</button></div></div></article>
+ <article class="anchor-card"><h3>ATLAS International • World News Anchor</h3><p>Our dedicated international presenter for diplomacy, world affairs, global developments and international explainers.</p><div class="anchor-mount" style="min-height:110px"><div><strong>WORLD NEWS</strong><br><small>ATLAS INTERNATIONAL DESK</small></div></div><div class="eva-tools"><textarea class="eva-script" id="worldScript">Hello and welcome to ATLAS International. Here are verified developments from around the world, with context from credible sources and clear reporting.</textarea><div class="eva-buttons"><button type="button" class="anchor-speak" data-script="worldScript" data-lang="en-GB">▶ International — Speak</button><button type="button" class="stop">■ Stop</button></div></div></article>
 </div>
 <h2 class="section-title">Editorial commitment</h2>
 <div class="policy">ATLAS 3.O NEWS will distinguish verified facts, developing reports, analysis and opinion. Reports will be checked against credible sources, attributed clearly, time-stamped and corrected transparently when needed. AI anchors will be visibly disclosed as AI-generated presenters and present only newsroom-approved material; they do not replace human editorial oversight. We will not rebroadcast other channels without permission.</div>
@@ -98,7 +98,29 @@ footer{border-top:1px solid var(--line);padding:22px 4%;text-align:center;color:
  const stage=document.getElementById('evaStage');
  const scriptBox=document.getElementById('evaScript');
  if(!speak||!stop||!stage||!scriptBox)return;
- const supported='speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+ const supported='speechSynthesis' in window && 'SpeechSynthesisUtterance' in window; 
+ document.querySelectorAll('.anchor-speak').forEach(button=>{
+   button.addEventListener('click',()=>{
+     const field=document.getElementById(button.dataset.script);
+     const text=field&&field.value.trim();
+     if(!text)return;
+     window.speechSynthesis.cancel();
+     const utterance=new SpeechSynthesisUtterance(text);
+     utterance.lang=button.dataset.lang||'en-IN';
+     utterance.rate=0.94;
+     utterance.onstart=()=>button.closest('.anchor-card').classList.add('speaking');
+     utterance.onend=()=>button.closest('.anchor-card').classList.remove('speaking');
+     utterance.onerror=()=>button.closest('.anchor-card').classList.remove('speaking');
+     window.speechSynthesis.speak(utterance);
+   });
+ });
+ document.querySelectorAll('.anchor-card .stop').forEach(button=>{
+   button.addEventListener('click',()=>{
+     window.speechSynthesis.cancel();
+     document.querySelectorAll('.anchor-card').forEach(card=>card.classList.remove('speaking'));
+   });
+ });
+
  if(!supported){speak.disabled=true;speak.textContent='Voice not supported in this browser';return;}
  speak.addEventListener('click',()=>{
    const text=scriptBox.value.trim();
