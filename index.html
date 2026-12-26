@@ -1827,25 +1827,6 @@ if (lens && imageInput) {
     return atlasKnowledge.slice();
   }
 
-  // Single delegated click handler for search-panel controls.
-  // Native click is used on touch devices; avoid competing touch/pointer handlers.
-  results.addEventListener("click", function(event) {
-    const button = event.target.closest("button[data-atlas-action]");
-    if (!button) return;
-    event.preventDefault();
-    event.stopPropagation();
-    results.hidden = true;
-    results.style.display = "none";
-    results.setAttribute("aria-hidden", "true");
-    input.value = "";
-    document.body.classList.remove("atlas-search-active");
-    if (button.dataset.atlasAction === "home") {
-      const home = document.querySelector("#home") || document.querySelector("main") || document.body;
-      if (home) home.scrollIntoView({behavior:"smooth",block:"start"});
-      window.scrollTo({top:0,behavior:"smooth"});
-    }
-  }, false);
-
   function renderAtlasResults(query) {
     const terms = query.toLocaleLowerCase().normalize("NFKC").split(/\s+/).filter(Boolean);
     const matches = buildAtlasIndex().map(entry => {
@@ -1866,14 +1847,13 @@ if (lens && imageInput) {
     document.body.classList.add("atlas-search-active");
     results.replaceChildren();
     results.style.position = "relative";
-    const closeResults = document.createElement("button");
-    closeResults.type = "button";
+    const closeResults = document.createElement("a");
     closeResults.id = "atlasSearchClose";
+    closeResults.href = "/#home";
     closeResults.textContent = "×";
-    closeResults.setAttribute("aria-label", "Close search results");
+    closeResults.setAttribute("aria-label", "Close search results and return home");
     closeResults.title = "Close search results";
-    closeResults.style.cssText = "position:absolute;top:10px;right:12px;z-index:1001;display:grid;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:1px solid rgba(255,220,120,.85);border-radius:50%;background:linear-gradient(135deg,#9e2020,#e64a4a);color:#fff;font-size:27px;line-height:1;cursor:pointer;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:rgba(255,255,255,.2);box-shadow:0 0 12px rgba(255,70,70,.35);";
-    closeResults.dataset.atlasAction = "close";
+    closeResults.style.cssText = "position:absolute;top:10px;right:12px;z-index:1001;display:grid;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:1px solid rgba(255,220,120,.85);border-radius:50%;background:linear-gradient(135deg,#9e2020,#e64a4a);color:#fff;font-size:27px;line-height:1;text-decoration:none;cursor:pointer;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:rgba(255,255,255,.2);box-shadow:0 0 12px rgba(255,70,70,.35);";
     results.append(closeResults);
     const heading = document.createElement("h2");
     heading.style.paddingRight = "48px";
@@ -1886,13 +1866,12 @@ if (lens && imageInput) {
     summary.style.cssText = "color:#d7e8ff;margin:0 0 16px;line-height:1.55;";
     results.append(heading, summary);
 
-    const backHome = document.createElement("button");
-    backHome.type = "button";
+    const backHome = document.createElement("a");
     backHome.id = "atlasSearchBack";
+    backHome.href = "/#home";
     backHome.textContent = "← Back to ATLAS 3.O Home";
     backHome.setAttribute("aria-label", "Back to ATLAS 3.O homepage");
-    backHome.style.cssText = "position:relative;z-index:1001;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin:0 0 14px;padding:12px 18px;border:1px solid #ffd45c;border-radius:999px;background:linear-gradient(100deg,#8b3d12,#d99b22);color:#fff;font-weight:800;cursor:pointer;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:rgba(255,255,255,.2);box-shadow:0 0 14px rgba(255,190,50,.24);";
-    backHome.dataset.atlasAction = "home";
+    backHome.style.cssText = "position:relative;z-index:1001;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin:0 0 14px;padding:12px 18px;border:1px solid #ffd45c;border-radius:999px;background:linear-gradient(100deg,#8b3d12,#d99b22);color:#fff;font-weight:800;text-decoration:none;cursor:pointer;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:rgba(255,255,255,.2);box-shadow:0 0 14px rgba(255,190,50,.24);";
     results.append(backHome);
 
     // Global web-search bridge: ATLAS's local catalogue is not a full web index.
