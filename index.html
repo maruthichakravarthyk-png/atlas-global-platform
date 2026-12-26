@@ -1404,6 +1404,44 @@ background:linear-gradient(145deg,#ffb1a5,#e00032 48%,#71001c)!important;
 </style>
 
 
+<style id="atlas-search-focus-layout">
+/* Keep the result list readable: temporarily clear the hero artwork and
+   move EVA's controls above the result viewport while a search is active. */
+body.atlas-search-active .hero-inner > img.hero-art.robot,
+body.atlas-search-active .hero-inner > img.hero-art.globe,
+body.atlas-search-active .hero-inner > .globe-display-box,
+body.atlas-search-active .hero-inner > .eva-hero-presenter {
+  visibility:hidden !important;
+  pointer-events:none !important;
+}
+body.atlas-search-active #eva-launcher {
+  position:fixed !important;
+  top:76px !important;
+  right:14px !important;
+  bottom:auto !important;
+  z-index:10001 !important;
+  padding:9px 13px !important;
+  font-size:13px !important;
+}
+body.atlas-search-active #eva-panel {
+  position:fixed !important;
+  top:124px !important;
+  right:12px !important;
+  bottom:auto !important;
+  max-height:calc(100dvh - 140px) !important;
+  z-index:10002 !important;
+}
+body.atlas-search-active #atlasSearchResults {
+  scroll-margin-top:84px !important;
+  position:relative !important;
+  z-index:2 !important;
+}
+@media(max-width:650px){
+  body.atlas-search-active #eva-launcher{top:68px!important;right:8px!important}
+  body.atlas-search-active #eva-panel{top:112px!important;right:8px!important;max-width:calc(100vw - 16px)!important}
+}
+</style>
+
 <style id="atlas-eva-hero-integration">
 /* ATLAS EVA: prominent homepage presenter opposite the Robo AI */
 .hero-inner>.eva-hero-presenter{
@@ -1790,6 +1828,7 @@ if (lens && imageInput) {
       .slice(0,20);
 
     results.hidden = false;
+    document.body.classList.add("atlas-search-active");
     results.replaceChildren();
     const heading = document.createElement("h2");
     heading.textContent = "ATLAS 3.O Search";
