@@ -5028,6 +5028,59 @@ function evaSetSpeaking(active){
 })();
 </script>
 
+
+<style id="atlas-eva-natural-presence-v2">
+/* Natural-presence polish for the existing EVA portrait and face overlay. */
+.eva-hero-presenter .eva-face-motion .eva-eye{transition:transform .22s ease,opacity .22s ease}
+.eva-hero-presenter.eva-glance-left .eva-face-motion .eva-eye{transform:translateX(-1.5px)}
+.eva-hero-presenter.eva-glance-right .eva-face-motion .eva-eye{transform:translateX(1.5px)}
+.eva-hero-presenter.eva-blink .eva-face-motion .eva-eye{opacity:.95}
+.eva-hero-presenter.eva-speaking .eva-face-motion .eva-mouth{transform-origin:50% 50%}
+.eva-hero-presenter.eva-speaking .eva-face-motion .eva-eye{animation:evaListeningEyes 3.8s ease-in-out infinite}
+@keyframes evaListeningEyes{0%,100%{opacity:.72}45%{opacity:.9}52%{opacity:.72}}
+@media(prefers-reduced-motion:reduce){
+ .eva-hero-presenter.eva-glance-left .eva-face-motion .eva-eye,
+ .eva-hero-presenter.eva-glance-right .eva-face-motion .eva-eye{transform:none!important}
+}
+</style>
+<script id="atlas-eva-natural-blink-v2">
+(function(){
+  const presenter=document.querySelector('.eva-hero-presenter');
+  if(!presenter||presenter.dataset.naturalPresenceReady==='true')return;
+  presenter.dataset.naturalPresenceReady='true';
+  const reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduceMotion)return;
+  let blinkTimer=null,gazeTimer=null;
+  function scheduleBlink(){
+    clearTimeout(blinkTimer);
+    if(document.hidden)return;
+    blinkTimer=setTimeout(function(){
+      presenter.classList.add('eva-blink');
+      setTimeout(function(){presenter.classList.remove('eva-blink')},150);
+      scheduleBlink();
+    },2800+Math.random()*2600);
+  }
+  function scheduleGaze(){
+    clearTimeout(gazeTimer);
+    if(document.hidden)return;
+    gazeTimer=setTimeout(function(){
+      presenter.classList.remove('eva-glance-left','eva-glance-right');
+      const direction=Math.random()<.5?'eva-glance-left':'eva-glance-right';
+      presenter.classList.add(direction);
+      setTimeout(function(){presenter.classList.remove(direction)},650+Math.random()*450);
+      scheduleGaze();
+    },5000+Math.random()*4500);
+  }
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden){
+      clearTimeout(blinkTimer);clearTimeout(gazeTimer);
+      presenter.classList.remove('eva-blink','eva-glance-left','eva-glance-right');
+    }else{scheduleBlink();scheduleGaze();}
+  });
+  scheduleBlink();scheduleGaze();
+})();
+</script>
+
 </body>
 </html>
 
