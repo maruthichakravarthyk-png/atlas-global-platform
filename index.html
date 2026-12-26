@@ -5364,6 +5364,57 @@ function evaSetSpeaking(active){
 }
 </style>
 
+
+<style id="atlas-eva-lively-presence-v3">
+/* More noticeable but gentle presenter movement; the existing portrait and layout stay intact. */
+#home .hero-inner>.eva-hero-presenter{
+  transition:border-color .35s ease,box-shadow .35s ease;
+  animation:atlasEvaFrameGlow 3.8s ease-in-out infinite!important;
+}
+#home .hero-inner>.eva-hero-presenter>img{
+  transform-origin:50% 78%!important;
+  animation:atlasEvaNaturalGesture 6.2s ease-in-out infinite!important;
+  will-change:transform,filter;
+}
+#home .hero-inner>.eva-hero-presenter.eva-speaking>img{
+  animation:atlasEvaSpeakingGesture 1.25s ease-in-out infinite alternate!important;
+  filter:brightness(1.07) saturate(1.1);
+}
+#home .hero-inner>.eva-hero-presenter .eva-eye .eva-lid{
+  transition:height .12s ease,opacity .12s ease;
+}
+#home .hero-inner>.eva-hero-presenter.eva-blink .eva-eye .eva-lid{
+  height:100%!important;opacity:1!important;
+}
+#home .hero-inner>.eva-hero-presenter.eva-glance-left .eva-eye{transform:translateX(-2px)}
+#home .hero-inner>.eva-hero-presenter.eva-glance-right .eva-eye{transform:translateX(2px)}
+#home .hero-inner>.eva-hero-presenter.eva-speaking .eva-mouth{
+  animation:atlasEvaNaturalLip  .24s ease-in-out infinite alternate!important;
+}
+@keyframes atlasEvaNaturalGesture{
+  0%,100%{transform:translate3d(0,0,0) rotate(0deg) scale(1)}
+  24%{transform:translate3d(-1px,-2px,0) rotate(-.35deg) scale(1.004)}
+  52%{transform:translate3d(1px,-3px,0) rotate(.45deg) scale(1.008)}
+  78%{transform:translate3d(0,-1px,0) rotate(-.15deg) scale(1.003)}
+}
+@keyframes atlasEvaSpeakingGesture{
+  from{transform:translate3d(-1px,0,0) rotate(-.45deg) scale(1)}
+  to{transform:translate3d(1px,-2px,0) rotate(.55deg) scale(1.012)}
+}
+@keyframes atlasEvaNaturalLip{
+  from{transform:scaleY(.55) scaleX(.9)}
+  to{transform:scaleY(1.45) scaleX(1.08)}
+}
+@keyframes atlasEvaFrameGlow{
+  0%,100%{box-shadow:0 0 16px rgba(0,140,255,.72),0 0 30px rgba(0,190,255,.25)}
+  50%{box-shadow:0 0 22px rgba(0,220,255,.9),0 0 42px rgba(255,190,40,.22)}
+}
+@media(prefers-reduced-motion:reduce){
+  #home .hero-inner>.eva-hero-presenter,
+  #home .hero-inner>.eva-hero-presenter>img{animation:none!important}
+}
+</style>
+
 </body>
 </html>
 
