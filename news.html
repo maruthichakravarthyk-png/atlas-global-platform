@@ -41,6 +41,16 @@ h1{font-size:clamp(34px,6vw,58px);margin:8px 0}.intro{color:var(--muted);line-he
 .anchor-mount{min-height:150px;border:1px dashed #52627b;border-radius:10px;background:#080f1e;display:grid;place-items:center;padding:12px;text-align:center;color:#aebbd0;font-size:12px}
 .anchor-mount:empty:before{content:"AI presenter will load here after D-ID agent setup"}
 .anchor-mount did-agent{width:100%}
+.eva-stage{min-height:240px;position:relative;overflow:hidden;border:1px solid #35f3ff66;border-radius:12px;background:radial-gradient(circle at 50% 30%,#174477,#071022 70%);display:flex;align-items:center;justify-content:center;padding:12px}
+.eva-portrait{height:215px;max-width:180px;width:100%;object-fit:cover;object-position:center 18%;border-radius:12px;border:2px solid #35f3ff;box-shadow:0 0 25px #087cff66}
+.eva-stage.speaking .eva-portrait{animation:evaTalk 1s ease-in-out infinite alternate;filter:brightness(1.06)}
+@keyframes evaTalk{from{transform:translateY(0) scale(1)}to{transform:translateY(-2px) scale(1.012)}}
+.eva-tools{display:grid;gap:9px;margin-top:12px}
+.eva-script{width:100%;min-height:76px;resize:vertical;border-radius:10px;border:1px solid #526b91;background:#081327;color:#fff;padding:11px;font:inherit;font-size:13px}
+.eva-buttons{display:flex;gap:8px;flex-wrap:wrap}
+.eva-buttons button{border:0;border-radius:22px;padding:10px 14px;background:linear-gradient(100deg,#087cff,#20c9ec);color:#fff;font-weight:800}
+.eva-buttons button.stop{background:#263957}
+.local-note{color:#9fb4d4;font-size:11px;line-height:1.5}
 .policy{background:#101a2b;border:1px solid var(--line);border-left:3px solid var(--gold);padding:17px;border-radius:10px;color:#c6d1e3;line-height:1.6;font-size:13px}
 footer{border-top:1px solid var(--line);padding:22px 4%;text-align:center;color:#8493aa;font-size:12px}
 @media(max-width:760px){.channels{grid-template-columns:repeat(2,1fr)}.anchors{grid-template-columns:1fr}main{padding-top:22px}.player{min-height:210px}}
@@ -71,16 +81,44 @@ footer{border-top:1px solid var(--line);padding:22px 4%;text-align:center;color:
 <h2 class="section-title">Our own AI news anchor team</h2>
 <p class="intro">Original ATLAS 3.O presenter identities. EVA joins the dedicated news desk; every AI-presented report will be labelled and reviewed by a human editor.</p>
 <div class="anchors">
- <article class="anchor-card"><h3>EVA • Global News Presenter</h3><p>Our established ATLAS 3.O digital guide. International bulletins and multilingual presentation.</p><div class="anchor-mount" id="did-eva">Waiting for EVA's D-ID Agent ID and domain-restricted client key.</div></article>
- <article class="anchor-card"><h3>National News • Male AI Anchor</h3><p>India's national bulletins, public affairs and major developments.</p><div class="anchor-mount" id="did-national">Waiting for the national anchor's D-ID Agent ID and client key.</div></article>
- <article class="anchor-card"><h3>Telangana News • Female AI Anchor</h3><p>Hyderabad, Telangana districts and local public-interest reporting.</p><div class="anchor-mount" id="did-telangana">Waiting for the Telangana anchor's D-ID Agent ID and client key.</div></article>
- <article class="anchor-card"><h3>Special Reports • AI Correspondent</h3><p>Business, legal affairs, science, technology, interviews and explainers.</p><div class="anchor-mount" id="did-special">Waiting for the special reports anchor's D-ID Agent ID and client key.</div></article>
+ <article class="anchor-card"><h3>EVA • Global News Presenter</h3><p>Our established ATLAS 3.O presenter in her white professional suit. Browser voice playback works without a D-ID subscription.</p><div class="eva-stage" id="evaStage"><img class="eva-portrait" src="/eva-live-presenter.webp" alt="EVA, ATLAS 3.O global presenter in a white professional suit"></div><div class="eva-tools"><textarea class="eva-script" id="evaScript">Hello! Welcome to ATLAS 3.O Global News. I am EVA, your AI news presenter. Bringing you verified updates from Telangana, India and around the world.</textarea><div class="eva-buttons"><button type="button" id="evaSpeak">▶ EVA — Speak</button><button type="button" class="stop" id="evaStop">■ Stop</button></div><div class="local-note">Free browser speech demo. Voice availability depends on the device and browser. This is not yet a live AI conversation or a 24/7 broadcast.</div></div></article>
+ <article class="anchor-card"><h3>National News • AI Anchor</h3><p>Planned presenter for India's national bulletins, public affairs and major developments.</p><div class="anchor-mount">National presenter setup — next development phase.</div></article>
+ <article class="anchor-card"><h3>Telangana News • AI Anchor</h3><p>Planned presenter for Hyderabad, Telangana districts and local public-interest reporting.</p><div class="anchor-mount">Telangana presenter setup — next development phase.</div></article>
+ <article class="anchor-card"><h3>Special Reports • AI Correspondent</h3><p>Planned presenter for business, legal affairs, science, technology and explainers.</p><div class="anchor-mount">Special reports presenter setup — next development phase.</div></article>
 </div>
 <h2 class="section-title">Editorial commitment</h2>
 <div class="policy">ATLAS 3.O NEWS will distinguish verified facts, developing reports, analysis and opinion. Reports will be checked against credible sources, attributed clearly, time-stamped and corrected transparently when needed. AI anchors will be visibly disclosed as AI-generated presenters and present only newsroom-approved material; they do not replace human editorial oversight. We will not rebroadcast other channels without permission.</div>
 </main>
 <footer>© ATLAS 3.O NEWS • Independent newsroom development preview • One Platform. Global Possibilities.</footer>
-<script src="news-config.js"></script>
+<script>
+/* No paid avatar provider is required for this browser-based voice demonstration. */
+(function(){
+ const speak=document.getElementById('evaSpeak');
+ const stop=document.getElementById('evaStop');
+ const stage=document.getElementById('evaStage');
+ const scriptBox=document.getElementById('evaScript');
+ if(!speak||!stop||!stage||!scriptBox)return;
+ const supported='speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+ if(!supported){speak.disabled=true;speak.textContent='Voice not supported in this browser';return;}
+ speak.addEventListener('click',()=>{
+   const text=scriptBox.value.trim();
+   if(!text)return;
+   window.speechSynthesis.cancel();
+   const utterance=new SpeechSynthesisUtterance(text);
+   utterance.lang='en-IN';
+   utterance.rate=0.94;
+   utterance.pitch=1.02;
+   utterance.onstart=()=>stage.classList.add('speaking');
+   utterance.onend=()=>stage.classList.remove('speaking');
+   utterance.onerror=()=>stage.classList.remove('speaking');
+   window.speechSynthesis.speak(utterance);
+ });
+ stop.addEventListener('click',()=>{
+   window.speechSynthesis.cancel();
+   stage.classList.remove('speaking');
+ });
+})();
+</script>
 <script>
 /* Add the authorised HLS/DASH player integration only after the streaming provider
    and a genuine ATLAS 3.O stream URL have been configured. */
