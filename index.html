@@ -1887,9 +1887,21 @@ if (lens && imageInput) {
       input.value = "";
       document.body.classList.remove("atlas-search-active");
     };
-    closeResults.addEventListener("click", closeAtlasSearch);
-    closeResults.addEventListener("pointerup", closeAtlasSearch);
-    closeResults.addEventListener("touchend", closeAtlasSearch, {passive:false});
+    closeResults.onclick = function(event) {
+      if (event) { event.preventDefault(); event.stopPropagation(); }
+      results.hidden = true;
+      input.value = "";
+      document.body.classList.remove("atlas-search-active");
+      results.setAttribute("aria-hidden", "true");
+    };
+    closeResults.addEventListener("pointerdown", function(event) {
+      event.preventDefault();
+      event.stopPropagation();
+      results.hidden = true;
+      input.value = "";
+      document.body.classList.remove("atlas-search-active");
+      results.setAttribute("aria-hidden", "true");
+    }, {passive:false});
     results.append(closeResults);
     const heading = document.createElement("h2");
     heading.style.paddingRight = "48px";
