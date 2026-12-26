@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d1d">
+<meta name="description" content="ATLAS 3.O News — independent national and international journalism.">
+<title>ATLAS 3.O NEWS | Independent Global Broadcasting</title>
+<style>
+:root{--bg:#070b17;--panel:#101a30;--line:#263957;--gold:#f3c75b;--red:#e32636;--muted:#aebbd0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f9ff;font-family:Inter,Arial,sans-serif}a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:5;background:#080d1df2;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+nav{max-width:1240px;margin:auto;padding:14px 4%;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{font-size:21px;font-weight:900;letter-spacing:.4px}.brand span{color:var(--gold)}.home{border:1px solid #52627b;border-radius:24px;padding:9px 14px;font-size:13px}
+main{max-width:1240px;margin:auto;padding:28px 4% 60px}
+.kicker{color:var(--gold);font-weight:800;letter-spacing:2px;font-size:11px}
+h1{font-size:clamp(34px,6vw,58px);margin:8px 0}.intro{color:var(--muted);line-height:1.6;max-width:760px}
+.live{display:inline-flex;align-items:center;gap:8px;background:#38151d;border:1px solid #8d2634;color:#ff8791;padding:7px 11px;border-radius:30px;font-size:11px;font-weight:900;letter-spacing:1px}
+.dot{width:8px;height:8px;background:#ff4052;border-radius:50%;box-shadow:0 0 10px #ff4052}
+.player-wrap{margin-top:24px;background:#03060d;border:1px solid #344763;border-radius:18px;overflow:hidden;box-shadow:0 16px 50px #0008}
+.player-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;background:#111b2d;border-bottom:1px solid #293a55}
+.player-head strong{font-size:14px}.player-head small{color:var(--muted)}
+.player{aspect-ratio:16/9;min-height:220px;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(ellipse at center,#172b4c 0,#080e1d 58%,#03060d 100%)}
+.player-content{max-width:560px}.screen-mark{font-size:clamp(34px,7vw,66px);font-weight:1000;letter-spacing:2px;color:#fff;text-shadow:0 0 24px #187dff}.screen-mark span{color:var(--gold)}
+.player-content p{color:#c4d0e3;line-height:1.55}.stream-state{display:inline-block;margin-top:8px;border:1px solid #7e6530;color:#ffdf8a;padding:8px 12px;border-radius:8px;font-size:12px}
+.channels{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:18px 0 32px}
+.channel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 12px;min-height:88px}
+.channel b{display:block;font-size:14px;margin-bottom:6px}.channel small{color:var(--muted);line-height:1.4}
+.section-title{font-size:23px;margin:30px 0 14px}
+.anchors{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.anchor{display:flex;gap:14px;align-items:center;padding:17px;background:linear-gradient(135deg,#14223b,#0c1426);border:1px solid var(--line);border-radius:14px}
+.avatar{width:66px;height:66px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#e8c36b,#8b4d28);color:#17101a;font-size:23px;font-weight:900}
+.anchor:nth-child(2) .avatar{background:linear-gradient(145deg,#b9d6ed,#536c91)}
+.anchor p{margin:5px 0 0;color:var(--muted);font-size:12px;line-height:1.45}
+.policy{background:#101a2b;border:1px solid var(--line);border-left:3px solid var(--gold);padding:17px;border-radius:10px;color:#c6d1e3;line-height:1.6;font-size:13px}
+footer{border-top:1px solid var(--line);padding:22px 4%;text-align:center;color:#8493aa;font-size:12px}
+@media(max-width:760px){.channels{grid-template-columns:repeat(2,1fr)}.anchors{grid-template-columns:1fr}main{padding-top:22px}.player{min-height:210px}}
+</style>
+</head>
+<body>
+<header><nav><a class="brand" href="index.html">ATLAS <span>3.O</span> NEWS</a><a class="home" href="index.html">← Main ATLAS 3.O</a></nav></header>
+<main>
+<div class="kicker">INDEPENDENT JOURNALISM • GLOBAL PERSPECTIVE</div>
+<h1>ATLAS 3.O NEWS</h1>
+<p class="intro">A dedicated newsroom for independently researched, fact-checked national and international reporting, presented by our own AI news anchors.</p>
+<div class="player-wrap">
+ <div class="player-head"><strong>ATLAS 3.O • GLOBAL LIVE CHANNEL</strong><span class="live"><i class="dot"></i> LIVE CHANNEL</span></div>
+ <div class="player" aria-label="ATLAS 3.O broadcast player">
+  <div class="player-content"><div class="screen-mark">ATLAS <span>3.O</span> NEWS</div><p>Our broadcast studio is being prepared. The 24/7 live stream will appear here once the streaming service, newsroom workflow and verified programme feed are connected.</p><div class="stream-state" id="streamState">BROADCAST SETUP IN PROGRESS — NOT YET ON AIR</div></div>
+ </div>
+</div>
+<h2 class="section-title">Our news desks</h2>
+<div class="channels">
+ <div class="channel"><b>🇮🇳 National</b><small>India news, public affairs and state reports</small></div>
+ <div class="channel"><b>🌍 International</b><small>World events and global developments</small></div>
+ <div class="channel"><b>⚖️ Legal</b><small>Courts, legislation and legal affairs</small></div>
+ <div class="channel"><b>📊 Business</b><small>Economy, industry and markets</small></div>
+ <div class="channel"><b>🧠 Science &amp; Tech</b><small>Research, innovation and technology</small></div>
+</div>
+<h2 class="section-title">Our AI anchor desk</h2>
+<div class="anchors">
+ <div class="anchor"><div class="avatar" aria-hidden="true">A</div><div><b>Female AI News Anchor</b><p>Designed for national and international bulletins, with multilingual presentation.</p></div></div>
+ <div class="anchor"><div class="avatar" aria-hidden="true">A</div><div><b>Male AI News Anchor</b><p>Designed for business, legal affairs, interviews and special reports.</p></div></div>
+</div>
+<h2 class="section-title">Editorial commitment</h2>
+<div class="policy">ATLAS 3.O NEWS will distinguish verified facts, developing reports, analysis and opinion. Reports will be checked against credible sources, attributed clearly, time-stamped and corrected transparently when needed. AI anchors present newsroom-approved material; they do not replace human editorial oversight. We will not rebroadcast other channels without permission.</div>
+</main>
+<footer>© ATLAS 3.O NEWS • Independent newsroom concept • One Platform. Global Possibilities.</footer>
+<script>
+/* Add the authorised HLS/DASH player integration only after the streaming provider
+   and a genuine ATLAS 3.O stream URL have been configured. */
+(function(){
+ const stream=window.ATLAS_NEWS_STREAM_URL;
+ if(!stream)return;
+ const state=document.getElementById('streamState');
+ state.textContent='STREAM URL CONFIGURED — PLAYER INTEGRATION REQUIRED';
+})();
+</script>
+</body>
+</html>
