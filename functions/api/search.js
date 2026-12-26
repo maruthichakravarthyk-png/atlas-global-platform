@@ -52,19 +52,33 @@ export async function onRequestGet({ request, env }) {
 
     function cleanText(value) {
       return String(value || "")
+        // Convert Markdown links to readable link text; strip leftover Markdown
+        // when an upstream snippet has been truncated mid-link.
+        .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+        .replace(/\[([^\]]+)\]\(/g, "$1")
+        .replace(/\]\([^)]*\)/g, "")
+        .replace(/\]\(/g, "")
+        .replace(/\*\*|__|~~|\`/g, "")
+        .replace(/^\s{0,3}#{1,6}\s*/gm, "")
         .replace(/\bIndiacategory\s*:\s*/gi, " ")
         .replace(/\bcategory\s*:\s*/gi, " ")
         .replace(/\b(?:India\s*-\s*)?\d+\s+hours?\s+ago\b/gi, " ")
         .replace(/\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},\s+\d{4}\b/gi, " ")
         .replace(/https?:\/\/\S+/gi, " ")
+        .replace(/[\[\]_*~|]+/g, " ")
         .replace(/\s+/g, " ")
-        .replace(/^[\s|,:;–-]+|[\s|,:;–-]+$/g, "")
+        .replace(/^[\s,:;–-]+|[\s,:;–-]+$/g, "")
         .trim();
     }
 
     const results = rows.map(item => {
       const title = cleanText(item.title || "Untitled result").slice(0, 180);
-      const snippet = cleanText(item.description || "").slice(0, 420);
+      let snippetText = cleanText(item.description || "");
+      // Avoid repeating the page title at the beginning of its description.
+      if (title && snippetText.toLocaleLowerCase().startsWith(title.toLocaleLowerCase())) {
+        snippetText = snippetText.slice(title.length).replace(/^[:\s–—-]+/, "");
+      }
+      const snippet = snippetText.slice(0, 420);
       const resultUrl = String(item.url || "");
       const haystack = (title + " " + snippet).toLocaleLowerCase();
       const titleText = title.toLocaleLowerCase();
