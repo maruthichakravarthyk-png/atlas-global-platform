@@ -5415,6 +5415,58 @@ function evaSetSpeaking(active){
 }
 </style>
 
+
+<style id="atlas-eva-lively-motion-v4">
+/* More visible, gentle presenter movement while preserving the approved EVA portrait. */
+#home .hero-inner>.eva-hero-presenter{
+  transform-origin:50% 85%!important;
+  animation:atlasEvaWarmPresence 4.8s ease-in-out infinite!important;
+  will-change:transform,filter;
+}
+#home .hero-inner>.eva-hero-presenter>img{
+  transform-origin:50% 82%!important;
+  animation:atlasEvaBodySway 4.2s ease-in-out infinite!important;
+  will-change:transform;
+}
+#home .hero-inner>.eva-hero-presenter .eva-hero-caption{
+  animation:atlasEvaCaptionPulse 3.2s ease-in-out infinite;
+}
+#home .hero-inner>.eva-hero-presenter.eva-speaking{
+  animation:atlasEvaSpeakingPresence 1.35s ease-in-out infinite alternate!important;
+}
+#home .hero-inner>.eva-hero-presenter.eva-speaking>img{
+  animation:atlasEvaSpeakingBody 1.1s ease-in-out infinite alternate!important;
+}
+@keyframes atlasEvaWarmPresence{
+  0%,100%{transform:translateY(0) rotate(0deg);filter:brightness(1)}
+  30%{transform:translateY(-3px) rotate(-.35deg);filter:brightness(1.025)}
+  65%{transform:translateY(-1px) rotate(.3deg);filter:brightness(1.04)}
+}
+@keyframes atlasEvaBodySway{
+  0%,100%{transform:translate3d(0,0,0) rotate(0deg) scale(1)}
+  28%{transform:translate3d(-2px,-3px,0) rotate(-.65deg) scale(1.006)}
+  58%{transform:translate3d(2px,-1px,0) rotate(.55deg) scale(1.008)}
+  82%{transform:translate3d(0,-2px,0) rotate(-.2deg) scale(1.003)}
+}
+@keyframes atlasEvaSpeakingPresence{
+  from{transform:translateY(-1px) rotate(-.25deg)}
+  to{transform:translateY(-4px) rotate(.35deg)}
+}
+@keyframes atlasEvaSpeakingBody{
+  from{transform:translate3d(-2px,-1px,0) rotate(-.55deg) scale(1.004)}
+  to{transform:translate3d(2px,-3px,0) rotate(.6deg) scale(1.012)}
+}
+@keyframes atlasEvaCaptionPulse{
+  0%,100%{filter:brightness(1)}
+  50%{filter:brightness(1.12)}
+}
+@media(prefers-reduced-motion:reduce){
+  #home .hero-inner>.eva-hero-presenter,
+  #home .hero-inner>.eva-hero-presenter>img,
+  #home .hero-inner>.eva-hero-presenter .eva-hero-caption{animation:none!important}
+}
+</style>
+
 </body>
 </html>
 
