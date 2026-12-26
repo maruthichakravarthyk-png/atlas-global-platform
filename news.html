@@ -46,6 +46,12 @@ h1{font-size:clamp(34px,6vw,58px);margin:8px 0}.intro{color:var(--muted);line-he
 .portrait-caption{display:grid;gap:3px;padding:8px;color:#f6f9ff;font-size:12px;letter-spacing:1px}
 .portrait-caption span{font-size:10px;color:#35f3ff}
 .anchor-card.speaking .anchor-portrait{animation:presenterPulse .75s ease-in-out infinite alternate}
+.anchor-portrait ellipse[cx="145"],.anchor-portrait ellipse[cx="176"]{transform-box:fill-box;transform-origin:center;animation:presenterBlink 5.2s infinite}
+.anchor-portrait path[d^="M150 133"]{transform-box:fill-box;transform-origin:center;transition:transform .12s ease}
+.anchor-card.speaking .anchor-portrait path[d^="M150 133"]{animation:presenterTalk .22s ease-in-out infinite alternate}
+.anchor-card.speaking .anchor-portrait path[d^="M150 133"]{stroke-width:4}
+@keyframes presenterBlink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.12)}}
+@keyframes presenterTalk{from{transform:scaleY(.65) scaleX(.88)}to{transform:scaleY(1.65) scaleX(1.12)}}
 @keyframes presenterPulse{from{transform:scale(1)}to{transform:scale(1.018);filter:brightness(1.12)}}
 
 .eva-stage{min-height:240px;position:relative;overflow:hidden;border:1px solid #35f3ff66;border-radius:12px;background:radial-gradient(circle at 50% 30%,#174477,#071022 70%);display:flex;align-items:center;justify-content:center;padding:12px}
