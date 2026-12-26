@@ -1769,22 +1769,10 @@ if (lens && imageInput) {
   ];
 
   function buildAtlasIndex() {
-    const entries = atlasKnowledge.slice();
-    const seen = new Set(entries.map(item => item.title.toLowerCase() + "|" + item.href));
-    document.querySelectorAll("section[id], article, main [id]").forEach(node => {
-      if (node.id === "atlasSearchResults" || node.closest("#atlasSearchResults")) return;
-      const text = (node.innerText || node.textContent || "").replace(/\s+/g, " ").trim();
-      if (!text || text.length < 35) return;
-      const headingNode = node.querySelector("h1,h2,h3,h4");
-      const title = (headingNode ? headingNode.innerText : node.getAttribute("aria-label") || node.id.replace(/[-_]/g, " ")).replace(/\s+/g, " ").trim();
-      if (!title) return;
-      const href = node.id ? "#" + node.id : "";
-      const key = title.toLowerCase() + "|" + href;
-      if (seen.has(key)) return;
-      seen.add(key);
-      entries.push({title, category:"ATLAS PAGE", text, href});
-    });
-    return entries;
+    // Search only deliberately curated ATLAS entries. Scanning every page section
+    // caused incidental words in headers, footers and unrelated content to appear
+    // as false-positive results (for example, a country name matching a legal page).
+    return atlasKnowledge.slice();
   }
 
   function renderAtlasResults(query) {
