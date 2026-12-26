@@ -1844,11 +1844,15 @@ if (lens && imageInput) {
     closeResults.setAttribute("aria-label", "Close search results");
     closeResults.title = "Close search results";
     closeResults.style.cssText = "position:absolute;top:10px;right:12px;z-index:1001;display:grid;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:1px solid rgba(255,220,120,.85);border-radius:50%;background:linear-gradient(135deg,#9e2020,#e64a4a);color:#fff;font-size:27px;line-height:1;cursor:pointer;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:rgba(255,255,255,.2);box-shadow:0 0 12px rgba(255,70,70,.35);";
-    closeResults.addEventListener("click", () => {
+    const closeAtlasSearch = (event) => {
+      if (event) { event.preventDefault(); event.stopPropagation(); }
       results.hidden = true;
       input.value = "";
       document.body.classList.remove("atlas-search-active");
-    });
+    };
+    closeResults.addEventListener("click", closeAtlasSearch);
+    closeResults.addEventListener("pointerup", closeAtlasSearch);
+    closeResults.addEventListener("touchend", closeAtlasSearch, {passive:false});
     results.append(closeResults);
     const heading = document.createElement("h2");
     heading.style.paddingRight = "48px";
@@ -1866,13 +1870,18 @@ if (lens && imageInput) {
     backHome.textContent = "← Back to ATLAS 3.O Home";
     backHome.setAttribute("aria-label", "Back to ATLAS 3.O homepage");
     backHome.style.cssText = "position:relative;z-index:1001;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin:0 0 14px;padding:12px 18px;border:1px solid #ffd45c;border-radius:999px;background:linear-gradient(100deg,#8b3d12,#d99b22);color:#fff;font-weight:800;cursor:pointer;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:rgba(255,255,255,.2);box-shadow:0 0 14px rgba(255,190,50,.24);";
-    backHome.addEventListener("click", () => {
+    const returnToAtlasHome = (event) => {
+      if (event) { event.preventDefault(); event.stopPropagation(); }
       input.value = "";
       results.hidden = true;
       document.body.classList.remove("atlas-search-active");
       const home = document.querySelector("#home") || document.querySelector("main") || document.body;
-      home.scrollIntoView({behavior:"smooth",block:"start"});
-    });
+      if (home) home.scrollIntoView({behavior:"smooth",block:"start"});
+      window.scrollTo({top:0,behavior:"smooth"});
+    };
+    backHome.addEventListener("click", returnToAtlasHome);
+    backHome.addEventListener("pointerup", returnToAtlasHome);
+    backHome.addEventListener("touchend", returnToAtlasHome, {passive:false});
     results.append(backHome);
 
     // Global web-search bridge: ATLAS's local catalogue is not a full web index.
