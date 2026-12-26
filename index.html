@@ -1847,9 +1847,10 @@ if (lens && imageInput) {
     document.body.classList.add("atlas-search-active");
     results.replaceChildren();
     results.style.position = "relative";
+    const homeReturnUrl = "/?atlas-home=" + Date.now() + "#home";
     const closeResults = document.createElement("a");
     closeResults.id = "atlasSearchClose";
-    closeResults.href = "/?atlas-home=1#home";
+    closeResults.href = homeReturnUrl;
     closeResults.textContent = "×";
     closeResults.setAttribute("aria-label", "Close search results and return home");
     closeResults.title = "Close search results";
@@ -1868,7 +1869,7 @@ if (lens && imageInput) {
 
     const backHome = document.createElement("a");
     backHome.id = "atlasSearchBack";
-    backHome.href = "/?atlas-home=1#home";
+    backHome.href = homeReturnUrl;
     backHome.textContent = "← Back to ATLAS 3.O Home";
     backHome.setAttribute("aria-label", "Back to ATLAS 3.O homepage");
     backHome.style.cssText = "position:relative;z-index:1001;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin:0 0 14px;padding:12px 18px;border:1px solid #ffd45c;border-radius:999px;background:linear-gradient(100deg,#8b3d12,#d99b22);color:#fff;font-weight:800;text-decoration:none;cursor:pointer;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:rgba(255,255,255,.2);box-shadow:0 0 14px rgba(255,190,50,.24);";
