@@ -47,11 +47,42 @@ export async function onRequestGet({ request, env }) {
 
     const data = await upstream.json();
     const rows = Array.isArray(data.data?.web) ? data.data.web : [];
-    const results = rows.slice(0, 10).map(item => ({
-      title: String(item.title || "Untitled result").slice(0, 240),
-      snippet: String(item.description || "").slice(0, 650),
-      url: String(item.url || "")
-    })).filter(item => /^https?:\/\//i.test(item.url));
+    const terms = query.toLocaleLowerCase().split(/\s+/).filter(Boolean);
+    const seen = new Set();
+
+    function cleanText(value) {
+      return String(value || "")
+        .replace(/\bIndiacategory\s*:\s*/gi, " ")
+        .replace(/\bcategory\s*:\s*/gi, " ")
+        .replace(/\b(?:India\s*-\s*)?\d+\s+hours?\s+ago\b/gi, " ")
+        .replace(/\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},\s+\d{4}\b/gi, " ")
+        .replace(/https?:\/\/\S+/gi, " ")
+        .replace(/\s+/g, " ")
+        .replace(/^[\s|,:;–-]+|[\s|,:;–-]+$/g, "")
+        .trim();
+    }
+
+    const results = rows.map(item => {
+      const title = cleanText(item.title || "Untitled result").slice(0, 180);
+      const snippet = cleanText(item.description || "").slice(0, 420);
+      const resultUrl = String(item.url || "");
+      const haystack = (title + " " + snippet).toLocaleLowerCase();
+      const titleText = title.toLocaleLowerCase();
+      const score = terms.reduce((total, term) =>
+        total + (titleText.includes(term) ? 5 : haystack.includes(term) ? 1 : 0), 0);
+      return { title, snippet, url: resultUrl, score };
+    }).filter(item => {
+      if (!/^https?:\/\//i.test(item.url) || item.score < 1) return false;
+      let canonical;
+      try {
+        const parsed = new URL(item.url);
+        canonical = parsed.hostname.replace(/^www\./, "") + parsed.pathname.replace(/\/$/, "");
+      } catch { return false; }
+      if (seen.has(canonical)) return false;
+      seen.add(canonical);
+      return true;
+    }).sort((a, b) => b.score - a.score).slice(0, 8)
+      .map(({ title, snippet, url }) => ({ title, snippet, url }));
 
     return response({ engine: "ATLAS 3.O Global Search", query, count: results.length, results });
   } catch {
