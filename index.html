@@ -5234,6 +5234,73 @@ function evaSetSpeaking(active){
 }
 </style>
 
+
+<style id="atlas-globe-behind-eva-desktop-mobile-fix">
+/* ATLAS 3.O hero composition: globe is a background element behind EVA,
+   never a separate low-positioned column. Keep Robo and EVA equally tall. */
+@media(min-width:901px){
+  #home .hero-inner{position:relative!important;isolation:isolate!important;}
+  #home .hero-inner>.globe-display-box{
+    position:absolute!important;
+    grid-column:auto!important;grid-row:auto!important;
+    right:0!important;top:54%!important;
+    width:330px!important;height:330px!important;
+    transform:translateY(-50%)!important;
+    z-index:1!important;opacity:.9!important;
+    pointer-events:none!important;
+  }
+  #home .hero-inner>.hero-art.robot,
+  #home .hero-inner>.eva-hero-presenter{
+    height:405px!important;max-height:405px!important;
+    align-self:end!important;
+  }
+  #home .hero-inner>.hero-art.robot{z-index:4!important;}
+  #home .hero-inner>.eva-hero-presenter{
+    position:relative!important;top:-10px!important;z-index:8!important;
+  }
+}
+@media(min-width:651px) and (max-width:900px){
+  #home .hero-inner{position:relative!important;isolation:isolate!important;}
+  #home .hero-inner>.globe-display-box{
+    position:absolute!important;grid-column:auto!important;grid-row:auto!important;
+    right:0!important;top:55%!important;width:250px!important;height:250px!important;
+    transform:translateY(-50%)!important;z-index:1!important;
+    pointer-events:none!important;
+  }
+  #home .hero-inner>.hero-art.robot,
+  #home .hero-inner>.eva-hero-presenter{
+    height:300px!important;max-height:300px!important;align-self:end!important;
+  }
+  #home .hero-inner>.hero-art.robot{z-index:4!important;}
+  #home .hero-inner>.eva-hero-presenter{position:relative!important;top:-8px!important;z-index:8!important;}
+}
+@media(max-width:650px){
+  #home .hero-inner{position:relative!important;isolation:isolate!important;}
+  #home .hero-inner>.globe-display-box{
+    position:absolute!important;grid-column:auto!important;grid-row:auto!important;
+    right:-8px!important;top:68%!important;
+    width:clamp(190px,54vw,245px)!important;
+    height:clamp(190px,54vw,245px)!important;
+    transform:translateY(-50%)!important;z-index:3!important;
+    pointer-events:none!important;opacity:.9!important;
+  }
+  #home .hero-inner>.hero-art.robot,
+  #home .hero-inner>.eva-hero-presenter{
+    height:220px!important;max-height:220px!important;align-self:end!important;
+  }
+  #home .hero-inner>.hero-art.robot{grid-column:1!important;grid-row:2!important;z-index:5!important;}
+  #home .hero-inner>.eva-hero-presenter{
+    grid-column:2!important;grid-row:2!important;
+    position:relative!important;top:-7px!important;z-index:8!important;
+  }
+}
+@media(max-width:380px){
+  #home .hero-inner>.hero-art.robot,
+  #home .hero-inner>.eva-hero-presenter{height:190px!important;max-height:190px!important;}
+  #home .hero-inner>.eva-hero-presenter{top:-6px!important;}
+}
+</style>
+
 </body>
 </html>
 
