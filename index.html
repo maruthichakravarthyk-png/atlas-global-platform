@@ -1840,6 +1840,20 @@ if (lens && imageInput) {
     summary.style.cssText = "color:#d7e8ff;margin:0 0 16px;line-height:1.55;";
     results.append(heading, summary);
 
+    const backHome = document.createElement("button");
+    backHome.type = "button";
+    backHome.textContent = "← Back to ATLAS 3.O Home";
+    backHome.setAttribute("aria-label", "Back to ATLAS 3.O homepage");
+    backHome.style.cssText = "display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:10px 16px;border:1px solid #ffd45c;border-radius:999px;background:linear-gradient(100deg,#8b3d12,#d99b22);color:#fff;font-weight:800;cursor:pointer;box-shadow:0 0 14px rgba(255,190,50,.24);";
+    backHome.addEventListener("click", () => {
+      input.value = "";
+      results.hidden = true;
+      document.body.classList.remove("atlas-search-active");
+      const home = document.querySelector("#home") || document.querySelector("main") || document.body;
+      home.scrollIntoView({behavior:"smooth",block:"start"});
+    });
+    results.append(backHome);
+
     // Global web-search bridge: ATLAS's local catalogue is not a full web index.
     const globalSearch = document.createElement("a");
     globalSearch.href = "https://www.bing.com/search?q=" + encodeURIComponent(query);
