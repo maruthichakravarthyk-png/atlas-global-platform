@@ -1405,14 +1405,21 @@ background:linear-gradient(145deg,#ffb1a5,#e00032 48%,#71001c)!important;
 
 
 <style id="atlas-search-focus-layout">
-/* Keep the result list readable: temporarily clear the hero artwork and
-   move EVA's controls above the result viewport while a search is active. */
-body.atlas-search-active .hero-inner > img.hero-art.robot,
-body.atlas-search-active .hero-inner > img.hero-art.globe,
-body.atlas-search-active .hero-inner > .globe-display-box,
-body.atlas-search-active .hero-inner > .eva-hero-presenter {
-  visibility:hidden !important;
-  pointer-events:none !important;
+/* Search results must never hide Robo, the globe or EVA. Keep mobile
+   result controls above decorative artwork and reliably touch-accessible. */
+body.atlas-search-active #atlasSearchResults {
+  position:relative !important;
+  z-index:1000 !important;
+  isolation:isolate !important;
+  pointer-events:auto !important;
+  scroll-margin-top:84px !important;
+}
+#atlasSearchResults button {
+  position:relative;
+  z-index:1001;
+  pointer-events:auto !important;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:rgba(255,210,70,.25);
 }
 body.atlas-search-active #eva-launcher {
   position:fixed !important;
@@ -1788,7 +1795,7 @@ if (lens && imageInput) {
   results.id = "atlasSearchResults";
   results.hidden = true;
   results.setAttribute("aria-live", "polite");
-  results.style.cssText = "margin:20px auto;padding:22px;max-width:900px;background:linear-gradient(145deg,#071638,#0b2450);color:#fff;border:1px solid #28dfff;border-radius:18px;box-shadow:0 0 24px rgba(0,210,255,.22);";
+  results.style.cssText = "position:relative;isolation:isolate;z-index:1000;pointer-events:auto;margin:20px auto;padding:22px;max-width:900px;background:linear-gradient(145deg,#071638,#0b2450);color:#fff;border:1px solid #28dfff;border-radius:18px;box-shadow:0 0 24px rgba(0,210,255,.22);";
   form.insertAdjacentElement("afterend", results);
 
   // ATLAS's own searchable knowledge catalogue. Add new ATLAS pages here as they launch.
@@ -1836,7 +1843,7 @@ if (lens && imageInput) {
     closeResults.textContent = "×";
     closeResults.setAttribute("aria-label", "Close search results");
     closeResults.title = "Close search results";
-    closeResults.style.cssText = "position:absolute;top:10px;right:12px;z-index:5;width:36px;height:36px;border:1px solid rgba(255,220,120,.85);border-radius:50%;background:linear-gradient(135deg,#9e2020,#e64a4a);color:#fff;font-size:27px;line-height:1;cursor:pointer;box-shadow:0 0 12px rgba(255,70,70,.35);";
+    closeResults.style.cssText = "position:absolute;top:10px;right:12px;z-index:1001;display:grid;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:1px solid rgba(255,220,120,.85);border-radius:50%;background:linear-gradient(135deg,#9e2020,#e64a4a);color:#fff;font-size:27px;line-height:1;cursor:pointer;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:rgba(255,255,255,.2);box-shadow:0 0 12px rgba(255,70,70,.35);";
     closeResults.addEventListener("click", () => {
       results.hidden = true;
       input.value = "";
@@ -1858,7 +1865,7 @@ if (lens && imageInput) {
     backHome.type = "button";
     backHome.textContent = "← Back to ATLAS 3.O Home";
     backHome.setAttribute("aria-label", "Back to ATLAS 3.O homepage");
-    backHome.style.cssText = "display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:10px 16px;border:1px solid #ffd45c;border-radius:999px;background:linear-gradient(100deg,#8b3d12,#d99b22);color:#fff;font-weight:800;cursor:pointer;box-shadow:0 0 14px rgba(255,190,50,.24);";
+    backHome.style.cssText = "position:relative;z-index:1001;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin:0 0 14px;padding:12px 18px;border:1px solid #ffd45c;border-radius:999px;background:linear-gradient(100deg,#8b3d12,#d99b22);color:#fff;font-weight:800;cursor:pointer;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:rgba(255,255,255,.2);box-shadow:0 0 14px rgba(255,190,50,.24);";
     backHome.addEventListener("click", () => {
       input.value = "";
       results.hidden = true;
