@@ -5315,6 +5315,55 @@ function evaSetSpeaking(active){
 }
 </style>
 
+
+<style id="atlas-mobile-hero-precision-alignment">
+/* Mobile composition: keep the globe behind EVA, below the search/status bar,
+   and sized to the presenter rather than dominating the two character panels. */
+@media(max-width:650px){
+  #home .hero-inner{position:relative!important;isolation:isolate!important;}
+  #home .hero-inner>.globe-display-box{
+    position:absolute!important;
+    grid-column:auto!important;grid-row:auto!important;
+    right:2%!important;top:76%!important;
+    width:clamp(150px,42vw,205px)!important;
+    height:clamp(150px,42vw,205px)!important;
+    padding:8px 6px!important;gap:5px!important;
+    transform:translateY(-50%)!important;
+    z-index:3!important;opacity:.82!important;
+    pointer-events:none!important;
+  }
+  #home .hero-inner>.globe-display-box>.atlas-rotating-globe{
+    width:min(100%,165px)!important;max-width:165px!important;
+  }
+  #home .hero-inner>.hero-art.robot,
+  #home .hero-inner>.eva-hero-presenter{
+    height:220px!important;max-height:220px!important;
+    align-self:end!important;
+  }
+  #home .hero-inner>.hero-art.robot{
+    grid-column:1!important;grid-row:2!important;z-index:5!important;
+  }
+  #home .hero-inner>.eva-hero-presenter{
+    grid-column:2!important;grid-row:2!important;
+    position:relative!important;top:-7px!important;z-index:8!important;
+  }
+}
+@media(max-width:380px){
+  #home .hero-inner>.globe-display-box{
+    top:77%!important;width:clamp(138px,40vw,170px)!important;
+    height:clamp(138px,40vw,170px)!important;
+  }
+  #home .hero-inner>.globe-display-box>.atlas-rotating-globe{
+    width:min(100%,140px)!important;max-width:140px!important;
+  }
+  #home .hero-inner>.hero-art.robot,
+  #home .hero-inner>.eva-hero-presenter{
+    height:190px!important;max-height:190px!important;
+  }
+  #home .hero-inner>.eva-hero-presenter{top:-6px!important;}
+}
+</style>
+
 </body>
 </html>
 
