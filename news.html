@@ -66,7 +66,53 @@ h1{font-size:clamp(34px,6vw,58px);margin:8px 0}.intro{color:var(--muted);line-he
 .local-note{color:#9fb4d4;font-size:11px;line-height:1.5}
 .policy{background:#101a2b;border:1px solid var(--line);border-left:3px solid var(--gold);padding:17px;border-radius:10px;color:#c6d1e3;line-height:1.6;font-size:13px}
 footer{border-top:1px solid var(--line);padding:22px 4%;text-align:center;color:#8493aa;font-size:12px}
-@media(max-width:760px){.channels{grid-template-columns:repeat(2,1fr)}.anchors{grid-template-columns:1fr}main{padding-top:22px}.player{min-height:210px}}
+/* Responsive newsroom: phones, tablets and desktop */
+@media(min-width:1100px){
+  main{padding-left:32px;padding-right:32px}
+  .anchors{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .anchor-card{padding:20px}
+  .anchor-portrait{width:min(100%,390px);height:280px}
+  .anchor-portrait-wrap{padding:14px}
+  .anchor-card h3{font-size:18px}
+  .anchor-card p{font-size:14px}
+  .channels{gap:16px}
+  .channel{padding:20px}
+}
+@media(min-width:761px) and (max-width:1099px){
+  .anchors{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .anchor-portrait{height:250px;width:min(100%,350px)}
+  main{padding-left:5%;padding-right:5%}
+}
+@media(max-width:760px){
+  nav{padding:12px 4%;gap:8px}
+  .brand{font-size:18px}
+  .home{font-size:12px;padding:8px 11px}
+  .channels{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .channel{padding:13px 11px}
+  .anchors{grid-template-columns:minmax(0,1fr)}
+  main{padding:20px 4% 44px}
+  .player{min-height:205px;padding:18px}
+  .anchor-card{padding:13px;min-width:0}
+  .anchor-card h3{font-size:15px;line-height:1.35}
+  .anchor-card p{font-size:12px;line-height:1.45}
+  .anchor-portrait-wrap{padding:8px}
+  .anchor-portrait{width:min(100%,320px);height:auto;max-height:245px}
+  .portrait-caption{font-size:11px}
+  .lang-picks button,.eva-buttons button{min-height:42px}
+  .eva-script{font-size:14px;min-height:90px}
+}
+@media(max-width:380px){
+  .brand{font-size:16px}
+  .home{font-size:11px;padding:7px 9px}
+  .channels{grid-template-columns:1fr}
+  .anchor-card{padding:11px}
+  .anchor-portrait{max-height:215px}
+  .eva-buttons button{padding:10px 12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .anchor-card.speaking .anchor-portrait,.anchor-portrait ellipse,.anchor-card.speaking .anchor-portrait path,
+  .avatar,.eva-stage.speaking .eva-portrait{animation:none!important}
+}
 </style>
 </head>
 <body>
