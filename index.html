@@ -5146,6 +5146,39 @@ function evaSetSpeaking(active){
 }
 </style>
 
+
+<style id="atlas-eva-robo-equal-height-v2">
+/* Keep EVA and Robo panels the same height; lift EVA slightly for visual alignment. */
+@media(min-width:901px){
+  #home .hero-inner>.hero-art.robot,
+  #home .hero-inner>.eva-hero-presenter{
+    height:405px!important;max-height:405px!important;
+  }
+  #home .hero-inner>.eva-hero-presenter{top:-10px!important;}
+}
+@media(min-width:651px) and (max-width:900px){
+  #home .hero-inner>.hero-art.robot,
+  #home .hero-inner>.eva-hero-presenter{
+    height:300px!important;max-height:300px!important;
+  }
+  #home .hero-inner>.eva-hero-presenter{top:-8px!important;}
+}
+@media(max-width:650px){
+  #home .hero-inner>.hero-art.robot,
+  #home .hero-inner>.eva-hero-presenter{
+    height:220px!important;max-height:220px!important;
+  }
+  #home .hero-inner>.eva-hero-presenter{top:-7px!important;}
+}
+@media(max-width:380px){
+  #home .hero-inner>.hero-art.robot,
+  #home .hero-inner>.eva-hero-presenter{
+    height:190px!important;max-height:190px!important;
+  }
+  #home .hero-inner>.eva-hero-presenter{top:-6px!important;}
+}
+</style>
+
 </body>
 </html>
 
