@@ -5179,6 +5179,61 @@ function evaSetSpeaking(active){
 }
 </style>
 
+
+<style id="atlas-globe-eva-robo-final-balance">
+/* Final hero balance: Earth sits behind EVA; Robo and EVA share equal frame heights. */
+@media(min-width:901px){
+  #home .hero-inner>.globe-display-box{
+    top:50%!important;right:-8px!important;
+    transform:translateY(-50%)!important;
+    z-index:3!important;pointer-events:none!important;
+  }
+  #home .hero-inner>.eva-hero-presenter{
+    height:405px!important;max-height:405px!important;
+    align-self:end!important;z-index:8!important;
+    top:-10px!important;
+  }
+  #home .hero-inner>.hero-art.robot{
+    height:405px!important;max-height:405px!important;
+    align-self:end!important;object-fit:contain!important;
+  }
+}
+@media(min-width:651px) and (max-width:900px){
+  #home .hero-inner>.globe-display-box{
+    top:50%!important;right:-10px!important;
+    transform:translateY(-50%)!important;z-index:3!important;
+  }
+  #home .hero-inner>.eva-hero-presenter,
+  #home .hero-inner>.hero-art.robot{
+    height:300px!important;max-height:300px!important;align-self:end!important;
+  }
+  #home .hero-inner>.eva-hero-presenter{top:-8px!important;z-index:8!important}
+}
+@media(max-width:650px){
+  #home .hero-inner>.globe-display-box{
+    display:flex!important;right:-8px!important;top:68%!important;
+    transform:translateY(-50%)!important;z-index:3!important;
+  }
+  #home .hero-inner>.hero-art.robot,
+  #home .hero-inner>.eva-hero-presenter{
+    height:220px!important;max-height:220px!important;
+    align-self:end!important;
+  }
+  #home .hero-inner>.hero-art.robot{grid-column:1!important;grid-row:2!important;z-index:5!important}
+  #home .hero-inner>.eva-hero-presenter{
+    grid-column:2!important;grid-row:2!important;
+    top:-7px!important;z-index:8!important;
+  }
+}
+@media(max-width:380px){
+  #home .hero-inner>.hero-art.robot,
+  #home .hero-inner>.eva-hero-presenter{
+    height:190px!important;max-height:190px!important;
+  }
+  #home .hero-inner>.eva-hero-presenter{top:-6px!important}
+}
+</style>
+
 </body>
 </html>
 
