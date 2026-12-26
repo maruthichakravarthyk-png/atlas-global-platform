@@ -1871,6 +1871,8 @@ if (lens && imageInput) {
       .slice(0,20);
 
     results.hidden = false;
+    results.style.display = "block";
+    results.setAttribute("aria-hidden", "false");
     document.body.classList.add("atlas-search-active");
     results.replaceChildren();
     results.style.position = "relative";
@@ -1887,21 +1889,25 @@ if (lens && imageInput) {
       input.value = "";
       document.body.classList.remove("atlas-search-active");
     };
+    const hideAtlasResults = function() {
+      results.hidden = true;
+      results.style.display = "none";
+      results.setAttribute("aria-hidden", "true");
+      input.value = "";
+      document.body.classList.remove("atlas-search-active");
+    };
     closeResults.onclick = function(event) {
       if (event) { event.preventDefault(); event.stopPropagation(); }
-      results.hidden = true;
-      input.value = "";
-      document.body.classList.remove("atlas-search-active");
-      results.setAttribute("aria-hidden", "true");
+      hideAtlasResults();
     };
-    closeResults.addEventListener("pointerdown", function(event) {
-      event.preventDefault();
-      event.stopPropagation();
-      results.hidden = true;
-      input.value = "";
-      document.body.classList.remove("atlas-search-active");
-      results.setAttribute("aria-hidden", "true");
-    }, {passive:false});
+    closeResults.ontouchstart = function(event) {
+      if (event) event.stopPropagation();
+      hideAtlasResults();
+    };
+    closeResults.onpointerup = function(event) {
+      if (event) { event.preventDefault(); event.stopPropagation(); }
+      hideAtlasResults();
+    };
     results.append(closeResults);
     const heading = document.createElement("h2");
     heading.style.paddingRight = "48px";
