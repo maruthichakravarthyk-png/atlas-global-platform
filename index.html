@@ -5132,6 +5132,20 @@ function evaSetSpeaking(active){
 }
 </style>
 
+
+<style id="atlas-globe-lower-balance">
+/* Lower the globe display slightly to balance its height against Robo and EVA. */
+#home .hero-inner>.globe-display-box{
+  transform:translateY(14px)!important;
+}
+@media(max-width:900px){
+  #home .hero-inner>.globe-display-box{transform:translateY(8px)!important;}
+}
+@media(max-width:650px){
+  #home .hero-inner>.globe-display-box{transform:translateY(6px)!important;}
+}
+</style>
+
 </body>
 </html>
 
