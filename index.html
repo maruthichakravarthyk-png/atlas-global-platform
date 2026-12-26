@@ -5081,6 +5081,43 @@ function evaSetSpeaking(active){
 })();
 </script>
 
+
+<!-- ATLAS 3.O EVA LIVE-AVATAR CONNECTION
+     Activate only after creating EVA in D-ID Studio and setting the domain-restricted
+     client key and Agent ID below. The existing EVA remains available until then. -->
+<script id="atlas-eva-did-agent-loader">
+(function(){
+  const config = window.ATLAS_EVA_DID_CONFIG || {
+    agentId: "",
+    clientKey: ""
+  };
+  const valid = value => typeof value === "string" && value.trim().length > 8 &&
+    !/^(ADD_|YOUR_|PLACEHOLDER)/i.test(value.trim());
+  if (!valid(config.agentId) || !valid(config.clientKey)) return;
+  if (document.querySelector('script[data-atlas-eva-did="true"]')) return;
+
+  /* The D-ID client key must be restricted to https://atlas-global-platform.pages.dev
+     (and any verified custom ATLAS domain) in D-ID Studio. Never place a D-ID API
+     secret/basic key here; only use the domain-restricted embed client key. */
+  const script = document.createElement("script");
+  script.type = "module";
+  script.src = "https://agent.d-id.com/v2/index.js";
+  script.dataset.mode = "fabio";
+  script.dataset.clientKey = config.clientKey.trim();
+  script.dataset.agentId = config.agentId.trim();
+  script.dataset.name = "did-agent";
+  script.dataset.atlasEvaDid = "true";
+  script.addEventListener("error", function(){
+    console.error("ATLAS EVA live avatar could not load. Check the D-ID Agent ID, client key and allowed domain.");
+  });
+  document.body.appendChild(script);
+
+  /* Avoid two competing launch buttons once the live agent is configured. */
+  const legacyLauncher = document.getElementById("eva-launcher");
+  if (legacyLauncher) legacyLauncher.hidden = true;
+})();
+</script>
+
 </body>
 </html>
 
