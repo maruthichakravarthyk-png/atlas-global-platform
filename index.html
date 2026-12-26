@@ -1830,7 +1830,21 @@ if (lens && imageInput) {
     results.hidden = false;
     document.body.classList.add("atlas-search-active");
     results.replaceChildren();
+    results.style.position = "relative";
+    const closeResults = document.createElement("button");
+    closeResults.type = "button";
+    closeResults.textContent = "×";
+    closeResults.setAttribute("aria-label", "Close search results");
+    closeResults.title = "Close search results";
+    closeResults.style.cssText = "position:absolute;top:10px;right:12px;z-index:5;width:36px;height:36px;border:1px solid rgba(255,220,120,.85);border-radius:50%;background:linear-gradient(135deg,#9e2020,#e64a4a);color:#fff;font-size:27px;line-height:1;cursor:pointer;box-shadow:0 0 12px rgba(255,70,70,.35);";
+    closeResults.addEventListener("click", () => {
+      results.hidden = true;
+      input.value = "";
+      document.body.classList.remove("atlas-search-active");
+    });
+    results.append(closeResults);
     const heading = document.createElement("h2");
+    heading.style.paddingRight = "48px";
     heading.textContent = "ATLAS 3.O Search";
     heading.style.cssText = "color:#55eaff;margin:0 0 8px;font-size:24px;";
     const summary = document.createElement("p");
