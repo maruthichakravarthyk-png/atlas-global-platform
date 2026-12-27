@@ -1,0 +1,33 @@
+services:
+  icecast:
+    image: moul/icecast:latest
+    container_name: atlas-radio-icecast
+    restart: unless-stopped
+    environment:
+      ICECAST_SOURCE_PASSWORD: ${ICECAST_SOURCE_PASSWORD}
+      ICECAST_ADMIN_PASSWORD: ${ICECAST_ADMIN_PASSWORD}
+      ICECAST_RELAY_PASSWORD: ${ICECAST_RELAY_PASSWORD}
+      ICECAST_PASSWORD: ${ICECAST_SOURCE_PASSWORD}
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./icecast:/etc/icecast2
+    networks:
+      - atlas-radio
+
+  liquidsoap:
+    image: savonet/liquidsoap:v2.2.5
+    container_name: atlas-radio-automation
+    restart: unless-stopped
+    depends_on:
+      - icecast
+    volumes:
+      - ./audio:/radio/audio:ro
+      - ./liquidsoap.liq:/radio/liquidsoap.liq:ro
+    command: ["liquidsoap", "/radio/liquidsoap.liq"]
+    networks:
+      - atlas-radio
+
+networks:
+  atlas-radio:
+    driver: bridge
