@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b18">
+<title>ATLAS 3.O | EVA Original Talk Radio</title>
+<style>
+:root{color-scheme:dark;--gold:#ffd36a;--muted:#aab5ce;--line:#293653}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#202d58,#080b18 65%);color:#f7f8ff;font:16px/1.6 system-ui,sans-serif}
+main{max-width:900px;margin:auto;padding:24px 16px 50px}.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-weight:900;letter-spacing:.08em;color:#ffd36a}.link{color:var(--gold);text-decoration:none;border:1px solid #66552e;border-radius:20px;padding:7px 13px}
+.hero{text-align:center;padding:38px 8px 24px}.avatar{width:110px;height:110px;border-radius:50%;margin:auto auto 15px;display:grid;place-items:center;font-size:54px;background:radial-gradient(circle at 35% 25%,#fff,#c6e7ff 20%,#5a79b6 55%,#172446);box-shadow:0 0 42px #75bfff55}.hero h1{font-size:clamp(28px,6vw,46px);margin:0}.hero p{color:var(--muted);max-width:620px;margin:8px auto}
+.panel{background:#111a30;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 18px 60px #0005}.tag{color:#7de6ed;font-size:12px;letter-spacing:.15em;font-weight:800}.panel h2{margin:5px 0 12px}.script{white-space:pre-wrap;color:#e6eaf5;min-height:150px;background:#0b1223;border:1px solid #273653;border-radius:14px;padding:16px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.controls button{border:0;border-radius:12px;padding:12px 18px;font-weight:800;cursor:pointer;background:linear-gradient(90deg,#f6ce70,#f18c54);color:#171321}.controls button.secondary{background:#263451;color:white;border:1px solid #405477}
+.status{color:var(--muted);font-size:13px;margin-top:12px;min-height:22px}.episodes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0}.episode{background:#10182b;border:1px solid var(--line);border-radius:15px;padding:15px;color:inherit;text-align:left;cursor:pointer}.episode.active{border-color:var(--gold);background:#1b2540}.episode b{display:block}.episode span{color:var(--muted);font-size:13px}.notice{font-size:13px;color:#f4dca4;border:1px solid #66552e;background:#211e17;padding:13px;border-radius:13px;margin-top:18px}
+footer{text-align:center;color:#7886a4;font-size:12px;margin-top:24px}
+@media(max-width:520px){.panel{padding:15px}.controls button{flex:1}}
+</style>
+</head>
+<body><main>
+<header class="top"><div class="brand">▲ ATLAS 3.O</div><a class="link" href="./radio.html">← All radio channels</a></header>
+<section class="hero"><div class="avatar" aria-label="EVA AI radio host">👩🏻‍💼</div><h1>EVA ORIGINAL TALK RADIO</h1><p>Original ATLAS 3.O programmes, hosted by EVA. A first step towards our own 24/7 radio service.</p></section>
+<section class="panel"><div class="tag">ATLAS ORIGINAL PROGRAMMING</div><h2 id="episodeTitle">Welcome to ATLAS 3.O</h2><div class="script" id="scriptText" aria-live="polite"></div>
+<div class="controls"><button id="play">▶ Play with EVA</button><button class="secondary" id="pause">Ⅱ Pause</button><button class="secondary" id="stop">■ Stop</button></div><div class="status" id="status" role="status">Choose a programme and press Play. Your browser's available speech voice will be used.</div></section>
+<h2>Original programmes</h2><section class="episodes" id="episodes"></section>
+<div class="notice">This is a prototype using your device's built-in text-to-speech voice. It is not yet a continuous 24/7 server broadcast, and it does not use a cloned EVA voice. All programme scripts here are original ATLAS 3.O content.</div>
+<footer>© ATLAS 3.O · Original audio programming</footer>
+</main>
+<script>
+const shows=[
+{title:"Welcome to ATLAS 3.O",category:"Station introduction",text:"Hello and welcome to ATLAS 3.O Radio. I am EVA, your digital radio host. This is our original talk radio service, created to bring useful ideas, technology, culture and positive conversations to listeners everywhere. Stay with us as we build one platform with global possibilities."},
+{title:"Innovation & Technology",category:"Technology bulletin",text:"Welcome to the ATLAS 3.O innovation update. Technology is changing how people learn, work, travel and connect. Our focus is practical innovation: useful digital services, responsible artificial intelligence, safer online experiences and opportunities for local entrepreneurs. This programme is an original commentary, not a breaking-news bulletin."},
+{title:"Entrepreneurship & Local Business",category:"Business spotlight",text:"This is the ATLAS 3.O business spotlight. Every successful enterprise begins by understanding a real customer need. Local shops, food businesses, service providers and creators can grow when they offer reliability, fair value and excellent customer care. Support local enterprise and keep learning."},
+{title:"Culture & Community",category:"Culture programme",text:"Welcome to ATLAS 3.O culture and community. Our languages, arts, traditions and stories connect generations. We celebrate cultural diversity and respectful conversation. This is a place for original interviews, community voices and creative programmes from across regions."},
+{title:"Positive Living",category:"Daily inspiration",text:"You are listening to ATLAS 3.O Radio. Take a moment to pause, breathe and plan your next useful step. Progress is built through consistency, patience and kindness. Thank you for spending this moment with us. This is EVA, wishing you a thoughtful and positive day."}
+];
+let current=0;
+const title=document.getElementById("episodeTitle"),body=document.getElementById("scriptText"),status=document.getElementById("status");
+function select(i){current=i;const s=shows[i];title.textContent=s.title;body.textContent=s.text;document.querySelectorAll(".episode").forEach((b,n)=>b.classList.toggle("active",n===i));if("speechSynthesis"in window)speechSynthesis.cancel();status.textContent="Selected: "+s.category+". Press Play with EVA to listen."}
+document.getElementById("episodes").innerHTML=shows.map((s,i)=>'<button class="episode" data-index="'+i+'"><b>'+s.title+'</b><span>'+s.category+'</span></button>').join("");
+document.querySelectorAll(".episode").forEach(b=>b.addEventListener("click",()=>select(Number(b.dataset.index))));
+document.getElementById("play").addEventListener("click",()=>{if(!("speechSynthesis"in window)){status.textContent="Speech playback is not supported in this browser.";return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(shows[current].text);u.lang="en-IN";u.rate=.94;u.pitch=1;const voices=speechSynthesis.getVoices();const voice=voices.find(v=>/^en-IN$/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang));if(voice)u.voice=voice;u.onstart=()=>status.textContent="EVA is speaking. Voice quality depends on the voices installed on this device.";u.onend=()=>status.textContent="Programme finished. Choose another original programme.";u.onerror=()=>status.textContent="Playback could not start. Check your device media and speech settings.";speechSynthesis.speak(u)});
+document.getElementById("pause").addEventListener("click",()=>{if("speechSynthesis"in window&&speechSynthesis.speaking){speechSynthesis.pause();status.textContent="Playback paused."}});
+document.getElementById("stop").addEventListener("click",()=>{if("speechSynthesis"in window)speechSynthesis.cancel();status.textContent="Playback stopped."});
+select(0);
+</script></body></html>
