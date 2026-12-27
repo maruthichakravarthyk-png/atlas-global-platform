@@ -113,6 +113,17 @@ footer{border-top:1px solid var(--line);padding:22px 4%;text-align:center;color:
   .anchor-card.speaking .anchor-portrait,.anchor-portrait ellipse,.anchor-card.speaking .anchor-portrait path,
   .avatar,.eva-stage.speaking .eva-portrait{animation:none!important}
 }
+
+/* Four-channel ATLAS 3.O broadcast console */
+.broadcast-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 34px}
+.broadcast-card{overflow:hidden;border:1px solid #35f3ff55;border-radius:14px;background:linear-gradient(145deg,#122548,#0a132b)}
+.broadcast-card h3{margin:0;font-size:16px}.broadcast-card .broadcast-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 14px;border-bottom:1px solid #29466b}
+.broadcast-status{font-size:10px;letter-spacing:.8px;color:#ffdf8a;border:1px solid #80652b;border-radius:20px;padding:5px 8px;white-space:nowrap}
+.broadcast-card video{display:block;width:100%;aspect-ratio:16/9;background:#020611;object-fit:contain}
+.broadcast-foot{padding:11px 13px;color:var(--muted);font-size:12px;line-height:1.45}
+.broadcast-foot button{margin-top:8px;border:1px solid #35f3ff77;border-radius:18px;background:#10234a;color:#fff;padding:8px 12px}
+.broadcast-note{padding:13px 15px;border-left:3px solid var(--gold);background:#101a2b;color:#c6d1e3;border-radius:9px;font-size:12px;line-height:1.55;margin:12px 0 26px}
+@media(max-width:760px){.broadcast-grid{grid-template-columns:1fr}.broadcast-card h3{font-size:15px}}
 </style>
 </head>
 <body>
@@ -127,6 +138,15 @@ footer{border-top:1px solid var(--line);padding:22px 4%;text-align:center;color:
   <div class="player-content"><div class="screen-mark">ATLAS <span>3.O</span> NEWS</div><p>Our broadcast studio is being prepared. The 24/7 live stream will appear here once the streaming service, newsroom workflow and verified programme feed are connected.</p><div class="stream-state" id="streamState">BROADCAST SETUP IN PROGRESS — NOT YET ON AIR</div></div>
  </div>
 </div>
+<h2 class="section-title">ATLAS 3.O • Four dedicated 24/7 channels</h2>
+<p class="intro">Choose a channel below. Each channel has its own continuous-programming slot and live player. The player will start when its authorised ATLAS stream is connected.</p>
+<div class="broadcast-grid" id="atlasBroadcastGrid">
+ <article class="broadcast-card" data-channel="telangana"><div class="broadcast-head"><h3>📍 Telangana News</h3><span class="broadcast-status">STREAM SETUP</span></div><video controls playsinline preload="none" poster="" aria-label="ATLAS Telangana live channel"></video><div class="broadcast-foot">State headlines, district reports, public affairs and Telugu-first coverage.<br><button type="button" data-play="telangana">Open Telangana channel</button></div></article>
+ <article class="broadcast-card" data-channel="india"><div class="broadcast-head"><h3>🇮🇳 India National News</h3><span class="broadcast-status">STREAM SETUP</span></div><video controls playsinline preload="none" aria-label="ATLAS India live channel"></video><div class="broadcast-foot">National news, Parliament, policy, public affairs and multilingual bulletins.<br><button type="button" data-play="india">Open India channel</button></div></article>
+ <article class="broadcast-card" data-channel="international"><div class="broadcast-head"><h3>🌍 International News</h3><span class="broadcast-status">STREAM SETUP</span></div><video controls playsinline preload="none" aria-label="ATLAS International live channel"></video><div class="broadcast-foot">World affairs, diplomacy, global developments and explainers.<br><button type="button" data-play="international">Open International channel</button></div></article>
+ <article class="broadcast-card" data-channel="entertainment"><div class="broadcast-head"><h3>🎬 ATLAS Entertainment</h3><span class="broadcast-status">STREAM SETUP</span></div><video controls playsinline preload="none" aria-label="ATLAS 24/7 entertainment channel"></video><div class="broadcast-foot">Original shows, interviews, culture, music and licensed entertainment programming.<br><button type="button" data-play="entertainment">Open Entertainment channel</button></div></article>
+</div>
+<div class="broadcast-note"><strong>Broadcast status:</strong> These are the four channel players and programme slots. They are not yet transmitting. A genuine 24/7 service requires an encoder, a streaming host, a continuous scheduled playlist and authorised content. No third-party channel will be rebroadcast without permission.</div>
 <h2 class="section-title">Our news desks</h2>
 <div class="channels">
  <div class="channel"><b>📍 Telangana</b><small>Hyderabad, district news and state public affairs</small></div>
@@ -252,6 +272,36 @@ footer{border-top:1px solid var(--line);padding:22px 4%;text-align:center;color:
    const state=document.getElementById('streamState');
    state.textContent='STREAM URL CONFIGURED — PLAYER INTEGRATION REQUIRED';
  }
+})();
+</script>
+
+<script>
+/* ATLAS 3.O channel wiring. Add each provider's HLS .m3u8 URL after the
+   channel has been provisioned. Keep secrets out of this public file. */
+(function(){
+ const streams=window.ATLAS_STREAMS||{};
+ const grid=document.getElementById('atlasBroadcastGrid');
+ if(!grid)return;
+ const labels={telangana:'TELANGANA ON AIR',india:'INDIA ON AIR',international:'INTERNATIONAL ON AIR',entertainment:'ENTERTAINMENT ON AIR'};
+ const loadHls=()=>new Promise((resolve,reject)=>{
+  if(window.Hls)return resolve(window.Hls);
+  const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/hls.js@latest';s.onload=()=>resolve(window.Hls);s.onerror=reject;document.head.appendChild(s);
+ });
+ async function connect(card,key){
+  const url=streams[key];const video=card.querySelector('video');const status=card.querySelector('.broadcast-status');
+  if(!url){status.textContent='AWAITING STREAM';return;}
+  try{
+   if(video.canPlayType('application/vnd.apple.mpegurl')){video.src=url;}
+   else{const Hls=await loadHls();if(!Hls||!Hls.isSupported())throw new Error('HLS unsupported');const hls=new Hls();hls.loadSource(url);hls.attachMedia(video);}
+   status.textContent=labels[key];
+  }catch(e){status.textContent='PLAYER UNAVAILABLE';}
+ }
+ grid.querySelectorAll('[data-channel]').forEach(card=>connect(card,card.dataset.channel));
+ grid.querySelectorAll('[data-play]').forEach(btn=>btn.addEventListener('click',()=>{
+  const card=btn.closest('.broadcast-card');const video=card.querySelector('video');
+  if(!streams[btn.dataset.play]){card.querySelector('.broadcast-status').textContent='AWAITING STREAM';return;}
+  video.play().catch(()=>{});
+ }));
 })();
 </script>
 </body>
