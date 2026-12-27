@@ -1,53 +1,63 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080b18">
+<meta name="description" content="Listen to ATLAS 3.O Radio — the global audio destination.">
 <title>ATLAS 3.O Radio | Global Sound</title>
 <style>
-:root{color-scheme:dark;--bg:#080b18;--panel:#11182c;--line:#273452;--gold:#ffd36a;--muted:#aab5ce;--cyan:#62e6f2}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#1c2850 0,#080b18 58%);color:#f7f8ff;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-main{max-width:1080px;margin:auto;padding:28px 18px 56px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.brand{font-weight:900;letter-spacing:.08em;font-size:clamp(20px,4vw,30px);background:linear-gradient(90deg,#ff6868,#ffd36a,#5ee7ef,#9d8bff);background-clip:text;color:transparent}.back{color:var(--gold);text-decoration:none;border:1px solid #65532c;padding:9px 14px;border-radius:22px}
-.hero{text-align:center;padding:44px 10px 28px}.orb{width:116px;height:116px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff5c7,#f5bd4d 22%,#643c9a 53%,#101a3d 72%);box-shadow:0 0 38px #d99e4b66,0 0 90px #5ee7ef22;font-size:48px}.hero h1{font-size:clamp(30px,6vw,52px);margin:0;letter-spacing:.03em}.hero p{color:var(--muted);max-width:620px;margin:10px auto}
-.player{background:linear-gradient(145deg,#182440,#0d1428);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 18px 60px #0006}.now{display:flex;align-items:center;gap:16px}.cover{width:76px;height:76px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,#8d254c,#243f7b);font-size:30px}.now small{color:var(--cyan);text-transform:uppercase;letter-spacing:.13em}.now h2{margin:2px 0;font-size:23px}.now p{margin:0;color:var(--muted)}audio{width:100%;margin-top:20px}
-.channels{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px;margin:20px 0 28px}.channel{background:#10182b;border:1px solid var(--line);color:inherit;text-align:left;border-radius:17px;padding:16px;cursor:pointer;transition:.2s}.channel:hover,.channel.active{border-color:var(--gold);background:#1b2440;transform:translateY(-2px)}.channel b{display:block;font-size:17px}.channel span{display:block;color:var(--muted);font-size:13px;margin-top:4px}.channel em{font-style:normal;color:var(--gold);font-size:12px;display:block;margin-top:12px}
-.notice{border:1px solid #66542c;background:#211d16;color:#f7dfaa;border-radius:14px;padding:13px 15px;margin-top:18px;font-size:14px}
-details{margin-top:22px;background:#0e1528;border:1px solid var(--line);border-radius:16px;padding:16px}summary{cursor:pointer;color:var(--gold);font-weight:700}.setup p{color:var(--muted);font-size:14px}.row{display:grid;grid-template-columns:1fr auto;gap:9px;margin:12px 0}.row input{min-width:0;background:#080e1d;border:1px solid #344361;border-radius:10px;padding:12px;color:white}.row button,.save{border:0;border-radius:10px;background:linear-gradient(90deg,#f6c65d,#f08a4b);color:#171321;font-weight:800;padding:11px 16px;cursor:pointer}.status{color:var(--muted);font-size:13px;min-height:20px}.foot{text-align:center;color:#7f8aa4;font-size:12px;margin-top:28px}
-@media(max-width:560px){main{padding:18px 13px 40px}.player{padding:16px}.now h2{font-size:19px}.row{grid-template-columns:1fr}.row button{width:100%}}
+:root{color-scheme:dark;--bg:#080b18;--panel:#11182c;--line:#273452;--gold:#ffd36a;--muted:#aab5ce}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#1c2850 0,#080b18 58%);color:#f7f8ff;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1080px;margin:auto;padding:24px 16px 52px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-weight:900;letter-spacing:.08em;font-size:clamp(20px,4vw,30px);background:linear-gradient(90deg,#ff6868,#ffd36a,#5ee7ef,#9d8bff);background-clip:text;color:transparent}
+.back{color:var(--gold);text-decoration:none;border:1px solid #65532c;padding:9px 14px;border-radius:22px}
+.eva-link{display:inline-block;color:var(--gold);border:1px solid #65532c;padding:10px 18px;border-radius:24px;text-decoration:none;font-weight:700}
+.hero{text-align:center;padding:38px 10px 28px}
+.orb{width:116px;height:116px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff5c7,#f5bd4d 22%,#643c9a 53%,#101a3d 72%);box-shadow:0 0 38px #d99e4b66,0 0 90px #5ee7ef22;font-size:48px}
+.hero h1{font-size:clamp(30px,6vw,52px);margin:0;letter-spacing:.03em}
+.hero p{color:var(--muted);max-width:650px;margin:10px auto}
+.player{background:linear-gradient(145deg,#182440,#0d1428);border:1px solid var(--line);border-radius:24px;padding:clamp(16px,3vw,26px);box-shadow:0 18px 60px #0006}
+.player h2{text-align:center;margin:0 0 8px;font-size:clamp(20px,4vw,28px)}
+.player .intro{text-align:center;color:var(--muted);margin:0 auto 18px;max-width:620px}
+.caster-frame{width:100%;max-width:760px;min-height:210px;margin:0 auto;padding:16px;background:#fff;border-radius:16px;color:#222;overflow:hidden}
+.cstrEmbed{width:100%;min-height:180px}
+.cstrEmbed a{color:#333}
+.note{text-align:center;color:#aab5ce;font-size:13px;margin:16px auto 0;max-width:680px}
+.foot{text-align:center;color:#7f8aa4;font-size:12px;margin-top:28px}
+@media(max-width:560px){main{padding:18px 12px 38px}.hero{padding:30px 5px 22px}.orb{width:92px;height:92px;font-size:40px}.caster-frame{padding:10px;min-height:190px}}
 </style>
 </head>
-<body><main>
-<header class="top"><div class="brand">▲ ATLAS 3.O</div><a class="back" href="./index.html">← Main platform</a></header>
-<div style="text-align:center;margin:12px 0"><a href="./eva-talk-radio.html" style="display:inline-block;color:#ffd36a;border:1px solid #65532c;padding:10px 18px;border-radius:24px;text-decoration:none;font-weight:700">▶ Listen to EVA Original Talk Radio</a></div>
-<section class="hero"><div class="orb">♫</div><h1>ATLAS 3.O RADIO</h1><p>One world. Many voices. Your global audio destination — with dedicated music channels and EVA as your AI radio guide.</p></section>
-<section class="player" aria-label="Radio player">
-<div class="now"><div class="cover" id="cover">♫</div><div><small id="liveLabel">CHANNEL SELECTED</small><h2 id="stationTitle">Telugu Hits</h2><p id="stationDesc">Telugu music and regional favourites</p></div></div>
-<audio id="audio" controls preload="none" aria-label="ATLAS 3.O radio audio player"></audio>
-<div class="notice" id="notice">Radio channels are ready for stream configuration. An authorised stream URL must be added before audio can play. No third-party music stream is being represented as live.</div>
+<body>
+<main>
+<header class="top">
+  <div class="brand">▲ ATLAS 3.O</div>
+  <a class="back" href="./index.html">← Main platform</a>
+</header>
+<div style="text-align:center;margin:14px 0 0">
+  <a class="eva-link" href="./eva-talk-radio.html">▶ Listen to EVA Original Talk Radio</a>
+</div>
+<section class="hero">
+  <div class="orb" aria-hidden="true">♫</div>
+  <h1>ATLAS 3.O RADIO</h1>
+  <p>One world. Many voices. Tune in to the ATLAS 3.O global radio station and enjoy our audio programmes.</p>
 </section>
-<section aria-label="Radio channels"><div class="channels" id="channels"></div></section>
-<details><summary>Station stream setup (owner configuration)</summary><div class="setup"><p>Add only a stream URL that ATLAS 3.O owns or is expressly licensed to broadcast. URLs are stored in this browser only; this setup panel is not a secure server-side admin system.</p><div id="streamInputs"></div><button class="save" id="saveAll">Save stream settings on this device</button><p class="status" id="setupStatus" role="status"></p></div></details>
-<div class="foot">© ATLAS 3.O · Independent radio platform · Stream rights must be verified before broadcast.</div>
+<section class="player" aria-label="Live ATLAS 3.O radio player">
+  <h2>Listen Live</h2>
+  <p class="intro">Press Play in the player below to listen. Playback begins only when you choose to start it.</p>
+  <div class="caster-frame">
+    <div data-type="newStreamPlayer" data-publicToken="7e33755f-7c44-4b33-b99f-9627a7eb91ea" data-theme="light" data-color="e81e4d" data-channelId="" data-rendered="false" class="cstrEmbed">
+      <a href="https://www.caster.fm">Shoutcast Hosting</a>
+      <a href="https://www.caster.fm">Stream Hosting</a>
+      <a href="https://www.caster.fm">Radio Server Hosting</a>
+    </div>
+  </div>
+  <p class="note">Live audio is delivered by the ATLAS 3.O Caster.fm station. If the player reports that the station is offline, start or configure the broadcast in the Caster.fm dashboard.</p>
+</section>
+<footer class="foot">© ATLAS 3.O · Independent radio platform</footer>
 </main>
-<script>
-const stations=[
-{id:"telugu",name:"Telugu Hits",desc:"Telugu music and regional favourites",emoji:"🎵"},
-{id:"hindi",name:"Hindi & Bollywood",desc:"Hindi music and Bollywood favourites",emoji:"🎬"},
-{id:"english",name:"English Hits",desc:"English-language and international pop",emoji:"🌍"},
-{id:"tamil",name:"Tamil Hits",desc:"Tamil music and regional favourites",emoji:"🎶"},
-{id:"devotional",name:"Devotional Music",desc:"Devotional and spiritual programming",emoji:"🪔"},
-{id:"global",name:"International Music",desc:"Global sounds and world music",emoji:"🌐"}
-];
-const audio=document.getElementById("audio"),notice=document.getElementById("notice");
-let selected=stations[0].id;
-const readStreams=()=>{try{return JSON.parse(localStorage.getItem("atlasRadioStreams")||"{}")}catch{return {}}};
-let streams=readStreams();
-function choose(id){selected=id;const s=stations.find(x=>x.id===id);document.getElementById("stationTitle").textContent=s.name;document.getElementById("stationDesc").textContent=s.desc;document.getElementById("cover").textContent=s.emoji;document.querySelectorAll(".channel").forEach(b=>b.classList.toggle("active",b.dataset.id===id));const url=streams[id]||"";audio.pause();audio.removeAttribute("src");audio.load();if(url){audio.src=url;notice.textContent="Configured stream selected. Press Play to test playback. If it fails, verify the stream URL, CORS policy, format and broadcast permission."}else{notice.textContent="No authorised stream URL is configured for this channel yet. Add an approved URL in Station stream setup before playback."}}
-document.getElementById("channels").innerHTML=stations.map(s=>'<button class="channel" data-id="'+s.id+'"><b>'+s.emoji+' '+s.name+'</b><span>'+s.desc+'</span><em>SELECT CHANNEL</em></button>').join("");
-document.querySelectorAll(".channel").forEach(b=>b.addEventListener("click",()=>choose(b.dataset.id)));
-document.getElementById("streamInputs").innerHTML=stations.map(s=>'<label><b>'+s.name+'</b><div class="row"><input type="url" inputmode="url" placeholder="https://… authorised stream URL" data-stream="'+s.id+'" value="'+(streams[s.id]||"").replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'"><button type="button" data-test="'+s.id+'">Use & test</button></div></label>').join("");
-document.querySelectorAll("[data-test]").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.test,input=document.querySelector('[data-stream="'+id+'"]');const value=input.value.trim();if(value&&!/^https?:\/\//i.test(value)){document.getElementById("setupStatus").textContent="Enter a valid http or https stream URL.";return}streams[id]=value;localStorage.setItem("atlasRadioStreams",JSON.stringify(streams));choose(id);document.getElementById("setupStatus").textContent=value?"Stream URL saved locally. Press Play to test.":"Stream URL cleared."}));
-document.getElementById("saveAll").addEventListener("click",()=>{const next={};let invalid=false;document.querySelectorAll("[data-stream]").forEach(i=>{const v=i.value.trim();if(v&&!/^https?:\/\//i.test(v))invalid=true;next[i.dataset.stream]=v});if(invalid){document.getElementById("setupStatus").textContent="One or more URLs are invalid. Use http:// or https://.";return}streams=next;localStorage.setItem("atlasRadioStreams",JSON.stringify(streams));choose(selected);document.getElementById("setupStatus").textContent="Settings saved on this device."});
-audio.addEventListener("error",()=>{notice.textContent="The stream could not be played. Check that the URL is a direct, browser-compatible audio stream and that the provider permits playback from this website."});
-choose(selected);
-</script></body></html>
+<script src="https://cdn.cloud.caster.fm/widgets/embed.js"></script>
+</body>
+</html>
