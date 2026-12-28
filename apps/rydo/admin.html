@@ -7,6 +7,14 @@
 <title>RYDO Owner Console | ATLAS 3.O</title>
 <style>
 :root{font-family:Inter,system-ui,Arial,sans-serif;color:#f4f8ff;background:#071426;color-scheme:dark}*{box-sizing:border-box}html,body{width:100%;max-width:100%;overflow-x:hidden}body{margin:0;background:radial-gradient(circle at 85% 0,#17436a,transparent 34%),#071426;min-height:100vh}header{height:72px;padding:0 4vw;border-bottom:1px solid #ffffff20;display:flex;align-items:center;justify-content:space-between;background:#07182beF;position:sticky;top:0;z-index:2}.brand{font-weight:950;letter-spacing:.06em;font-size:21px}.brand span{color:#4bcaff}.tag{font-size:10px;letter-spacing:.16em;color:#91b5ce;margin-top:3px}.headright{color:#a9c5d9;font-size:12px}.layout{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:calc(100vh - 72px);width:100%;max-width:100%;min-width:0}aside{padding:25px 15px;border-right:1px solid #ffffff18;background:#091b2d}.navtitle{font-size:10px;letter-spacing:.16em;color:#789bb5;padding:10px}.nav a{display:block;color:#c4d9e9;padding:12px;border-radius:10px;text-decoration:none;font-size:14px;margin:3px 0}.nav a.active,.nav a:hover{background:#153a59;color:#fff}.main{padding:30px clamp(16px,3vw,42px);max-width:1500px;width:100%;min-width:0;margin:auto;overflow-wrap:anywhere}.eyebrow{font-size:11px;letter-spacing:.16em;color:#82b6d6}.titleline{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}h1{font-size:clamp(27px,4vw,38px);margin:9px 0}.muted{color:#a8c1d4;line-height:1.6}.state{max-width:100%;overflow-wrap:anywhere;word-break:normal;border:1px solid #a17b2d;background:#3b2e12;color:#ffe5a3;border-radius:10px;padding:12px 15px;font-size:13px;line-height:1.5;margin:18px 0}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:20px 0}.card,.panel{background:linear-gradient(145deg,#12314c,#0c2339);border:1px solid #ffffff20;border-radius:15px;padding:18px}.card small{color:#9bb8ce}.card strong{display:block;font-size:23px;margin:9px 0 3px}.card p{margin:0;color:#8faec5;font-size:12px}.grid2{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.panel h2{font-size:16px;margin:0 0 14px}.empty{border:1px dashed #ffffff2c;border-radius:11px;padding:22px;color:#9db8cc;text-align:center;font-size:13px;line-height:1.6}.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.quick a{padding:13px;border-radius:10px;background:#0a2035;border:1px solid #ffffff20;color:#c9e8fa;text-decoration:none;font-size:13px}.foot{font-size:11px;color:#7899b2;margin-top:22px;line-height:1.6}@media(max-width:950px){.cards{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}@media(max-width:650px){header{height:auto;min-height:72px;padding:12px 16px}.layout{grid-template-columns:minmax(0,1fr);width:100%;min-width:0}.layout>*,.main,aside{min-width:0;max-width:100%}aside{border-right:0;border-bottom:1px solid #ffffff18;padding:8px 12px}.nav{display:flex;overflow-x:auto;overflow-y:hidden;gap:5px;max-width:100%;min-width:0;scrollbar-width:thin}.navtitle{display:none}.nav a{white-space:nowrap;padding:9px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card,.panel{min-width:0}.grid2{grid-template-columns:minmax(0,1fr)}.main{padding:20px 14px}.headright{display:none}} 
+
+.authbar{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0;align-items:center}
+.authbar input{min-width:0;flex:1;padding:12px;border-radius:9px;border:1px solid #55718a;background:#071a2c;color:#fff}
+.authbar button{padding:12px 16px;border:0;border-radius:9px;background:#1685bd;color:white;font-weight:700}
+.authnote{font-size:12px;color:#a9c5d9;line-height:1.5}
+#ownerGate{max-width:620px;margin:22px auto;padding:20px;border:1px solid #ffffff2a;border-radius:15px;background:#102b43}
+#ownerGate h2{margin-top:0}
+#ownerApp[hidden],#ownerGate[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -14,6 +22,18 @@
 <div class="layout">
 <aside><div class="navtitle">OPERATIONS</div><nav class="nav"><a class="active" href="#overview">Overview</a><a href="#captains">Captain approvals</a><a href="#bookings">Bookings & trips</a><a href="#parcels">Parcel orders</a><a href="#finance">Finance</a><a href="#safety">Safety & compliance</a><a href="#reports">Reports</a></nav></aside>
 <main class="main" id="overview">
+<section id="ownerGate">
+<h2>Owner sign-in</h2>
+<p class="muted">Sign in with the Supabase account that you added to the RYDO owner allowlist. This page will not accept passwords until the project configuration is supplied.</p>
+<div class="authbar"><input id="supabaseUrl" type="url" placeholder="Supabase Project URL" autocomplete="url"></div>
+<div class="authbar"><input id="supabaseKey" type="password" placeholder="Supabase publishable / anon key" autocomplete="off"></div>
+<div class="authbar"><input id="ownerEmail" type="email" placeholder="Owner email" autocomplete="username"></div>
+<div class="authbar"><input id="ownerPassword" type="password" placeholder="Password" autocomplete="current-password"></div>
+<div class="authbar"><button id="ownerSignIn" type="button">Sign in securely</button><button id="ownerSignOut" type="button" hidden>Sign out</button></div>
+<p class="authnote" id="authStatus">Setup required: enter the public Project URL and publishable/anon key from Supabase Project Settings → API. Never enter a service-role or secret key.</p>
+</section>
+<div id="ownerApp" hidden>
+
 <div class="eyebrow">PRIVATE OWNER WORKSPACE</div><div class="titleline"><div><h1>Operations overview</h1><div class="muted">One control centre for RYDO rides, parcel delivery and captain operations.</div></div></div>
 <div class="state"><b>Development preview — not live or secured.</b> No customer, captain, trip or payment data is connected. Do not enter passwords or personal information here. Live access must be protected by Supabase Auth, owner-only server authorization, MFA and database row-level security.</div>
 <section class="cards" aria-label="Operational counters">
@@ -31,5 +51,34 @@
 <section class="panel" id="reports"><h2>Reports & audit history</h2><div class="empty">Reports and immutable audit logs will be connected after server-side authorization is implemented.</div></section>
 </div>
 <div class="foot">Owner-only access is a launch requirement. This page is currently a public static preview; do not use it to manage real operations. The live console must not expose admin actions or data to unauthenticated visitors.</div>
+</div>
 </main></div>
+<script>
+/* Authentication UI only. Live data remains disabled until server-side owner authorization and RLS are verified. */
+(function(){
+ const $=id=>document.getElementById(id);
+ let client=null;
+ const status=(s)=>$('authStatus').textContent=s;
+ $('ownerSignIn').addEventListener('click',async()=>{
+   const url=$('supabaseUrl').value.trim(), key=$('supabaseKey').value.trim();
+   const email=$('ownerEmail').value.trim(), password=$('ownerPassword').value;
+   if(!url||!key||!email||!password){status('Enter all four fields. Use only the public publishable/anon key, never a secret key.');return;}
+   if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url)){status('Check the Supabase Project URL format.');return;}
+   $('ownerSignIn').disabled=true;status('Connecting to Supabase…');
+   try{
+     if(!window.supabase){await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.onload=resolve;s.onerror=reject;document.head.appendChild(s);});}
+     client=window.supabase.createClient(url,key);
+     const {data,error}=await client.auth.signInWithPassword({email,password});
+     if(error) throw error;
+     const {data:allowed,error:allowError}=await client.from('rydo_owner_allowlist').select('user_id').eq('user_id',data.user.id).maybeSingle();
+     if(allowError) throw new Error('Signed in, but owner allowlist verification failed. Check table access and RLS before enabling the console.');
+     if(!allowed) {await client.auth.signOut();throw new Error('This account is not on the RYDO owner allowlist.');}
+     $('ownerGate').hidden=true;$('ownerApp').hidden=false;
+     status('Owner identity verified. Live operational data is still disabled pending backend security review.');
+   }catch(e){status(e.message||'Sign-in failed.');}
+   finally{$('ownerSignIn').disabled=false;}
+ });
+ $('ownerSignOut').addEventListener('click',async()=>{if(client)await client.auth.signOut();$('ownerApp').hidden=true;$('ownerGate').hidden=false;status('Signed out.');});
+})();
+</script>
 </body></html>
