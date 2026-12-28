@@ -35,12 +35,12 @@
 <div id="ownerApp" hidden>
 
 <div class="eyebrow">PRIVATE OWNER WORKSPACE</div><div class="titleline"><div><h1>Operations overview</h1><div class="muted">One control centre for RYDO rides, parcel delivery and captain operations.</div></div></div>
-<div class="state"><b>Development preview — not live or secured.</b> No customer, captain, trip or payment data is connected. Do not enter passwords or personal information here. Live access must be protected by Supabase Auth, owner-only server authorization, MFA and database row-level security.</div>
+<div class="state" id="liveState"><b>Secure owner session.</b> Database access is limited by Supabase authentication and the RYDO owner allowlist. Counts below load from the database; operational actions remain disabled until their workflows are implemented.</div>
 <section class="cards" aria-label="Operational counters">
-<div class="card"><small>Ride bookings</small><strong>—</strong><p>Awaiting live data connection</p></div>
-<div class="card"><small>Parcel orders</small><strong>—</strong><p>Awaiting live data connection</p></div>
-<div class="card"><small>Captain applications</small><strong>—</strong><p>Awaiting live data connection</p></div>
-<div class="card"><small>Active trips</small><strong>—</strong><p>Awaiting live data connection</p></div>
+<div class="card"><small>Ride bookings</small><strong id="rideCount">—</strong><p>Database bookings</p></div>
+<div class="card"><small>Parcel orders</small><strong id="parcelCount">—</strong><p>Database parcel orders</p></div>
+<div class="card"><small>Captain applications</small><strong id="captainCount">—</strong><p>Database captain profiles</p></div>
+<div class="card"><small>Active trips</small><strong id="activeCount">—</strong><p>Active ride trips</p></div>
 </section>
 <div class="grid2">
 <section class="panel" id="bookings"><h2>Recent ride activity</h2><div class="empty">No live booking feed connected yet.<br>When the secure backend is enabled, verified bookings will appear here.</div></section>
@@ -54,7 +54,7 @@
 </div>
 </main></div>
 <script>
-/* Authentication UI only. Live data remains disabled until server-side owner authorization and RLS are verified. */
+/* Owner-only Supabase session and RLS-protected read-only dashboard. */
 (function(){
  const $=id=>document.getElementById(id);
  let client=null;
@@ -74,10 +74,25 @@
      if(allowError) throw new Error('Signed in, but server-side owner verification failed. Confirm the rydo_is_owner() SQL function and owner allowlist setup.');
      if(allowed!==true) {await client.auth.signOut();throw new Error('This account is not on the RYDO owner allowlist.');}
      $('ownerGate').hidden=true;$('ownerApp').hidden=false;$('ownerSignOut').hidden=false;
-     status('Owner identity verified by the database. Live operational data remains disabled until each data feed and its access policy are tested.');
+     status('Owner identity verified by the database. Loading RYDO operational counts…');\n     await loadOwnerCounts();
    }catch(e){status(e.message||'Sign-in failed.');}
    finally{$('ownerSignIn').disabled=false;}
  });
+ async function loadOwnerCounts(){
+   const specs=[
+     ['rideCount','rydo_bookings',null],
+     ['parcelCount','rydo_parcel_bookings',null],
+     ['captainCount','rydo_captains',null],
+     ['activeCount','rydo_bookings','status.in.(matched,captain_arriving,in_progress)']
+   ];
+   for(const [id,table,filter] of specs){
+     let q=client.from(table).select('id',{count:'exact',head:true});
+     if(filter) q=q.or('status.eq.matched,status.eq.captain_arriving,status.eq.in_progress');
+     const {count,error}=await q;
+     if(error){$(id).textContent='N/A';$('liveState').textContent='Owner verified. Some tables are missing or their RLS policies are not yet applied: '+table+'. Apply the RYDO migrations before enabling operations.';}
+     else $(id).textContent=String(count??0);
+   }
+ }
  $('ownerSignOut').addEventListener('click',async()=>{if(client)await client.auth.signOut();$('ownerApp').hidden=true;$('ownerGate').hidden=false;$('ownerSignOut').hidden=true;status('Signed out.');});
 })();
 </script>
