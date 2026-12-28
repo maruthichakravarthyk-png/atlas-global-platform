@@ -2,49 +2,174 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07142f"><meta name="description" content="RYDO by ATLAS 3.O — mobility, made simple.">
+<meta name="theme-color" content="#07142f">
+<meta name="description" content="RYDO by ATLAS 3.O — book a ride or apply to drive.">
 <title>RYDO | ATLAS 3.O</title>
 <style>
-:root{color-scheme:dark;--bg:#061127;--panel:#0d2042;--line:#244875;--cyan:#43e7ff;--gold:#ffd35c;--muted:#b6c9e8}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#153c70 0,#061127 55%);color:#f6f9ff;font:15px Inter,system-ui,Arial,sans-serif;min-height:100vh}a{color:inherit;text-decoration:none}
-header{padding:16px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #244875;background:#061127d9;position:sticky;top:0;z-index:4;backdrop-filter:blur(12px)}
-.brand{font-weight:950;font-size:24px;letter-spacing:2px;color:#fff}.brand span{color:var(--gold)}.brand small{display:block;font-size:9px;letter-spacing:3px;color:#9cb9df}
-header a.home{font-size:12px;color:#c5d7f3;border:1px solid var(--line);border-radius:30px;padding:9px 13px}
-main{max-width:1120px;margin:auto;padding:28px 18px 60px}.intro{text-align:center;margin:10px auto 28px}.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:3px;font-size:11px}.intro h1{font-size:clamp(36px,7vw,64px);margin:8px 0;background:linear-gradient(90deg,#fff,var(--cyan),var(--gold));color:transparent;background-clip:text}.intro p{color:var(--muted);margin:0}
-.layout{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}.panel{background:linear-gradient(145deg,#10284d,#091832);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 18px 50px #0005}.panel h2{font-size:19px;margin:0 0 16px}.roles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}.role{border:1px solid var(--line);border-radius:13px;padding:13px;background:#0a1933;color:#dceaff;text-align:center;cursor:pointer}.role.active{border-color:var(--cyan);box-shadow:0 0 18px #43e7ff33;color:white;background:#12365a}.field{display:block;margin:13px 0}.field span{display:block;font-size:12px;color:#c1d5f1;margin-bottom:7px}.field input,.field select{width:100%;padding:14px;border-radius:12px;border:1px solid #34577f;background:#06142b;color:white;outline:none}.field input:focus,.field select:focus{border-color:var(--cyan)}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.primary{width:100%;padding:15px;border:0;border-radius:13px;background:linear-gradient(90deg,#00a8cf,#08b87c);color:#04142a;font-weight:900;cursor:pointer;margin-top:8px}.primary:hover{filter:brightness(1.1)}.map{min-height:260px;border-radius:16px;background:radial-gradient(circle at 55% 45%,#1a4971,#0a1d39 68%);border:1px solid #31577e;position:relative;overflow:hidden;display:grid;place-items:center;text-align:center;padding:20px}.map:before{content:"";position:absolute;width:130%;height:1px;background:#4b80a455;transform:rotate(-28deg);box-shadow:0 45px #4b80a433,0 -45px #4b80a433}.map:after{content:"";position:absolute;width:1px;height:150%;background:#4b80a433;transform:rotate(38deg);box-shadow:45px 0 #4b80a433,-45px 0 #4b80a433}.pin{font-size:40px;position:relative;z-index:1;filter:drop-shadow(0 0 12px #43e7ff)}.map p{position:relative;z-index:1;color:#d5e9ff;font-size:13px}.estimate{display:flex;justify-content:space-between;align-items:center;margin:16px 0;padding:14px;border-radius:13px;background:#07162d;border:1px solid #25486e}.estimate strong{font-size:22px;color:var(--gold)}.notice{font-size:11px;line-height:1.5;color:#a9bfdc;margin-top:14px}.status{display:none;margin-top:14px;padding:13px;border-radius:12px;background:#092d36;border:1px solid #1b8b89;color:#bffff4;font-size:13px;line-height:1.5}
+:root{color-scheme:dark;--bg:#061127;--panel:#0d2042;--line:#244875;--cyan:#43e7ff;--gold:#ffd35c;--muted:#b6c9e8;--green:#39e5a1;--red:#ff7d87}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#153c70 0,#061127 55%);color:#f6f9ff;font:15px Inter,system-ui,Arial,sans-serif;min-height:100vh}a{color:inherit;text-decoration:none}button,input,select{font:inherit}
+header{padding:15px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);background:#061127e8;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.brand{font-weight:950;font-size:24px;letter-spacing:2px}.brand span{color:var(--gold)}.brand small{display:block;font-size:9px;letter-spacing:3px;color:#9cb9df}
+.home,.ghost{font-size:12px;color:#c5d7f3;border:1px solid var(--line);border-radius:30px;padding:9px 13px;background:transparent}
+main{max-width:1120px;margin:auto;padding:25px 18px 60px}.intro{text-align:center;margin:8px auto 25px}.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:3px;font-size:11px}.intro h1{font-size:clamp(36px,7vw,64px);margin:8px 0;background:linear-gradient(90deg,#fff,var(--cyan),var(--gold));color:transparent;background-clip:text}.intro p{color:var(--muted);margin:0}
+.layout{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}.panel{background:linear-gradient(145deg,#10284d,#091832);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 18px 50px #0005}.panel h2{font-size:19px;margin:0 0 16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.tab{border:1px solid var(--line);border-radius:13px;padding:12px 14px;background:#0a1933;color:#dceaff;cursor:pointer;flex:1}.tab.active{border-color:var(--cyan);box-shadow:0 0 18px #43e7ff33;color:white;background:#12365a}
+.field{display:block;margin:13px 0}.field span{display:block;font-size:12px;color:#c1d5f1;margin-bottom:7px}.field input,.field select{width:100%;padding:14px;border-radius:12px;border:1px solid #34577f;background:#06142b;color:white;outline:none}.field input:focus,.field select:focus{border-color:var(--cyan)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.primary{width:100%;padding:15px;border:0;border-radius:13px;background:linear-gradient(90deg,#00a8cf,#08b87c);color:#04142a;font-weight:900;cursor:pointer;margin-top:8px}.primary:disabled{opacity:.55;cursor:wait}
+.secondary{padding:11px 14px;border:1px solid var(--line);border-radius:11px;background:#0a1933;color:#eaf4ff;cursor:pointer}
+.estimate{display:flex;justify-content:space-between;align-items:center;margin:16px 0;padding:14px;border-radius:13px;background:#07162d;border:1px solid #25486e}.estimate strong{font-size:22px;color:var(--gold)}
+.notice{font-size:11px;line-height:1.55;color:#a9bfdc;margin-top:14px}.status{display:none;margin-top:14px;padding:13px;border-radius:12px;background:#092d36;border:1px solid #1b8b89;color:#bffff4;font-size:13px;line-height:1.5;overflow-wrap:anywhere}.status.error{background:#35151d;border-color:#9a3e50;color:#ffd5db}
+.map{min-height:220px;border-radius:16px;background:radial-gradient(circle at 55% 45%,#1a4971,#0a1d39 68%);border:1px solid #31577e;display:grid;place-items:center;text-align:center;padding:20px}.pin{font-size:40px;filter:drop-shadow(0 0 12px var(--cyan))}.map p{color:#d5e9ff;font-size:13px}
+.hidden{display:none!important}.authbox{border:1px solid #34577f;background:#07162d;border-radius:14px;padding:14px;margin:12px 0}.authbox p{font-size:12px;color:var(--muted);line-height:1.5}.userline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:#cce3ff;font-size:12px}
+.records{display:grid;gap:10px}.record{padding:13px;border:1px solid #294b70;border-radius:13px;background:#081a35;font-size:13px;line-height:1.55}.record strong{color:var(--gold)}.record select{padding:8px;background:#06142b;color:#fff;border:1px solid #34577f;border-radius:8px}
 footer{text-align:center;padding:22px;color:#8fa9ce;font-size:11px;border-top:1px solid #1d385c}
-@media(max-width:760px){.layout{grid-template-columns:1fr}.panel{padding:17px}.map{min-height:190px}}
-</style></head>
+@media(max-width:760px){.layout{grid-template-columns:1fr}.panel{padding:17px}.map{min-height:175px}}@media(max-width:420px){.row{grid-template-columns:1fr}.brand{font-size:21px}}
+</style>
+</head>
 <body>
 <header><a class="brand" href="../index.html">RYDO<span>.</span><small>BY ATLAS 3.O</small></a><a class="home" href="../index.html">← ATLAS 3.O HOME</a></header>
 <main>
-<section class="intro"><div class="eyebrow">MOVE WITH CONFIDENCE</div><h1>Your city. Your ride.</h1><p>A new mobility experience from ATLAS 3.O.</p></section>
+<section class="intro"><div class="eyebrow">MOVE WITH CONFIDENCE</div><h1>Your city. Your ride.</h1><p>Book a ride or become a RYDO captain.</p></section>
 <div class="layout">
-<section class="panel"><h2>How would you like to use RYDO?</h2>
-<div class="roles"><button class="role active" data-role="rider" type="button">🚕 Book a ride</button><button class="role" data-role="driver" type="button">🛞 Drive with RYDO</button></div>
+<section class="panel">
+<h2>RYDO account</h2>
+<div class="authbox">
+<div id="signedOut">
+<p>Sign in with your email. RYDO will send a one-time verification code. No password is required.</p>
+<label class="field"><span>Email address</span><input id="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+<div id="otpWrap" class="hidden"><label class="field"><span>6-digit verification code</span><input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Enter code"></label></div>
+<button class="primary" id="authButton" type="button">Send sign-in code</button>
+</div>
+<div id="signedIn" class="hidden"><div class="userline"><span id="userEmail"></span><button class="secondary" id="signOut" type="button">Sign out</button></div><p>Your account is signed in. Choose a service below.</p></div>
+<div class="status" id="authStatus" role="status"></div>
+</div>
+<div class="tabs"><button class="tab active" data-view="ride" type="button">🚕 Book a ride</button><button class="tab" data-view="captain" type="button">🛞 Drive with RYDO</button><button class="tab" data-view="myrides" type="button">📋 My requests</button></div>
+<section id="rideView">
 <form id="rideForm">
-<label class="field"><span>Pickup location</span><input id="pickup" required placeholder="Enter pickup area"></label>
-<label class="field"><span>Drop location</span><input id="drop" required placeholder="Where are you going?"></label>
-<div class="row"><label class="field"><span>Ride category</span><select id="category"><option value="bike">Bike</option><option value="auto">Auto</option><option value="mini">Mini car</option><option value="sedan">Sedan</option></select></label><label class="field"><span>Passengers</span><select id="passengers"><option>1</option><option>2</option><option>3</option><option>4</option></select></label></div>
-<div class="estimate"><div><small style="color:#a9bfdc">Indicative starting fare</small><div id="fareLabel">Bike · estimate only</div></div><strong id="fare">₹39</strong></div>
-<button class="primary" id="action" type="submit">Continue to ride request</button>
-<div class="status" id="status" role="status"></div>
+<label class="field"><span>Pickup location</span><input id="pickup" required maxlength="250" placeholder="Enter pickup area"></label>
+<label class="field"><span>Drop location</span><input id="drop" required maxlength="250" placeholder="Where are you going?"></label>
+<div class="row"><label class="field"><span>Ride category</span><select id="category"><option value="bike">Bike</option><option value="scooter">Scooter</option><option value="auto">Auto</option><option value="cab_non_ac">Cab non-AC</option><option value="cab_ac">Cab AC</option></select></label><label class="field"><span>Passengers</span><select id="passengers"><option>1</option><option>2</option><option>3</option><option>4</option></select></label></div>
+<div class="estimate"><div><small style="color:#a9bfdc">Indicative starting fare</small><div id="fareLabel">Bike · not a quote</div></div><strong id="fare">₹39</strong></div>
+<button class="primary" id="rideButton" type="submit">Submit ride request</button>
 </form>
-<p class="notice">Prototype preview: fare is illustrative, not a live quote. Ride requests, driver matching, GPS tracking and payments will activate after the secure backend and local operating arrangements are connected.</p>
+<p class="notice">A request is not a confirmed booking. A captain must be approved and assigned before a trip can proceed. Fare shown is illustrative and is not charged.</p>
 </section>
-<aside class="panel"><h2>RYDO city experience</h2><div class="map"><div><div class="pin">📍</div><p>Pickup and destination preview<br>Live map integration comes next</p></div></div>
-<div class="estimate"><span>Service vision</span><b>Safe · Simple · Reliable</b></div>
-<p class="notice">RYDO will be designed for riders and independent driver-partners, with transparent trip details, support and safety features.</p>
-</aside></div>
+<section id="captainView" class="hidden">
+<form id="captainForm">
+<label class="field"><span>Full name</span><input id="captainName" required maxlength="100" placeholder="Your full name"></label>
+<label class="field"><span>Phone number</span><input id="captainPhone" required inputmode="tel" maxlength="20" placeholder="+91 mobile number"></label>
+<label class="field"><span>City</span><input id="captainCity" required maxlength="100" value="Hyderabad"></label>
+<label class="field"><span>Vehicle category</span><select id="captainVehicle"><option value="bike">Bike</option><option value="auto">Auto</option><option value="cab">Cab</option></select></label>
+<button class="primary" type="submit" id="captainButton">Submit captain application</button>
+</form>
+<p class="notice">Applications start as pending. Only the RYDO owner can approve or reject a captain. Submitting an application does not authorize passenger trips.</p>
+</section>
+<section id="myridesView" class="hidden"><div class="records" id="myRecords"><p class="notice">Sign in to see your ride requests.</p></div><button class="secondary" id="refreshRides" type="button">Refresh requests</button></section>
+<div class="status" id="appStatus" role="status"></div>
+</section>
+<aside class="panel"><h2>RYDO city experience</h2><div class="map"><div><div class="pin">📍</div><p>Hyderabad and beyond<br>Live GPS and route maps will connect after map-provider setup.</p></div></div>
+<div class="estimate"><span>Our promise</span><b>Safe · Simple · Reliable</b></div>
+<h2 style="margin-top:20px">Secure connection</h2>
+<p class="notice">This app uses Supabase authentication and row-level database permissions. Only the public publishable key belongs in this browser app. Never enter a secret or service-role key.</p>
+</aside>
+</div>
 </main>
-<footer>© ATLAS 3.O · RYDO mobility prototype · Built for the ATLAS 3.O ecosystem</footer>
+<footer>© ATLAS 3.O · RYDO · Mobility platform</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const rates={bike:39,auto:59,mini:99,sedan:149};
-const category=document.getElementById('category'),fare=document.getElementById('fare'),fareLabel=document.getElementById('fareLabel'),action=document.getElementById('action'),status=document.getElementById('status');
-let role='rider';
-function updateFare(){fare.textContent='₹'+rates[category.value];fareLabel.textContent=category.options[category.selectedIndex].text+' · indicative base fare'}
-category.addEventListener('change',updateFare);
-document.querySelectorAll('.role').forEach(btn=>btn.addEventListener('click',()=>{role=btn.dataset.role;document.querySelectorAll('.role').forEach(b=>b.classList.toggle('active',b===btn));action.textContent=role==='rider'?'Continue to ride request':'Register interest as a driver';status.style.display='none'}));
-document.getElementById('rideForm').addEventListener('submit',e=>{e.preventDefault();const pickup=document.getElementById('pickup').value.trim(),drop=document.getElementById('drop').value.trim();status.style.display='block';status.textContent=role==='rider'?'Your RYDO ride details are ready for the next stage. Live booking is not enabled in this prototype yet. Pickup: '+pickup+'. Destination: '+drop+'.':'Thank you for your interest in driving with RYDO. Driver onboarding will open when the verified partner system is ready.';});
-updateFare();
-</script></body></html>
+(() => {
+  const PROJECT_URL = "https://hxfcxanvodetujtheqxj.supabase.co";
+  const KEY_STORAGE = "rydo_supabase_publishable_key";
+  const rates = {bike:39,scooter:39,auto:59,cab_non_ac:149,cab_ac:179};
+  const $ = id => document.getElementById(id);
+  let client = null, currentUser = null, otpSent = false;
+  const appStatus = $("appStatus"), authStatus = $("authStatus");
+  function message(el, text, error=false){el.textContent=text;el.classList.toggle("error",error);el.style.display="block";}
+  function clearMessage(el){el.style.display="none";el.textContent="";el.classList.remove("error");}
+  function showAuthState(user){
+    currentUser=user||null;
+    $("signedOut").classList.toggle("hidden",!!user);
+    $("signedIn").classList.toggle("hidden",!user);
+    if(user){$("userEmail").textContent=user.email||"Signed in";loadMyRides();}
+  }
+  function getClient(){
+    if(client)return client;
+    if(!window.supabase?.createClient)throw new Error("Supabase client library did not load. Check your internet connection and reload.");
+    let key=localStorage.getItem(KEY_STORAGE);
+    if(!key){
+      key=prompt("Paste your Supabase Publishable Key (sb_publishable_…). Never paste a secret/service-role key.");
+      if(!key)throw new Error("Publishable key is required to connect RYDO.");
+      if(!key.startsWith("sb_publishable_"))throw new Error("This does not look like a Supabase publishable key. Do not use a secret/service-role key.");
+      localStorage.setItem(KEY_STORAGE,key.trim());
+    }
+    client=window.supabase.createClient(PROJECT_URL,key.trim());
+    return client;
+  }
+  async function syncSession(){
+    try{const c=getClient();const {data,error}=await c.auth.getSession();if(error)throw error;showAuthState(data.session?.user||null);}
+    catch(e){message(authStatus,e.message||String(e),true);}
+  }
+  $("authButton").addEventListener("click",async()=>{
+    clearMessage(authStatus);
+    try{
+      const c=getClient(),email=$("email").value.trim();
+      if(!email)throw new Error("Enter your email address first.");
+      if(!otpSent){
+        const {error}=await c.auth.signInWithOtp({email,options:{shouldCreateUser:true}});
+        if(error)throw error;
+        otpSent=true;$("otpWrap").classList.remove("hidden");$("authButton").textContent="Verify code and sign in";
+        message(authStatus,"A verification code has been sent if this email can receive sign-in messages. Check your inbox and spam folder.");
+      }else{
+        const token=$("otp").value.trim();
+        if(!/^\d{6}$/.test(token))throw new Error("Enter the 6-digit code from your email.");
+        const {data,error}=await c.auth.verifyOtp({email,token,type:"email"});
+        if(error)throw error;
+        showAuthState(data.user);message(authStatus,"Signed in successfully.");
+      }
+    }catch(e){message(authStatus,e.message||String(e),true);}
+  });
+  $("signOut").addEventListener("click",async()=>{try{const {error}=await getClient().auth.signOut();if(error)throw error;showAuthState(null);message(authStatus,"You are signed out.");}catch(e){message(authStatus,e.message,true);}});
+  document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{
+    document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b===btn));
+    ["ride","captain","myrides"].forEach(v=>$(v+"View").classList.toggle("hidden",btn.dataset.view!==v));
+    clearMessage(appStatus);if(btn.dataset.view==="myrides")loadMyRides();
+  }));
+  function updateFare(){const v=$("category").value;$("fare").textContent="₹"+rates[v];$("fareLabel").textContent=$("category").selectedOptions[0].text+" · indicative only";}
+  $("category").addEventListener("change",updateFare);
+  $("rideForm").addEventListener("submit",async e=>{
+    e.preventDefault();clearMessage(appStatus);$("rideButton").disabled=true;
+    try{
+      const c=getClient();const {data:{user},error:sessionError}=await c.auth.getUser();if(sessionError)throw sessionError;if(!user)throw new Error("Please sign in before requesting a ride.");
+      const payload={customer_id:user.id,vehicle_category:$("category").value,pickup_address:$("pickup").value.trim(),destination_address:$("drop").value.trim(),status:"requested"};
+      const {data,error}=await c.from("rydo_rides").insert(payload).select("id,status,created_at").single();if(error)throw error;
+      message(appStatus,"Ride request saved. Reference: "+data.id+". Status: "+data.status+". This is a request, not a confirmed ride; captain assignment is still required.");
+      $("rideForm").reset();updateFare();loadMyRides();
+    }catch(e){message(appStatus,e.message||String(e),true);}
+    finally{$("rideButton").disabled=false;}
+  });
+  $("captainForm").addEventListener("submit",async e=>{
+    e.preventDefault();clearMessage(appStatus);$("captainButton").disabled=true;
+    try{
+      const c=getClient();const {data:{user},error:sessionError}=await c.auth.getUser();if(sessionError)throw sessionError;if(!user)throw new Error("Please sign in before applying.");
+      const {data,error}=await c.from("rydo_captains").insert({user_id:user.id,city:$("captainCity").value.trim(),vehicle_category:$("captainVehicle").value,status:"pending",verification_notes:$("captainName").value.trim()+" | "+$("captainPhone").value.trim()}).select("id,status").single();
+      if(error)throw error;message(appStatus,"Captain application submitted. Reference: "+data.id+". Status: pending owner review.");
+    }catch(e){message(appStatus,e.message||String(e),true);}
+    finally{$("captainButton").disabled=false;}
+  });
+  async function loadMyRides(){
+    if(!currentUser)return;
+    try{
+      const {data,error}=await getClient().from("rydo_rides").select("id,vehicle_category,pickup_address,destination_address,status,created_at").eq("customer_id",currentUser.id).order("created_at",{ascending:false}).limit(20);
+      if(error)throw error;
+      $("myRecords").innerHTML="";
+      if(!data?.length){$("myRecords").textContent="No ride requests yet.";return;}
+      data.forEach(r=>{const el=document.createElement("div");el.className="record";el.innerHTML="<strong>"+escapeHtml(r.status.toUpperCase())+"</strong><br>"+escapeHtml(r.vehicle_category)+" · "+escapeHtml(r.pickup_address)+" → "+escapeHtml(r.destination_address)+"<br><small>"+new Date(r.created_at).toLocaleString()+"</small><br><small>Reference: "+escapeHtml(r.id)+"</small>";$("myRecords").appendChild(el);});
+    }catch(e){$("myRecords").textContent=e.message||String(e);}
+  }
+  function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+  $("refreshRides").addEventListener("click",loadMyRides);
+  updateFare();
+  syncSession();
+})();
+</script>
+</body></html>
