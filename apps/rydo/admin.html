@@ -70,15 +70,15 @@
      client=window.supabase.createClient(url,key);
      const {data,error}=await client.auth.signInWithPassword({email,password});
      if(error) throw error;
-     const {data:allowed,error:allowError}=await client.from('rydo_owner_allowlist').select('user_id').eq('user_id',data.user.id).maybeSingle();
-     if(allowError) throw new Error('Signed in, but owner allowlist verification failed. Check table access and RLS before enabling the console.');
-     if(!allowed) {await client.auth.signOut();throw new Error('This account is not on the RYDO owner allowlist.');}
-     $('ownerGate').hidden=true;$('ownerApp').hidden=false;
-     status('Owner identity verified. Live operational data is still disabled pending backend security review.');
+     const {data:allowed,error:allowError}=await client.rpc('rydo_is_owner');
+     if(allowError) throw new Error('Signed in, but server-side owner verification failed. Confirm the rydo_is_owner() SQL function and owner allowlist setup.');
+     if(allowed!==true) {await client.auth.signOut();throw new Error('This account is not on the RYDO owner allowlist.');}
+     $('ownerGate').hidden=true;$('ownerApp').hidden=false;$('ownerSignOut').hidden=false;
+     status('Owner identity verified by the database. Live operational data remains disabled until each data feed and its access policy are tested.');
    }catch(e){status(e.message||'Sign-in failed.');}
    finally{$('ownerSignIn').disabled=false;}
  });
- $('ownerSignOut').addEventListener('click',async()=>{if(client)await client.auth.signOut();$('ownerApp').hidden=true;$('ownerGate').hidden=false;status('Signed out.');});
+ $('ownerSignOut').addEventListener('click',async()=>{if(client)await client.auth.signOut();$('ownerApp').hidden=true;$('ownerGate').hidden=false;$('ownerSignOut').hidden=true;status('Signed out.');});
 })();
 </script>
 </body></html>
