@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071426">
+  <meta name="description" content="RYDO by ATLAS 3.O — book bike, auto and cab rides.">
+  <title>RYDO — Move your way</title>
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;color:#f7fbff;background:#071426;font-synthesis:none}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 80% 10%,#123b62 0,transparent 34%),linear-gradient(145deg,#071426,#0a2038 65%,#06111f)}
+    header{display:flex;align-items:center;justify-content:space-between;padding:20px clamp(18px,5vw,64px);border-bottom:1px solid #ffffff18}
+    .brand{font-size:1.7rem;font-weight:900;letter-spacing:.08em;color:#fff}.brand span{color:#41c7ff}
+    .tag{font-size:.75rem;color:#a9c4d9;letter-spacing:.12em}
+    main{width:min(1120px,92vw);margin:56px auto;display:grid;grid-template-columns:1.1fr .9fr;gap:42px;align-items:center}
+    h1{font-size:clamp(2.6rem,6vw,5.4rem);line-height:.98;margin:14px 0 20px;letter-spacing:-.055em}
+    h1 em{font-style:normal;color:#49c9ff}.lead{font-size:1.1rem;line-height:1.65;color:#b7cbdc;max-width:540px}
+    .panel{background:#102b45;border:1px solid #ffffff20;border-radius:24px;padding:26px;box-shadow:0 24px 80px #0006}
+    .panel h2{margin:0 0 18px;font-size:1.25rem}
+    .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+    .mode{border:1px solid #ffffff26;border-radius:14px;padding:15px 8px;text-align:center;color:#dceeff;background:#0a2036;font-weight:700}
+    .mode b{display:block;font-size:1.5rem;margin-bottom:6px}
+    label{display:block;color:#b8cee0;font-size:.85rem;margin:14px 0 7px}
+    input{width:100%;padding:15px;border-radius:12px;border:1px solid #ffffff24;background:#071a2d;color:white;font:inherit;outline:none}
+    input:focus{border-color:#49c9ff}
+    button{width:100%;margin-top:18px;border:0;border-radius:13px;padding:16px;background:linear-gradient(90deg,#16a9e8,#3677ff);color:white;font-size:1rem;font-weight:800;cursor:pointer}
+    .note{font-size:.78rem;color:#8faec5;line-height:1.5;margin-top:14px}
+    .status{display:none;margin-top:14px;color:#bcecff;font-size:.9rem}
+    footer{text-align:center;padding:24px;color:#7896ad;font-size:.8rem}
+    @media(max-width:760px){main{grid-template-columns:1fr;margin:36px auto;gap:28px}.panel{padding:20px}header{padding:16px 5vw}.tag{font-size:.65rem}}
+  </style>
+</head>
+<body>
+  <header><div class="brand">RY<span>DO</span></div><div class="tag">AN ATLAS 3.O MOBILITY APP</div></header>
+  <main>
+    <section>
+      <div class="tag">YOUR CITY. YOUR RIDE. YOUR WAY.</div>
+      <h1>Move with <em>freedom.</em></h1>
+      <p class="lead">A new mobility experience for bike rides, autos and cabs. RYDO is being built to connect riders and drivers through one simple platform.</p>
+    </section>
+    <section class="panel" aria-label="Ride booking preview">
+      <h2>Where would you like to go?</h2>
+      <div class="modes" role="group" aria-label="Ride type">
+        <div class="mode"><b>🏍️</b>Bike</div><div class="mode"><b>🛺</b>Auto</div><div class="mode"><b>🚘</b>Cab</div>
+      </div>
+      <form id="ride-form">
+        <label for="pickup">Pickup location</label><input id="pickup" name="pickup" placeholder="Enter pickup point" required>
+        <label for="drop">Destination</label><input id="drop" name="drop" placeholder="Where to?" required>
+        <button type="submit">Explore RYDO</button>
+      </form>
+      <p class="note">Preview build only. Live driver matching, fare estimates, payments and ride tracking will be connected in later development stages.</p>
+      <p class="status" id="status" role="status"></p>
+    </section>
+  </main>
+  <footer>© 2026 RYDO · ATLAS 3.O · Independent mobility platform</footer>
+  <script>
+    document.getElementById('ride-form').addEventListener('submit',function(event){
+      event.preventDefault();
+      const pickup=document.getElementById('pickup').value.trim();
+      const drop=document.getElementById('drop').value.trim();
+      const status=document.getElementById('status');
+      status.textContent='Thanks. RYDO ride booking is a preview at this stage; live booking is not yet enabled.';
+      status.style.display='block';
+    });
+  </script>
+</body>
+</html>
