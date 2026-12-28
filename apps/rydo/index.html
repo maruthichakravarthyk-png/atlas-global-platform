@@ -18,7 +18,7 @@
     .panel{background:#102b45;border:1px solid #ffffff20;border-radius:24px;padding:26px;box-shadow:0 24px 80px #0006}
     .panel h2{margin:0 0 18px;font-size:1.25rem}
     .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
-    .mode{border:1px solid #ffffff26;border-radius:14px;padding:15px 8px;text-align:center;color:#dceeff;background:#0a2036;font-weight:700}
+    .mode{border:1px solid #ffffff26;border-radius:14px;padding:15px 8px;text-align:center;color:#dceeff;background:#0a2036;font-weight:700;cursor:pointer;font:inherit}.mode[aria-pressed="true"]{border-color:#49c9ff;background:#123d5b;box-shadow:0 0 0 2px #49c9ff33}
     .mode b{display:block;font-size:1.5rem;margin-bottom:6px}
     label{display:block;color:#b8cee0;font-size:.85rem;margin:14px 0 7px}
     input{width:100%;padding:15px;border-radius:12px;border:1px solid #ffffff24;background:#071a2d;color:white;font:inherit;outline:none}
@@ -31,7 +31,7 @@
   </style>
 </head>
 <body>
-  <header><div class="brand">RY<span>DO</span></div><div class="tag">AN ATLAS 3.O MOBILITY APP</div></header>
+  <header><div class="brand">RY<span>DO</span></div><nav class="tag" aria-label="RYDO portals"><a href="./captain.html">CAPTAIN</a> · <a href="./admin.html">OWNER</a> · ATLAS 3.O GLOBAL</nav></header>
   <main>
     <section>
       <div class="tag">YOUR CITY. YOUR RIDE. YOUR WAY.</div>
@@ -41,9 +41,9 @@
     <section class="panel" aria-label="Ride booking preview">
       <h2>Where would you like to go?</h2>
       <div class="modes" role="group" aria-label="Ride type">
-        <div class="mode"><b>🏍️</b>Bike</div><div class="mode"><b>🛺</b>Auto</div><div class="mode"><b>🚘</b>Cab</div>
+        <button class="mode" type="button" data-vehicle="Bike" aria-pressed="true"><b>🏍️</b>Bike</button><button class="mode" type="button" data-vehicle="Auto" aria-pressed="false"><b>🛺</b>Auto</button><button class="mode" type="button" data-vehicle="Cab" aria-pressed="false"><b>🚘</b>Cab</button>
       </div>
-      <form id="ride-form">
+      <form id="ride-form"><input type="hidden" id="vehicle" value="Bike">
         <label for="pickup">Pickup location</label><input id="pickup" name="pickup" placeholder="Enter pickup point" required>
         <label for="drop">Destination</label><input id="drop" name="drop" placeholder="Where to?" required>
         <button type="submit">Explore RYDO</button>
@@ -59,9 +59,9 @@
       const pickup=document.getElementById('pickup').value.trim();
       const drop=document.getElementById('drop').value.trim();
       const status=document.getElementById('status');
-      status.textContent='Thanks. RYDO ride booking is a preview at this stage; live booking is not yet enabled.';
+      status.textContent='Selected: '+vehicle+'. Route: '+pickup+' → '+drop+'. This is a preview only; no ride request has been sent.';
       status.style.display='block';
     });
-  </script>
+    document.querySelectorAll('[data-vehicle]').forEach(function(button){button.addEventListener('click',function(){document.querySelectorAll('[data-vehicle]').forEach(function(item){item.setAttribute('aria-pressed','false')});button.setAttribute('aria-pressed','true');document.getElementById('vehicle').value=button.dataset.vehicle;});});\n  </script>
 </body>
 </html>
