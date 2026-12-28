@@ -1,67 +1,61 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#071426">
-  <meta name="description" content="RYDO by ATLAS 3.O — book bike, auto and cab rides.">
-  <title>RYDO — Move your way</title>
-  <style>
-    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;color:#f7fbff;background:#071426;font-synthesis:none}
-    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 80% 10%,#123b62 0,transparent 34%),linear-gradient(145deg,#071426,#0a2038 65%,#06111f)}
-    header{display:flex;align-items:center;justify-content:space-between;padding:20px clamp(18px,5vw,64px);border-bottom:1px solid #ffffff18}
-    .brand{font-size:1.7rem;font-weight:900;letter-spacing:.08em;color:#fff}.brand span{color:#41c7ff}
-    .tag{font-size:.75rem;color:#a9c4d9;letter-spacing:.12em}
-    main{width:min(1120px,92vw);margin:56px auto;display:grid;grid-template-columns:1.1fr .9fr;gap:42px;align-items:center}
-    h1{font-size:clamp(2.6rem,6vw,5.4rem);line-height:.98;margin:14px 0 20px;letter-spacing:-.055em}
-    h1 em{font-style:normal;color:#49c9ff}.lead{font-size:1.1rem;line-height:1.65;color:#b7cbdc;max-width:540px}
-    .panel{background:#102b45;border:1px solid #ffffff20;border-radius:24px;padding:26px;box-shadow:0 24px 80px #0006}
-    .panel h2{margin:0 0 18px;font-size:1.25rem}
-    .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
-    .mode{border:1px solid #ffffff26;border-radius:14px;padding:15px 8px;text-align:center;color:#dceeff;background:#0a2036;font-weight:700;cursor:pointer;font:inherit}.mode[aria-pressed="true"]{border-color:#49c9ff;background:#123d5b;box-shadow:0 0 0 2px #49c9ff33}
-    .mode b{display:block;font-size:1.5rem;margin-bottom:6px}
-    label{display:block;color:#b8cee0;font-size:.85rem;margin:14px 0 7px}
-    input{width:100%;padding:15px;border-radius:12px;border:1px solid #ffffff24;background:#071a2d;color:white;font:inherit;outline:none}
-    input:focus{border-color:#49c9ff}
-    button{width:100%;margin-top:18px;border:0;border-radius:13px;padding:16px;background:linear-gradient(90deg,#16a9e8,#3677ff);color:white;font-size:1rem;font-weight:800;cursor:pointer}
-    .note{font-size:.78rem;color:#8faec5;line-height:1.5;margin-top:14px}
-    .status{display:none;margin-top:14px;color:#bcecff;font-size:.9rem}
-    footer{text-align:center;padding:24px;color:#7896ad;font-size:.8rem}
-    @media(max-width:760px){main{grid-template-columns:1fr;margin:36px auto;gap:28px}.panel{padding:20px}header{padding:16px 5vw}.tag{font-size:.65rem}}
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426"><meta name="description" content="RYDO by ATLAS 3.O GLOBAL — rides and parcel delivery.">
+<title>RYDO | Move. Send. Arrive.</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,system-ui,Arial,sans-serif;background:#061426;color:#f4f9ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#17466d 0,transparent 38%),linear-gradient(150deg,#061426,#0b2741 65%,#061426);min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px clamp(16px,5vw,60px);border-bottom:1px solid #ffffff20;position:sticky;top:0;background:#07182beF;backdrop-filter:blur(12px);z-index:3}
+.logo{font-weight:950;font-size:1.7rem;letter-spacing:.08em}.logo span,.blue{color:#42c9ff}.sub{font-size:.68rem;letter-spacing:.16em;color:#9dbbd1}
+nav a{color:#bfe5ff;text-decoration:none;margin-left:15px;font-size:.85rem}
+main{width:min(1180px,92vw);margin:48px auto;display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:start}
+h1{font-size:clamp(2.8rem,6vw,5.6rem);line-height:.96;letter-spacing:-.06em;margin:16px 0}
+.lead{color:#b8cee0;font-size:1.08rem;line-height:1.7;max-width:580px}
+.pills{display:flex;flex-wrap:wrap;gap:9px;margin:24px 0}.pill{border:1px solid #ffffff25;border-radius:999px;padding:8px 12px;color:#c9e7fb;font-size:.82rem;background:#ffffff08}
+.panel{background:linear-gradient(145deg,#12334f,#0c233a);border:1px solid #ffffff24;border-radius:25px;padding:24px;box-shadow:0 25px 80px #0007}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:20px}.tab{padding:13px;border-radius:13px;border:1px solid #ffffff25;background:#081d31;color:#d7eaff;font-weight:800;font-size:1rem}.tab[aria-pressed=true]{background:#104565;border-color:#48caff;box-shadow:0 0 0 2px #48caff25}
+h2{font-size:1.25rem;margin:0 0 17px}.types{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 20px}
+.type{border:1px solid #ffffff26;border-radius:13px;background:#081d31;color:#e6f4ff;padding:12px 6px;font:inherit;cursor:pointer;font-size:.88rem}.type[aria-pressed=true]{border-color:#49caff;background:#104361}.type b{display:block;font-size:1.35rem;margin-bottom:5px}
+label{display:block;color:#bcd2e4;font-size:.86rem;margin:13px 0 6px}input,select,textarea{width:100%;border:1px solid #ffffff2b;border-radius:12px;background:#071a2c;color:#f7fbff;padding:14px;font:inherit}input:focus,select:focus,textarea:focus{outline:2px solid #42c9ff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.primary{width:100%;border:0;border-radius:13px;padding:16px;margin-top:18px;background:linear-gradient(90deg,#12afe8,#3d70ff);color:white;font-size:1rem;font-weight:900}
+.muted{font-size:.77rem;line-height:1.5;color:#90abc0}.notice{display:none;margin-top:14px;padding:12px;border-radius:10px;background:#123d56;color:#d8f4ff;font-size:.88rem}
+.hidden{display:none!important}footer{text-align:center;color:#829db2;font-size:.78rem;padding:25px}
+@media(max-width:780px){main{grid-template-columns:1fr;margin:30px auto;gap:25px}header{padding:15px 4vw}nav a{margin-left:8px;font-size:.76rem}.panel{padding:19px}}
+</style>
 </head>
 <body>
-  <header><div class="brand">RY<span>DO</span></div><nav class="tag" aria-label="RYDO portals"><a href="./captain.html">CAPTAIN</a> · <a href="./admin.html">OWNER</a> · ATLAS 3.O GLOBAL</nav></header>
-  <main>
-    <section>
-      <div class="tag">YOUR CITY. YOUR RIDE. YOUR WAY.</div>
-      <h1>Move with <em>freedom.</em></h1>
-      <p class="lead">A new mobility experience for bike rides, autos and cabs. RYDO is being built to connect riders and drivers through one simple platform.</p>
-    </section>
-    <section class="panel" aria-label="Ride booking preview">
-      <h2>Where would you like to go?</h2>
-      <div class="modes" role="group" aria-label="Ride type">
-        <button class="mode" type="button" data-vehicle="Bike" aria-pressed="true"><b>🏍️</b>Bike</button><button class="mode" type="button" data-vehicle="Auto" aria-pressed="false"><b>🛺</b>Auto</button><button class="mode" type="button" data-vehicle="Cab" aria-pressed="false"><b>🚘</b>Cab</button>
-      </div>
-      <form id="ride-form"><input type="hidden" id="vehicle" value="Bike">
-        <label for="pickup">Pickup location</label><input id="pickup" name="pickup" placeholder="Enter pickup point" required>
-        <label for="drop">Destination</label><input id="drop" name="drop" placeholder="Where to?" required>
-        <button type="submit">Explore RYDO</button>
-      </form>
-      <p class="note">Preview build only. Live driver matching, fare estimates, payments and ride tracking will be connected in later development stages.</p>
-      <p class="status" id="status" role="status"></p>
-    </section>
-  </main>
-  <footer>© 2026 RYDO · ATLAS 3.O · Independent mobility platform</footer>
-  <script>
-    document.getElementById('ride-form').addEventListener('submit',function(event){
-      event.preventDefault();
-      const pickup=document.getElementById('pickup').value.trim();
-      const drop=document.getElementById('drop').value.trim();
-      const status=document.getElementById('status');
-      status.textContent='Selected: '+vehicle+'. Route: '+pickup+' → '+drop+'. This is a preview only; no ride request has been sent.';
-      status.style.display='block';
-    });
-    document.querySelectorAll('[data-vehicle]').forEach(function(button){button.addEventListener('click',function(){document.querySelectorAll('[data-vehicle]').forEach(function(item){item.setAttribute('aria-pressed','false')});button.setAttribute('aria-pressed','true');document.getElementById('vehicle').value=button.dataset.vehicle;});});\n  </script>
-</body>
-</html>
+<header><div><div class="logo">RY<span>DO</span></div><div class="sub">ATLAS 3.O GLOBAL</div></div><nav><a href="./captain.html">Captain</a><a href="./admin.html">Owner</a></nav></header>
+<main>
+<section><div class="sub">MOVE. SEND. ARRIVE.</div><h1>One city.<br><span class="blue">Every journey.</span></h1>
+<p class="lead">Book the ride that fits your journey or send a parcel across town. RYDO brings two-wheeler rides, autos, comfortable cabs and local delivery into one simple experience.</p>
+<div class="pills"><span class="pill">🏍️ Scooter & Bike</span><span class="pill">🛺 Auto</span><span class="pill">🚘 AC & Non-AC Cab</span><span class="pill">📦 Parcel delivery</span></div>
+<p class="lead">Built for riders, customers and captain partners — with a dedicated captain experience and an owner-controlled operations console.</p>
+</section>
+<section class="panel">
+<div class="tabs"><button class="tab" id="rideTab" aria-pressed="true" type="button">🚕 Book a ride</button><button class="tab" id="parcelTab" aria-pressed="false" type="button">📦 Send a parcel</button></div>
+<div id="rideBox"><h2>Where would you like to go?</h2><div class="types" id="rideTypes">
+<button class="type" data-type="scooter" aria-pressed="true" type="button"><b>🛵</b>Scooter</button>
+<button class="type" data-type="bike" aria-pressed="false" type="button"><b>🏍️</b>Bike</button>
+<button class="type" data-type="auto" aria-pressed="false" type="button"><b>🛺</b>Auto</button>
+<button class="type" data-type="cab_ac" aria-pressed="false" type="button"><b>🚘</b>AC car</button>
+<button class="type" data-type="cab_non_ac" aria-pressed="false" type="button"><b>🚖</b>Non-AC car</button>
+</div>
+<form id="rideForm"><label for="pickup">Pickup location</label><input id="pickup" required placeholder="Enter pickup address"><label for="destination">Destination</label><input id="destination" required placeholder="Where to?"><button class="primary">Continue</button></form></div>
+<div id="parcelBox" class="hidden"><h2>Send a parcel</h2><div class="types"><button class="type" type="button" data-size="small" aria-pressed="true">✉️ Small parcel</button><button class="type" type="button" data-size="large" aria-pressed="false">📦 Bigger parcel</button></div>
+<form id="parcelForm"><div class="grid2"><div><label for="sender">Sender name</label><input id="sender" required></div><div><label for="senderPhone">Sender phone</label><input id="senderPhone" type="tel" required></div></div><div class="grid2"><div><label for="receiver">Receiver name</label><input id="receiver" required></div><div><label for="receiverPhone">Receiver phone</label><input id="receiverPhone" type="tel" required></div></div><label for="parcelPickup">Pickup address</label><input id="parcelPickup" required><label for="parcelDrop">Delivery address</label><input id="parcelDrop" required><label for="weight">Approximate weight</label><select id="weight"><option value="up_to_1kg">Up to 1 kg</option><option value="1_to_5kg">1–5 kg</option><option value="5_to_10kg">5–10 kg</option><option value="10_to_20kg">10–20 kg</option><option value="over_20kg_review">Above 20 kg — manual review</option></select><label for="category">Parcel contents</label><select id="category"><option value="documents">Documents</option><option value="clothing">Clothing</option><option value="household">Household items</option><option value="permitted_electronics">Permitted electronics</option><option value="food_grocery">Food / groceries</option><option value="other_permitted">Other permitted goods</option></select><button class="primary">Prepare delivery request</button></form></div>
+<div class="notice" id="notice" role="status"></div><p class="muted">Current website is a development preview. It does not yet dispatch a captain, charge a fare or create a live booking. Live services will be enabled only after backend integration, testing and required approvals. Prohibited or unsafe goods are not accepted.</p>
+</section></main>
+<footer>© 2026 RYDO · ATLAS 3.O GLOBAL · Move with freedom.</footer>
+<script>
+let vehicle='scooter',parcelSize='small';
+const rideTab=document.getElementById('rideTab'),parcelTab=document.getElementById('parcelTab'),rideBox=document.getElementById('rideBox'),parcelBox=document.getElementById('parcelBox'),notice=document.getElementById('notice');
+function switchMode(mode){let ride=mode==='ride';rideTab.setAttribute('aria-pressed',String(ride));parcelTab.setAttribute('aria-pressed',String(!ride));rideBox.classList.toggle('hidden',!ride);parcelBox.classList.toggle('hidden',ride);notice.style.display='none'}
+rideTab.onclick=()=>switchMode('ride');parcelTab.onclick=()=>switchMode('parcel');
+document.querySelectorAll('[data-type]').forEach(b=>b.onclick=()=>{vehicle=b.dataset.type;document.querySelectorAll('[data-type]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
+document.querySelectorAll('[data-size]').forEach(b=>b.onclick=()=>{parcelSize=b.dataset.size;document.querySelectorAll('[data-size]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
+document.getElementById('rideForm').onsubmit=e=>{e.preventDefault();notice.textContent='Your '+vehicle.replace('_',' ')+' journey details are ready. Live booking is not enabled yet; no captain has been assigned.';notice.style.display='block'};
+document.getElementById('parcelForm').onsubmit=e=>{e.preventDefault();notice.textContent='Your '+parcelSize+' parcel details are ready. Live delivery booking is not enabled yet; no courier has been assigned.';notice.style.display='block'};
+</script></body></html>
