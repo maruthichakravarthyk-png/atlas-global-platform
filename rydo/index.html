@@ -43,7 +43,7 @@ footer{text-align:center;padding:22px;color:#8fa9ce;font-size:11px;border-top:1p
 <div id="signedIn" class="hidden"><div class="userline"><span id="userEmail"></span><button class="secondary" id="signOut" type="button">Sign out</button></div><p>Your account is signed in. Choose a service below.</p></div>
 <div class="status" id="authStatus" role="status"></div>
 </div>
-<div class="tabs"><button class="tab active" data-view="ride" type="button">🚕 Book a ride</button><button class="tab" data-view="captain" type="button">🛞 Drive with RYDO</button><button class="tab" data-view="myrides" type="button">📋 My requests</button></div>
+<div class="tabs"><button class="tab active" data-view="ride" type="button">🚕 Book a ride</button><button class="tab" data-view="captain" type="button">🛞 Drive with RYDO</button><button class="tab" data-view="myrides" type="button">📋 My requests</button><button class="tab hidden" id="ownerTab" data-view="owner" type="button">🔐 Owner console</button></div>
 <section id="rideView">
 <form id="rideForm">
 <label class="field"><span>Pickup location</span><input id="pickup" required maxlength="250" placeholder="Enter pickup area"></label>
@@ -65,6 +65,7 @@ footer{text-align:center;padding:22px;color:#8fa9ce;font-size:11px;border-top:1p
 <p class="notice">Applications start as pending. Only the RYDO owner can approve or reject a captain. Submitting an application does not authorize passenger trips.</p>
 </section>
 <section id="myridesView" class="hidden"><div class="records" id="myRecords"><p class="notice">Sign in to see your ride requests.</p></div><button class="secondary" id="refreshRides" type="button">Refresh requests</button></section>
+<section id="ownerView" class="hidden"><h2>Owner control centre</h2><p class="notice">Private owner-only controls. Approve captain applications and update ride request status.</p><div class="userline"><b>Captain applications</b><button class="secondary" id="refreshOwner" type="button">Refresh</button></div><div class="records" id="ownerCaptains"><p class="notice">Owner access required.</p></div><h2 style="margin-top:20px">Ride requests</h2><div class="records" id="ownerRides"><p class="notice">Loading owner records…</p></div></section>
 <div class="status" id="appStatus" role="status"></div>
 </section>
 <aside class="panel"><h2>RYDO city experience</h2><div class="map"><div><div class="pin">📍</div><p>Hyderabad and beyond<br>Live GPS and route maps will connect after map-provider setup.</p></div></div>
@@ -90,7 +91,7 @@ footer{text-align:center;padding:22px;color:#8fa9ce;font-size:11px;border-top:1p
     currentUser=user||null;
     $("signedOut").classList.toggle("hidden",!!user);
     $("signedIn").classList.toggle("hidden",!user);
-    if(user){$("userEmail").textContent=user.email||"Signed in";loadMyRides();}
+    if(user){$("userEmail").textContent=user.email||"Signed in";loadMyRides();checkOwnerRole();}else{$("ownerTab").classList.add("hidden");}
   }
   function getClient(){
     if(client)return client;
@@ -131,8 +132,8 @@ footer{text-align:center;padding:22px;color:#8fa9ce;font-size:11px;border-top:1p
   $("signOut").addEventListener("click",async()=>{try{const {error}=await getClient().auth.signOut();if(error)throw error;showAuthState(null);message(authStatus,"You are signed out.");}catch(e){message(authStatus,e.message,true);}});
   document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{
     document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b===btn));
-    ["ride","captain","myrides"].forEach(v=>$(v+"View").classList.toggle("hidden",btn.dataset.view!==v));
-    clearMessage(appStatus);if(btn.dataset.view==="myrides")loadMyRides();
+    ["ride","captain","myrides","owner"].forEach(v=>$(v+"View").classList.toggle("hidden",btn.dataset.view!==v));
+    clearMessage(appStatus);if(btn.dataset.view==="myrides")loadMyRides();if(btn.dataset.view==="owner")loadOwnerConsole();
   }));
   function updateFare(){const v=$("category").value;$("fare").textContent="₹"+rates[v];$("fareLabel").textContent=$("category").selectedOptions[0].text+" · indicative only";}
   $("category").addEventListener("change",updateFare);
@@ -168,6 +169,60 @@ footer{text-align:center;padding:22px;color:#8fa9ce;font-size:11px;border-top:1p
   }
   function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
   $("refreshRides").addEventListener("click",loadMyRides);
+  async function checkOwnerRole(){
+    try{
+      const {data,error}=await getClient().from("rydo_user_roles").select("role").eq("user_id",currentUser.id).maybeSingle();
+      if(error)throw error;
+      const isOwner=data?.role==="owner";
+      $("ownerTab").classList.toggle("hidden",!isOwner);
+      if(isOwner)message(authStatus,"Owner access verified. Your private RYDO control centre is enabled.");
+    }catch(e){$("ownerTab").classList.add("hidden");console.warn("Owner role check:",e.message||e);}
+  }
+  async function loadOwnerConsole(){
+    if(!currentUser)return;
+    try{
+      const c=getClient();
+      const {data:role,error:roleError}=await c.from("rydo_user_roles").select("role").eq("user_id",currentUser.id).maybeSingle();
+      if(roleError)throw roleError;
+      if(role?.role!=="owner")throw new Error("Owner access is not available for this account.");
+      const [{data:captains,error:ce},{data:rides,error:re}]=await Promise.all([
+        c.from("rydo_captains").select("id,user_id,city,vehicle_category,status,verification_notes,created_at").order("created_at",{ascending:false}).limit(50),
+        c.from("rydo_rides").select("id,vehicle_category,pickup_address,destination_address,status,created_at").order("created_at",{ascending:false}).limit(50)
+      ]);
+      if(ce)throw ce;if(re)throw re;
+      $("ownerCaptains").innerHTML="";
+      if(!captains?.length)$("ownerCaptains").textContent="No captain applications yet.";
+      (captains||[]).forEach(a=>{
+        const el=document.createElement("div");el.className="record";
+        el.innerHTML="<strong>"+escapeHtml(a.status.toUpperCase())+"</strong><br>"+escapeHtml(a.city)+" · "+escapeHtml(a.vehicle_category)+"<br><small>"+escapeHtml(a.verification_notes||"")+"</small><br><small>Captain user: "+escapeHtml(a.user_id)+"</small><br>";
+        if(a.status==="pending"){
+          const approve=document.createElement("button");approve.className="secondary";approve.textContent="Approve";
+          const reject=document.createElement("button");reject.className="secondary";reject.textContent="Reject";reject.style.marginLeft="8px";
+          approve.addEventListener("click",()=>updateCaptain(a.id,"approved"));reject.addEventListener("click",()=>updateCaptain(a.id,"rejected"));
+          el.append(approve,reject);
+        }
+        $("ownerCaptains").appendChild(el);
+      });
+      $("ownerRides").innerHTML="";
+      if(!rides?.length)$("ownerRides").textContent="No ride requests yet.";
+      (rides||[]).forEach(r=>{
+        const el=document.createElement("div");el.className="record";
+        el.innerHTML="<strong>"+escapeHtml(r.status.toUpperCase())+"</strong><br>"+escapeHtml(r.vehicle_category)+" · "+escapeHtml(r.pickup_address)+" → "+escapeHtml(r.destination_address)+"<br><small>Ref: "+escapeHtml(r.id)+"</small><br>";
+        const sel=document.createElement("select");
+        ["requested","accepted","captain_arriving","in_progress","completed","cancelled"].forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v.replaceAll("_"," ");o.selected=v===r.status;sel.appendChild(o);});
+        sel.addEventListener("change",()=>updateRide(r.id,sel.value));el.appendChild(sel);$("ownerRides").appendChild(el);
+      });
+    }catch(e){message(appStatus,e.message||String(e),true);}
+  }
+  async function updateCaptain(id,status){
+    try{const {error}=await getClient().from("rydo_captains").update({status}).eq("id",id);if(error)throw error;message(appStatus,"Captain application updated: "+status);loadOwnerConsole();}
+    catch(e){message(appStatus,e.message||String(e),true);}
+  }
+  async function updateRide(id,status){
+    try{const {error}=await getClient().from("rydo_rides").update({status,updated_at:new Date().toISOString()}).eq("id",id);if(error)throw error;message(appStatus,"Ride status updated: "+status);loadOwnerConsole();}
+    catch(e){message(appStatus,e.message||String(e),true);}
+  }
+  $("refreshOwner").addEventListener("click",loadOwnerConsole);
   updateFare();
   syncSession();
 })();
