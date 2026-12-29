@@ -185,9 +185,11 @@ footer{text-align:center;padding:22px;color:#8fa9ce;font-size:11px;border-top:1p
   $("refreshRides").addEventListener("click",loadMyRides);
   async function checkOwnerRole(){
     try{
-      const {data,error}=await getClient().from("rydo_user_roles").select("role").eq("user_id",currentUser.id).maybeSingle();
+      // Match the database migration: ownership is checked by the
+      // server-side allowlist function, never by a client-editable role row.
+      const {data,error}=await getClient().rpc("rydo_is_owner");
       if(error)throw error;
-      const isOwner=data?.role==="owner";
+      const isOwner=data===true;
       $("ownerTab").classList.toggle("hidden",!isOwner);
       if(isOwner)message(authStatus,"Owner access verified. Your private LOTUSRIDE control centre is enabled.");
     }catch(e){$("ownerTab").classList.add("hidden");console.warn("Owner role check:",e.message||e);}
@@ -196,9 +198,10 @@ footer{text-align:center;padding:22px;color:#8fa9ce;font-size:11px;border-top:1p
     if(!currentUser)return;
     try{
       const c=getClient();
-      const {data:role,error:roleError}=await c.from("rydo_user_roles").select("role").eq("user_id",currentUser.id).maybeSingle();
+      // Verify owner status through the SECURITY DEFINER allowlist function.
+      const {data:isOwner,error:roleError}=await c.rpc("rydo_is_owner");
       if(roleError)throw roleError;
-      if(role?.role!=="owner")throw new Error("Owner access is not available for this account.");
+      if(isOwner!==true)throw new Error("Owner access is not available for this account.");
       const [{data:captains,error:ce},{data:rides,error:re}]=await Promise.all([
         c.from("rydo_captains").select("id,user_id,city,vehicle_category,status,verification_notes,created_at").order("created_at",{ascending:false}).limit(50),
         c.from("rydo_rides").select("id,vehicle_category,pickup_address,destination_address,status,created_at").order("created_at",{ascending:false}).limit(50)
