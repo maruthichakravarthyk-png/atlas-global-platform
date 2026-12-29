@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07142f">
-<meta name="description" content="RYDO by ATLAS 3.O — book a ride or apply to drive.">
-<title>RYDO | ATLAS 3.O</title>
+<meta name="description" content="LOTUSRIDE by ATLAS 3.O — book a ride or apply to drive.">
+<title>LOTUSRIDE | ATLAS 3.O</title>
 <style>
 :root{color-scheme:dark;--bg:#061127;--panel:#0d2042;--line:#244875;--cyan:#43e7ff;--gold:#ffd35c;--muted:#b6c9e8;--green:#39e5a1;--red:#ff7d87}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#153c70 0,#061127 55%);color:#f6f9ff;font:15px Inter,system-ui,Arial,sans-serif;min-height:100vh}a{color:inherit;text-decoration:none}button,input,select{font:inherit}
@@ -27,15 +27,15 @@ footer{text-align:center;padding:22px;color:#8fa9ce;font-size:11px;border-top:1p
 </style>
 </head>
 <body>
-<header><a class="brand" href="../index.html">RYDO<span>.</span><small>BY ATLAS 3.O</small></a><a class="home" href="../index.html">← ATLAS 3.O HOME</a></header>
+<header><a class="brand" href="../index.html">LOTUSRIDE<span>.</span><small>BY ATLAS 3.O</small></a><a class="home" href="../index.html">← ATLAS 3.O HOME</a></header>
 <main>
-<section class="intro"><div class="eyebrow">MOVE WITH CONFIDENCE</div><h1>Your city. Your ride.</h1><p>Book a ride or become a RYDO captain.</p></section>
+<section class="intro"><div class="eyebrow">MOVE WITH CONFIDENCE</div><h1>Your city. Your ride.</h1><p>Book a ride or become a LOTUSRIDE captain.</p></section>
 <div class="layout">
 <section class="panel">
-<h2>RYDO account</h2>
+<h2>LOTUSRIDE account</h2>
 <div class="authbox">
 <div id="signedOut">
-<p>Sign in with your email. RYDO will send a one-time verification code. No password is required.</p>
+<p>Sign in with your email. LOTUSRIDE will send a one-time verification code. No password is required.</p>
 <label class="field"><span>Email address</span><input id="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
 <div id="otpWrap" class="hidden"><label class="field"><span>6-digit verification code</span><input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Enter code"></label></div>
 <button class="primary" id="authButton" type="button">Send sign-in code</button>
@@ -48,7 +48,7 @@ footer{text-align:center;padding:22px;color:#8fa9ce;font-size:11px;border-top:1p
 <p class="notice">Paste the Supabase publishable key here once. It is saved only in this browser. Never enter a secret or service-role key.</p>
 </div>
 </div>
-<div class="tabs"><button class="tab active" data-view="ride" type="button">🚕 Book a ride</button><button class="tab" data-view="captain" type="button">🛞 Drive with RYDO</button><button class="tab" data-view="myrides" type="button">📋 My requests</button><button class="tab hidden" id="ownerTab" data-view="owner" type="button">🔐 Owner console</button></div>
+<div class="tabs"><button class="tab active" data-view="ride" type="button">🚕 Book a ride</button><button class="tab" data-view="captain" type="button">🛞 Drive with LOTUSRIDE</button><button class="tab" data-view="myrides" type="button">📋 My requests</button><button class="tab hidden" id="ownerTab" data-view="owner" type="button">🔐 Owner console</button></div>
 <section id="rideView">
 <form id="rideForm">
 <label class="field"><span>Pickup location</span><input id="pickup" required maxlength="250" placeholder="Enter pickup area"></label>
@@ -67,20 +67,20 @@ footer{text-align:center;padding:22px;color:#8fa9ce;font-size:11px;border-top:1p
 <label class="field"><span>Vehicle category</span><select id="captainVehicle"><option value="bike">Bike</option><option value="auto">Auto</option><option value="cab">Cab</option></select></label>
 <button class="primary" type="submit" id="captainButton">Submit captain application</button>
 </form>
-<p class="notice">Applications start as pending. Only the RYDO owner can approve or reject a captain. Submitting an application does not authorize passenger trips.</p>
+<p class="notice">Applications start as pending. Only the LOTUSRIDE owner can approve or reject a captain. Submitting an application does not authorize passenger trips.</p>
 </section>
 <section id="myridesView" class="hidden"><div class="records" id="myRecords"><p class="notice">Sign in to see your ride requests.</p></div><button class="secondary" id="refreshRides" type="button">Refresh requests</button></section>
 <section id="ownerView" class="hidden"><h2>Owner control centre</h2><p class="notice">Private owner-only controls. Approve captain applications and update ride request status.</p><div class="userline"><b>Captain applications</b><button class="secondary" id="refreshOwner" type="button">Refresh</button></div><div class="records" id="ownerCaptains"><p class="notice">Owner access required.</p></div><h2 style="margin-top:20px">Ride requests</h2><div class="records" id="ownerRides"><p class="notice">Loading owner records…</p></div></section>
 <div class="status" id="appStatus" role="status"></div>
 </section>
-<aside class="panel"><h2>RYDO city experience</h2><div class="map"><div><div class="pin">📍</div><p>Hyderabad and beyond<br>Live GPS and route maps will connect after map-provider setup.</p></div></div>
+<aside class="panel"><h2>LOTUSRIDE city experience</h2><div class="map"><div><div class="pin">📍</div><p>Hyderabad and beyond<br>Live GPS and route maps will connect after map-provider setup.</p></div></div>
 <div class="estimate"><span>Our promise</span><b>Safe · Simple · Reliable</b></div>
 <h2 style="margin-top:20px">Secure connection</h2>
 <p class="notice">This app uses Supabase authentication and row-level database permissions. Only the public publishable key belongs in this browser app. Never enter a secret or service-role key.</p>
 </aside>
 </div>
 </main>
-<footer>© ATLAS 3.O · RYDO · Mobility platform</footer>
+<footer>© ATLAS 3.O · LOTUSRIDE · Mobility platform</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (() => {
@@ -189,7 +189,7 @@ footer{text-align:center;padding:22px;color:#8fa9ce;font-size:11px;border-top:1p
       if(error)throw error;
       const isOwner=data?.role==="owner";
       $("ownerTab").classList.toggle("hidden",!isOwner);
-      if(isOwner)message(authStatus,"Owner access verified. Your private RYDO control centre is enabled.");
+      if(isOwner)message(authStatus,"Owner access verified. Your private LOTUSRIDE control centre is enabled.");
     }catch(e){$("ownerTab").classList.add("hidden");console.warn("Owner role check:",e.message||e);}
   }
   async function loadOwnerConsole(){
