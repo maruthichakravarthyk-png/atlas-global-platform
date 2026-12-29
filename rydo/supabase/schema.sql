@@ -62,3 +62,52 @@ using (auth.uid() = user_id);
 -- Deliberately no public UPDATE policies. Captain approval, ride assignment,
 -- trip status changes and owner administration must be implemented with
 -- authenticated owner/admin authorization or trusted server-side functions.
+
+-- Owner-controlled administration. Run this section after the base schema.
+create table if not exists public.rydo_user_roles (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  role text not null check (role in ('owner','admin')),
+  created_at timestamptz not null default now()
+);
+alter table public.rydo_user_roles enable row level security;
+
+create or replace function public.rydo_is_owner()
+returns boolean language sql stable security definer
+set search_path = public
+as $$
+  select exists (
+    select 1 from public.rydo_user_roles
+    where user_id = auth.uid() and role = 'owner'
+  );
+$$;
+
+drop policy if exists "Owner reads roles" on public.rydo_user_roles;
+create policy "Owner reads roles" on public.rydo_user_roles
+for select to authenticated using (public.rydo_is_owner() or user_id = auth.uid());
+
+drop policy if exists "Owner reads all captain applications" on public.rydo_captains;
+create policy "Owner reads all captain applications" on public.rydo_captains
+for select to authenticated using (auth.uid() = user_id or public.rydo_is_owner());
+
+drop policy if exists "Owner updates captain applications" on public.rydo_captains;
+create policy "Owner updates captain applications" on public.rydo_captains
+for update to authenticated using (public.rydo_is_owner()) with check (public.rydo_is_owner());
+
+drop policy if exists "Owner reads all rides" on public.rydo_rides;
+create policy "Owner reads all rides" on public.rydo_rides
+for select to authenticated using (auth.uid() = customer_id or public.rydo_is_owner());
+
+drop policy if exists "Owner updates rides" on public.rydo_rides;
+create policy "Owner updates rides" on public.rydo_rides
+for update to authenticated using (public.rydo_is_owner()) with check (public.rydo_is_owner());
+
+grant select on public.rydo_user_roles to authenticated;
+grant update on public.rydo_captains to authenticated;
+grant update on public.rydo_rides to authenticated;
+
+-- OWNER ACTIVATION: sign in to RYDO once, then copy that account's UUID
+-- from Supabase Dashboard > Authentication > Users. Replace the placeholder
+-- below and run this statement separately. Do not give owner access to anyone else.
+-- insert into public.rydo_user_roles(user_id, role)
+-- values ('PASTE-YOUR-OWNER-USER-UUID-HERE', 'owner')
+-- on conflict (user_id) do update set role = 'owner';
