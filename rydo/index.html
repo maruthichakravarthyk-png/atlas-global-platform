@@ -20,7 +20,7 @@ main{max-width:1120px;margin:auto;padding:25px 18px 60px}.intro{text-align:cente
 .estimate{display:flex;justify-content:space-between;align-items:center;margin:16px 0;padding:14px;border-radius:13px;background:#07162d;border:1px solid #25486e}.estimate strong{font-size:22px;color:var(--gold)}
 .notice{font-size:11px;line-height:1.55;color:#a9bfdc;margin-top:14px}.status{display:none;margin-top:14px;padding:13px;border-radius:12px;background:#092d36;border:1px solid #1b8b89;color:#bffff4;font-size:13px;line-height:1.5;overflow-wrap:anywhere}.status.error{background:#35151d;border-color:#9a3e50;color:#ffd5db}
 .map{min-height:220px;border-radius:16px;background:radial-gradient(circle at 55% 45%,#1a4971,#0a1d39 68%);border:1px solid #31577e;display:grid;place-items:center;text-align:center;padding:20px}.pin{font-size:40px;filter:drop-shadow(0 0 12px var(--cyan))}.map p{color:#d5e9ff;font-size:13px}
-.hidden{display:none!important}.authbox{border:1px solid #34577f;background:#07162d;border-radius:14px;padding:14px;margin:12px 0}.authbox p{font-size:12px;color:var(--muted);line-height:1.5}.userline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:#cce3ff;font-size:12px}
+.hidden{display:none!important}.keysetup{margin-top:14px;padding:12px;border:1px solid #34577f;border-radius:12px;background:#0a1b36}.keysetup .field{margin-top:0}.keysetup .secondary{width:100%}.authbox{border:1px solid #34577f;background:#07162d;border-radius:14px;padding:14px;margin:12px 0}.authbox p{font-size:12px;color:var(--muted);line-height:1.5}.userline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:#cce3ff;font-size:12px}
 .records{display:grid;gap:10px}.record{padding:13px;border:1px solid #294b70;border-radius:13px;background:#081a35;font-size:13px;line-height:1.55}.record strong{color:var(--gold)}.record select{padding:8px;background:#06142b;color:#fff;border:1px solid #34577f;border-radius:8px}
 footer{text-align:center;padding:22px;color:#8fa9ce;font-size:11px;border-top:1px solid #1d385c}
 @media(max-width:760px){.layout{grid-template-columns:1fr}.panel{padding:17px}.map{min-height:175px}}@media(max-width:420px){.row{grid-template-columns:1fr}.brand{font-size:21px}}
@@ -42,6 +42,11 @@ footer{text-align:center;padding:22px;color:#8fa9ce;font-size:11px;border-top:1p
 </div>
 <div id="signedIn" class="hidden"><div class="userline"><span id="userEmail"></span><button class="secondary" id="signOut" type="button">Sign out</button></div><p>Your account is signed in. Choose a service below.</p></div>
 <div class="status" id="authStatus" role="status"></div>
+<div class="keysetup">
+<label class="field"><span>Supabase publishable key</span><input id="publishableKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sb_publishable_…"></label>
+<button class="secondary" id="saveKey" type="button">Save key &amp; connect</button>
+<p class="notice">Paste the Supabase publishable key here once. It is saved only in this browser. Never enter a secret or service-role key.</p>
+</div>
 </div>
 <div class="tabs"><button class="tab active" data-view="ride" type="button">🚕 Book a ride</button><button class="tab" data-view="captain" type="button">🛞 Drive with RYDO</button><button class="tab" data-view="myrides" type="button">📋 My requests</button><button class="tab hidden" id="ownerTab" data-view="owner" type="button">🔐 Owner console</button></div>
 <section id="rideView">
@@ -96,16 +101,25 @@ footer{text-align:center;padding:22px;color:#8fa9ce;font-size:11px;border-top:1p
   function getClient(){
     if(client)return client;
     if(!window.supabase?.createClient)throw new Error("Supabase client library did not load. Check your internet connection and reload.");
-    let key=localStorage.getItem(KEY_STORAGE);
-    if(!key){
-      key=prompt("Paste your Supabase Publishable Key (sb_publishable_…). Never paste a secret/service-role key.");
-      if(!key)throw new Error("Publishable key is required to connect RYDO.");
-      if(!key.startsWith("sb_publishable_"))throw new Error("This does not look like a Supabase publishable key. Do not use a secret/service-role key.");
-      localStorage.setItem(KEY_STORAGE,key.trim());
-    }
-    client=window.supabase.createClient(PROJECT_URL,key.trim());
+    const key=($("publishableKey").value.trim()||localStorage.getItem(KEY_STORAGE)||"").trim();
+    if(!key)throw new Error("Paste your Supabase publishable key in the field above, then tap Save key & connect.");
+    if(!key.startsWith("sb_publishable_"))throw new Error("This does not look like a Supabase publishable key. Use the sb_publishable_… key, never a secret/service-role key.");
+    localStorage.setItem(KEY_STORAGE,key);
+    client=window.supabase.createClient(PROJECT_URL,key);
     return client;
   }
+  $("publishableKey").value=localStorage.getItem(KEY_STORAGE)||"";
+  $("saveKey").addEventListener("click",async()=>{
+    clearMessage(authStatus);
+    try{
+      client=null;
+      getClient();
+      const {data,error}=await client.auth.getSession();
+      if(error)throw error;
+      showAuthState(data.session?.user||null);
+      message(authStatus,"Supabase connected successfully. You can now sign in with your email.");
+    }catch(e){client=null;message(authStatus,e.message||String(e),true);}
+  });
   async function syncSession(){
     try{const c=getClient();const {data,error}=await c.auth.getSession();if(error)throw error;showAuthState(data.session?.user||null);}
     catch(e){message(authStatus,e.message||String(e),true);}
