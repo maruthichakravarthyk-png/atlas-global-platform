@@ -1903,7 +1903,7 @@ if (lens && imageInput) {
     const summary = document.createElement("p");
     summary.textContent = matches.length
       ? matches.length + " ATLAS result(s) for “" + query + "”"
-      : "No matching page in the ATLAS website catalogue. Your search is not limited to legal topics — use Global Web Search below to explore the wider internet.";
+      : "No matching page in the ATLAS website catalogue. ATLAS Global Search is checking available web results below.";
     summary.style.cssText = "color:#d7e8ff;margin:0 0 16px;line-height:1.55;";
     results.append(heading, summary);
 
@@ -1915,14 +1915,8 @@ if (lens && imageInput) {
     backHome.style.cssText = "position:relative;z-index:1001;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin:0 0 14px;padding:12px 18px;border:1px solid #ffd45c;border-radius:999px;background:linear-gradient(100deg,#8b3d12,#d99b22);color:#fff;font-weight:800;text-decoration:none;cursor:pointer;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:rgba(255,255,255,.2);box-shadow:0 0 14px rgba(255,190,50,.24);";
     results.append(backHome);
 
-    // Global web-search bridge: ATLAS's local catalogue is not a full web index.
-    const globalSearch = document.createElement("a");
-    globalSearch.href = "https://www.bing.com/search?q=" + encodeURIComponent(query);
-    globalSearch.target = "_blank";
-    globalSearch.rel = "noopener noreferrer";
-    globalSearch.textContent = "🌐 Search the entire web for “" + query + "”";
-    globalSearch.style.cssText = "display:inline-flex;align-items:center;justify-content:center;margin:4px 0 16px;padding:12px 18px;border-radius:999px;background:linear-gradient(100deg,#087cff,#13a89e);color:#fff;font-weight:800;text-decoration:none;box-shadow:0 0 16px rgba(0,180,255,.25);";
-    results.append(globalSearch);
+    // ATLAS Global Search is handled by the first-party /api/search endpoint.
+    // Do not redirect visitors to a third-party search-engine results page.
 
     matches.forEach(entry => {
       const card = document.createElement("article");
