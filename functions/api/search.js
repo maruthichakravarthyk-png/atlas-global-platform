@@ -1,4 +1,4 @@
-const SITE_ORIGIN = "https://atlas-global-platform.pages.dev";
+const ALLOWED_ORIGINS = new Set(["https://atlas3o-global-site.pages.dev", "https://atlas-global-platform.pages.dev"]);
 
 function response(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -13,7 +13,7 @@ function response(data, status = 200) {
 
 export async function onRequestOptions({ request }) {
   const origin = request.headers.get("Origin") || "";
-  if (origin && origin !== SITE_ORIGIN) return new Response(null, { status: 403 });
+  if (origin && !ALLOWED_ORIGINS.has(origin)) return new Response(null, { status: 403 });
   return new Response(null, {
     status: 204,
     headers: {
@@ -27,7 +27,7 @@ export async function onRequestOptions({ request }) {
 
 export async function onRequestGet({ request, env }) {
   const origin = request.headers.get("Origin") || "";
-  if (origin && origin !== SITE_ORIGIN) return response({ error: "Origin not allowed." }, 403);
+  if (origin && !ALLOWED_ORIGINS.has(origin)) return response({ error: "Origin not allowed." }, 403);
 
   const url = new URL(request.url);
   const query = (url.searchParams.get("q") || "").trim();
